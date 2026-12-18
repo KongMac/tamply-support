@@ -8,9 +8,9 @@
   <meta name="theme-color" content="#100d0a">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src 'self' blob:; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'self'">
   <title>萃炼 Tamply · 意式咖啡机 3D 练习与萃取记录</title>
-  <meta name="description" content="买机器前，在手机上练第一杯。买回来后，跟着 3D 机型认按键，用每杯的记录找出下次值得改的一步。">
+  <meta name="description" content="在手机上跟着 3D 意式咖啡机练压粉、锁手柄和停泵。看看萃炼支持的 28 款机型，了解如何记录和对照每一杯。">
   <meta property="og:title" content="萃炼 Tamply · 意式咖啡机 3D 练习与萃取记录">
-  <meta property="og:description" content="买机器前，在手机上练第一杯。买回来后，跟着 3D 机型认按键，用每杯的记录找出下次值得改的一步。">
+  <meta property="og:description" content="在手机上跟着 3D 意式咖啡机练压粉、锁手柄和停泵。看看萃炼支持的 28 款机型，了解如何记录和对照每一杯。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://kongmac.github.io/tamply-support/assets/espresso.webp">
   <link rel="alternate" hreflang="en" href="en/index.html">
@@ -26,6 +26,7 @@
     <a class="brand" href="index.html" aria-current="page"><span class="mark" aria-hidden="true"></span>Tamply</a>
     <nav class="nav" aria-label="主导航">
       <a href="#tour">App 实景</a>
+      <a href="#records">萃取记录</a>
       <a href="#models">适配机型</a>
       <a href="support.html">使用帮助</a>
       <a class="lang" lang="en" hreflang="en" href="en/index.html">English</a>
@@ -36,28 +37,28 @@
       <img class="pour" src="assets/espresso.webp" alt="" width="1536" height="1024" fetchpriority="high">
       <div class="wrap">
         <div class="headline">
-          <p class="kicker">随身 3D 意式咖啡吧 · iOS &amp; Android</p>
-          <h1>好咖啡，<br><em>可以先彩排。</em></h1>
-          <p class="dek">还没买，先在手机上练。<br>半包豆都用完了，下一杯该改什么？</p>
+          <p class="kicker">萃炼 &nbsp; / &nbsp; iOS 与 Android</p>
+          <h1>第一杯意式，<br><em>先在手机上练。</em></h1>
+          <p class="dek">在 3D 咖啡机上练压粉、锁手柄和停泵。<br>用真机时，记下每杯的粉量、液重和口感。</p>
           <div class="hero-links">
             <a class="cta" href="assets/cremastage-zh.mp4" id="watch" aria-haspopup="dialog"><span class="play" aria-hidden="true"></span>观看短片 <time datetime="PT24S">00:24</time></a>
-            <a class="quiet-link" href="#tour" data-preview="studio">App 实景</a>
+            <a class="quiet-link" href="#tour" data-preview="studio">查看 App 实景</a>
           </div>
         </div>
       </div>
-      <nav class="chapters wrap" aria-label="你现在遇到了什么？">
-          <a href="#tour" data-preview="studio"><i>01</i><strong>准备买机器</strong><span>买之前，先练手</span></a>
-          <a href="#extraction" data-preview="guide"><i>02</i><strong>刚拆箱看不懂</strong><span>认清面板和按键</span></a>
-          <a href="#records"><i>03</i><strong>又酸又涩</strong><span>下一杯只改一点</span></a>
-          <a href="#ritual"><i>04</i><strong>每天换一杯</strong><span>打开今天的灵感</span></a>
-          <a href="#models"><i>05</i><strong>想换个品牌</strong><span>换台机器接着练</span></a>
+      <nav class="chapters wrap" aria-label="探索萃炼">
+        <a href="#tour" data-preview="studio">认识机型</a>
+        <a href="#extraction" data-preview="guide">跟做一杯</a>
+        <a href="#records">对照记录</a>
+        <a href="#ritual">每日配方</a>
+        <a href="#models">适配机型</a>
       </nav>
     </section>
     <dialog id="theater" aria-label="Tamply 官方宣传片">
       <div class="film-bar"><strong>Tamply</strong><button type="button" autofocus>关闭　×</button></div>
       <p role="status" hidden data-retrying="网络不稳，正在重试…" data-fallback="基础播放模式下可能无法拖动进度。" data-retry="重新加载">正在载入短片…</p>
       <video playsinline controls preload="none" aria-label="官方宣传片，含配乐和画面字幕" src="assets/cremastage-zh.mp4"></video>
-      <p>买前先练手，开箱跟着做。回顾上一杯，试试每日配方。</p>
+      <p>从咖啡机面板到萃取小票，看看怎样在萃炼里做一杯咖啡。</p>
     </dialog>
     <section id="tour" class="tour">
       <span id="extraction" class="scene-anchor" aria-hidden="true"></span>
@@ -65,112 +66,136 @@
       <div class="wrap preview">
         <div class="tour-title">
           <p class="kicker">App 实景</p>
-          <h2>一张说明书，<br>变成眼前这台机器。</h2>
+          <h2>这台咖啡机，<br>该按哪颗键？</h2>
         </div>
         <div class="options" role="radiogroup" aria-label="切换应用画面">
-          <input class="choice" type="radio" name="preview" id="studio" aria-label="买前练手" aria-controls="pane-studio" checked><input class="choice" type="radio" name="preview" id="guide" aria-label="开箱跟做" aria-controls="pane-guide"><input class="choice" type="radio" name="preview" id="daily" aria-label="每日配方" aria-controls="pane-daily">
-          <div class="switches"><label for="studio">买前练手</label><label for="guide">开箱跟做</label><label for="daily">每日配方</label></div>
-
+          <input class="choice" type="radio" name="preview" id="studio" aria-label="机型预览" aria-controls="pane-studio" checked>
+          <input class="choice" type="radio" name="preview" id="guide" aria-label="跟做一杯" aria-controls="pane-guide">
+          <input class="choice" type="radio" name="preview" id="daily" aria-label="每日配方" aria-controls="pane-daily">
+          <div class="switches">
+            <label for="studio">机型预览</label>
+            <label for="guide">跟做一杯</label>
+            <label for="daily">每日配方</label>
+          </div>
           <div id="pane-studio" class="scene">
             <div class="scene-note">
-              <h3>我每天早上，真的会用它吗？</h3>
-              <p>买回家才发现太麻烦？先在手机上选台机器，看看每天磨豆、锁手柄、出杯，要亲手做哪些事。</p>
+              <h3>先熟悉这台 Classic E24</h3>
+              <p>左边是独立磨豆机，右边是咖啡机。找到冲煮头和蒸汽棒，看看手柄从哪个角度锁进去。</p>
             </div>
-            <div class="camera" aria-hidden="true"><span>01 / 03　机型预览</span></div>
+            <div class="camera" aria-hidden="true"><span>Gaggia &nbsp; / &nbsp; Classic E24</span></div>
             <div class="phone">
               <img width="1170" height="2532" src="assets/studio-zh.webp" alt="Classic E24 与独立磨豆机的 3D 练习画面" loading="lazy">
             </div>
           </div>
           <div id="pane-guide" class="scene">
             <div class="scene-note">
-              <h3>“咖啡开关”到底是哪一颗？</h3>
-              <p>在 Classic E24 上，按中间那颗键开始，再按一次才会停。跟着光圈找到它，盯着模拟液重，练习在目标克数停泵。</p>
+              <h3>在 36 克时停泵</h3>
+              <p>按下中间的咖啡键，看杯里的模拟液重往上走。练习这份配方时，等到 36 克，再按一次停泵。</p>
             </div>
-            <div class="camera" aria-hidden="true"><span>02 / 03　镜头跟做</span></div>
+            <div class="camera" aria-hidden="true"><span>Classic E24 &nbsp; / &nbsp; 萃取</span></div>
             <div class="phone">
               <img width="1170" height="2532" src="assets/guide-zh.webp" alt="Classic E24 跟做第 6 步，光圈标出中间的咖啡键。双股咖啡流入杯中，底部显示模拟液重、目标克数和停止萃取按钮" loading="lazy">
             </div>
           </div>
           <div id="pane-daily" class="scene">
             <div class="scene-note">
-              <h3>只会拿铁，也能换换口味。</h3>
-              <p>每天一张带「新增」标记的配方。从选豆到品尝提示，拿起手里的杯子，看看它放凉以后还有什么味道。</p>
+              <h3>换个比例，再尝一口</h3>
+              <p>打开「每日一杯」，对照两份配方的粉量和液重。喜欢哪一杯，就把那份配方收藏起来。</p>
             </div>
-            <div class="camera" aria-hidden="true"><span>03 / 03　今日灵感</span></div>
+            <div class="camera" aria-hidden="true"><span>每日一杯 &nbsp; / &nbsp; 配方对照</span></div>
             <div class="phone">
               <img width="1170" height="2532" src="assets/daily-zh.webp" alt="每日配方示例、萃取比例和对照配方" loading="lazy">
             </div>
           </div>
         </div>
-        <small>机型与跟做画面取自 App 开发版，每日配方为示例。模拟练习不会控制实体咖啡机。</small>
+        <small>开发版画面，配方为示例。练习时无需连接咖啡机。</small>
       </div>
     </section>
     <section id="records" class="logbook">
       <div class="wrap two">
         <div>
-          <p class="kicker">03　·　萃取回顾</p>
-          <h2>又酸了。<br>这次改哪一步？</h2>
-          <p>昨天好喝，今天却又酸又薄。你把研磨、粉量和时间一起改了，下次还是得猜。</p>
-          <p>在 App 记下这一杯。每日回顾会对照当日目标，把实测和估算分开，给下一杯留一件值得试的事。</p>
-          <a class="quiet-link" href="support.html#manual">了解 App 如何记录</a>
+          <p class="kicker">萃取记录</p>
+          <h2>昨天那杯，<br>是怎么做的？</h2>
+          <p>同一包豆，同样用 18 克粉，今天喝起来却有点酸。翻开记录一看，时间短了 4 秒，液重多了 3.5 克。</p>
+          <p>记下研磨度、粉量、液重、时间和口感。想再喝一次喜欢的那杯，就能找到当时的参数。</p>
+          <a class="quiet-link" href="support.html#manual">怎样记录一杯咖啡</a>
         </div>
         <div class="exhibit">
           <canvas width="520" height="460" aria-hidden="true"></canvas>
           <div class="paper">
             <div class="receipt-head"><b>Tamply</b><span>记录示例</span></div>
-            <p class="drink">浓缩咖啡<span>№ 02</span></p>
-            <dl>
-              <div><dt>与目标液重相比</dt><dd>+3.5 g</dd></div>
-              <div><dt>与目标时间相比</dt><dd>−4 s</dd></div>
-            </dl>
-            <p class="tasting">下一杯　·　先看液重，研磨不动。</p>
+            <p class="drink">意式浓缩</p>
+            <table>
+              <thead>
+                <tr><th scope="col">Classic E24</th><th scope="col">昨天</th><th scope="col">今天</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">粉量</th><td>18 g</td><td>18 g</td></tr>
+                <tr><th scope="row">液重</th><td>36 g</td><td>39.5 g</td></tr>
+                <tr><th scope="row">时间</th><td>26 s</td><td>22 s</td></tr>
+                <tr><th scope="row">口感</th><td>均衡</td><td>偏酸</td></tr>
+              </tbody>
+            </table>
+            <p class="tasting">下次试试在 36 克时停泵。</p>
           </div>
         </div>
       </div>
     </section>
     <section id="ritual" class="ritual">
-      <img src="assets/flight.webp" alt="" width="1536" height="1024" loading="lazy">
+      <img src="assets/flight.webp" alt="" width="1536" height="1024" fetchpriority="low">
       <div class="wrap">
-        <p class="kicker">04　·　每日配方</p>
-        <h2>明天，<br>喝点没做过的。</h2>
-        <p>换个喝法，从今天的配方开始。也可以把比赛选手和烘焙商的公开配方换算到自己的粉碗里，看看跟平时那杯差多少。</p>
-        <a href="#daily-pick" data-preview="daily" class="quiet-link">看一张配方示例</a>
+        <p class="kicker">每日配方</p>
+        <h2>换一只粉碗，<br>配方也能照着做。</h2>
+        <p>配方用 19 克粉，萃出 38 克咖啡液。换成你常用的 18 克粉碗，萃炼按原比例换算，目标液重就是 36 克。</p>
+        <a href="#daily-pick" data-preview="daily" class="quiet-link">看配方示例</a>
       </div>
     </section>
-    <section id="models" class="models wrap">
-      <p class="kicker">05　·　跨品牌练习</p>
-      <h2>换一台，手感还一样吗？</h2>
-      <p>习惯了双杯键，换成手动开关会怎样？在 App 里换个品牌，再练一遍熟悉的饮品。6 个品牌，28 款可跟做机型。另有 464 款可查资料、手动计时和记录。</p>
-      <ul class="lineup">
-          <li><img width="256" height="256" loading="lazy" src="assets/ec9555.webp" alt=""><span>De’Longhi</span><b>EC9555</b></li>
-          <li><img width="256" height="256" loading="lazy" src="assets/bes870.webp" alt=""><span>Breville</span><b>BES870</b></li>
-          <li><img width="256" height="256" loading="lazy" src="assets/gaggiae24.webp" alt=""><span>Gaggia</span><b>Classic E24</b></li>
-          <li><img width="256" height="256" loading="lazy" src="assets/crm3149.webp" alt=""><span>Gemilai</span><b>CRM3149</b></li>
-          <li><img width="256" height="256" loading="lazy" src="assets/silvia.webp" alt=""><span>Rancilio</span><b>Silvia</b></li>
-          <li><img width="256" height="256" loading="lazy" src="assets/pe3366.webp" alt=""><span>Petrus</span><b>PE3366</b></li>
-      </ul>
-      <details>
-        <summary>查看全部 28 款练习机型</summary>
-        <dl>
-          <div><dt>De’Longhi</dt><dd>EC9555 · EC9865 · EC9355 · EC9155 · EC885 · EC685 · ECP35.31</dd></div>
-          <div><dt>Gemilai</dt><dd>CRM3605* · CRM3005E · CRM3007L* · CRM3128* · CRM3145* · CRM3149 · CRM3120C*</dd></div>
-          <div><dt>Breville</dt><dd>BES870 · BES878 · BES500 · BES450</dd></div>
-          <div><dt>Rancilio</dt><dd>Silvia</dd></div>
-          <div><dt>Gaggia</dt><dd>Classic E24</dd></div>
-          <div><dt>Petrus</dt><dd>PE3366 · PE3899* · PE3922*</dd></div>
-          <div><dt>共用 EC685</dt><dd>EC785.BG · EC685.BK EX:4 · EC685.M EX:4 · EC685.R EX:4 · EC685.W EX:4</dd></div>
-          </dl>
-        <p>星号表示近似模型。最后 5 款共用 EC685 的练习流程。请核对完整型号及后缀，实际操作以对应说明书为准。</p>
-      </details>
-      <a class="quiet-link" href="support.html#machines">了解机型支持范围</a>
+    <section id="models" class="models">
+      <div class="wrap">
+        <div class="collection">
+          <div>
+            <p class="kicker">适配机型</p>
+            <h2>找到你的咖啡机。</h2>
+          </div>
+          <p>6 个品牌，28 款机型支持 3D 跟做。另有 464 款可查资料、手动计时和记录萃取。请按机身铭牌核对完整型号。</p>
+        </div>
+        <ul class="lineup">
+            <li><img width="256" height="256" fetchpriority="low" src="assets/ec9555.webp" alt=""><span>De’Longhi</span><b>EC9555</b></li>
+            <li><img width="256" height="256" fetchpriority="low" src="assets/bes870.webp" alt=""><span>Breville</span><b>BES870</b></li>
+            <li><img width="256" height="256" fetchpriority="low" src="assets/gaggiae24.webp" alt=""><span>Gaggia</span><b>Classic E24</b></li>
+            <li><img width="256" height="256" fetchpriority="low" src="assets/crm3149.webp" alt=""><span>Gemilai</span><b>CRM3149</b></li>
+            <li><img width="256" height="256" fetchpriority="low" src="assets/silvia.webp" alt=""><span>Rancilio</span><b>Silvia</b></li>
+            <li><img width="256" height="256" fetchpriority="low" src="assets/pe3366.webp" alt=""><span>Petrus</span><b>PE3366</b></li>
+        </ul>
+        <details>
+          <summary>查看全部 28 款练习机型</summary>
+          <dl>
+            <div><dt>De’Longhi</dt><dd>EC9555 · EC9865 · EC9355 · EC9155 · EC885 · EC685 · ECP35.31</dd></div>
+            <div><dt>Gemilai</dt><dd>CRM3605* · CRM3005E · CRM3007L* · CRM3128* · CRM3145* · CRM3149 · CRM3120C*</dd></div>
+            <div><dt>Breville</dt><dd>BES870 · BES878 · BES500 · BES450</dd></div>
+            <div><dt>Rancilio</dt><dd>Silvia</dd></div>
+            <div><dt>Gaggia</dt><dd>Classic E24</dd></div>
+            <div><dt>Petrus</dt><dd>PE3366 · PE3899* · PE3922*</dd></div>
+            <div><dt>共用 EC685</dt><dd>EC785.BG · EC685.BK EX:4 · EC685.M EX:4 · EC685.R EX:4 · EC685.W EX:4</dd></div>
+            </dl>
+          <p>星号表示近似模型。最后 5 款共用 EC685 的练习流程。请核对完整型号及后缀，实际操作以对应说明书为准。</p>
+        </details>
+        <a class="quiet-link" href="support.html#machines">了解机型支持范围</a>
+      </div>
     </section>
     <section id="access" class="access">
       <div class="wrap">
-        <p class="kicker">iOS &amp; Android</p>
-        <h2>萃炼 Tamply 即将推出。</h2>
-        <p>应用尚未上架，购买尚未开放。年付与终身买断均可解锁全部功能。仅年付提供 3 天免费试用，资格以商店确认为准。</p>
-        <a class="cta" href="support.html#contact">联系开发者</a>
-        <a class="quiet-link" href="terms.html">了解购买方式</a>
+        <div>
+          <p class="kicker">iOS &amp; Android</p>
+          <h2>萃炼正在测试中。</h2>
+        </div>
+        <div>
+          <p>应用尚未上架，购买尚未开放。年付和终身买断均可解锁全部功能。仅年付提供 3 天免费试用，资格以商店确认为准。</p>
+          <div class="actions">
+            <a class="quiet-link" href="support.html#contact">联系开发者</a>
+            <a class="quiet-link" href="terms.html">了解购买方式</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>

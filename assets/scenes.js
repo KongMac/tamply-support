@@ -6,6 +6,17 @@
     const radio = document.getElementById(key);
     if (radio && radio.matches('.choice')) radio.checked = true;
   };
+  // The two hidden views would normally wait to load until after a tap.
+  // Give the hero priority and warm the stills once the tour is near.
+  const preview = q('.preview');
+  if (preview && 'IntersectionObserver' in window) {
+    const warm = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      warm.disconnect();
+      for (const image of preview.querySelectorAll('.phone img')) image.loading = 'eager';
+    }, {rootMargin: '800px 0px'});
+    warm.observe(preview);
+  }
   // Match a shared link, reload, or history navigation to the visible still.
   // Only explicit tab changes update the URL. Scrolling never writes history.
   const sceneIds = new Map([['#tour', 'studio'], ['#extraction', 'guide'], ['#daily-pick', 'daily']]);
@@ -89,7 +100,7 @@
         reveal.unobserve(entry.target);
       }
     }, {threshold: .12});
-    for (const item of document.querySelectorAll('.tour, .exhibit, .ritual, .lineup')) reveal.observe(item);
+    for (const item of document.querySelectorAll('.exhibit')) reveal.observe(item);
   }
   const canvas = q('.exhibit canvas');
   if (!window.BrewPour || !canvas || !canvas.getContext('2d')) return;
