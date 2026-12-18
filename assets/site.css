@@ -1,0 +1,142 @@
+/* BrewPilot · A small, self-contained reading room. */
+:root {
+  color-scheme: dark;
+  --ink: #f7f4ef;
+  --soft: #d8cdbf;
+  --quiet: #b4a695;
+  --amber: #edb671;
+  --line: rgb(244 217 184 / .18);
+  --serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  background: #12100e;
+  color: var(--ink);
+  font: 100%/1.67 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  scroll-padding-top: 24px;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box }
+body, p, h1, h2, h3, ol, ul, dl, dd, figure { margin: 0 }
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse 65% 510px at 79% 0, #2b2016, transparent), #12100e;
+}
+a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px }
+a:hover, summary:hover { color: var(--amber) }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; border-radius: 3px }
+::selection { color: #15110e; background: #e5ad65 }
+.skip { position: fixed; top: 1rem; left: 1rem; z-index: 5; background: #201a14; padding: .5rem 1rem }
+.skip:not(:focus) { transform: translateY(-180%) }
+.wrap { width: min(1120px, 88%); margin: 0 auto }
+header, footer, .brand, .nav, .lang, .mast, .status { display: flex; align-items: center }
+header { min-height: 92px; justify-content: space-between; border-bottom: 1px solid var(--line) }
+header a, footer a, aside a { text-decoration: none }
+.brand { font-size: 1.4rem; font-weight: 570; letter-spacing: -.055em; gap: .65rem; min-height: 46px }
+.mark { width: 26px; height: 26px; display: block; position: relative; margin-right: .15rem; transform: rotate(-42deg) }
+.mark::before, .mark::after { position: absolute; content: "" }
+.mark::before {
+  width: 21px; height: 21px; left: 1px; top: -2px; border-radius: 50%; border: 1.75px solid var(--amber);
+  background: radial-gradient(ellipse 45% 23% at 42% 63%, #ffd497, #ce854b 75%, transparent 85%);
+}
+.mark::after { width: 4px; height: 10px; border-radius: 1px 1px 3px 3px; top: 22px; left: 11.5px; background: var(--amber) }
+.nav { gap: clamp(22px, 3.4vw, 50px); color: var(--soft); font-size: .95rem }
+.nav a { min-height: 44px; display: inline-flex; align-items: center; position: relative }
+.nav a[aria-current] { color: var(--amber) }
+.nav a[aria-current]::after { content: ""; position: absolute; height: 1px; bottom: 1px; width: 100%; background: currentColor }
+.lang { gap: .52em; font-size: .93em }
+.lang::before { content: ""; width: .98em; height: .98em; border-radius: 50%; border: 1px solid; background: linear-gradient(90deg, currentColor 47%, transparent 47%); transform: rotate(28deg) }
+.status { color: var(--amber); font-size: .82rem; letter-spacing: .09em; gap: .78rem }
+:lang(en) .status { letter-spacing: .12em; text-transform: uppercase; font-size: .73rem; font-weight: 500 }
+.status::before { content: ""; width: 1.65rem; height: 1px; background: currentColor }
+h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.19; text-wrap: balance }
+h1 { font-size: clamp(2.65rem, 5.65vw, 5rem); letter-spacing: -.035em; margin: .33em 0 }
+:lang(zh-Hans) h1 { font-weight: 600; line-height: 1.26; letter-spacing: .015em }
+h1 em { color: var(--amber); font-weight: inherit }
+:lang(zh-Hans) h1 em { font-style: normal }
+.lead { color: var(--soft); font-size: clamp(1rem, 1.36vw, 1.18rem); line-height: 1.85; text-wrap: pretty }
+.kicker, .num, aside h2 {
+  color: var(--amber); letter-spacing: .07em; font: 500 .8rem/1.4 ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+.mast { display: block; padding: clamp(46px, 7vw, 92px) 0 clamp(38px, 5vw, 66px) }
+.mast .lead { max-width: 38em }
+.mast .meta { font-size: .88rem; color: var(--quiet); margin-top: 1rem }
+.reading { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2.72fr); gap: clamp(24px, 6vw, 95px); position: relative; align-items: start; padding-bottom: 3rem }
+aside { position: sticky; top: 28px; padding-top: 1.55rem; border-top: 1px solid var(--line) }
+aside h2 { margin-bottom: .9rem; text-transform: uppercase }
+aside a { display: flex; align-items: center; gap: .75rem; color: var(--soft); min-height: 44px; font-size: .95rem }
+aside .num { font-size: .73rem; color: var(--quiet) }
+article { min-width: 0; max-width: 765px }
+article section { padding: clamp(1.65rem, 3vw, 2.6rem) 0; border-top: 1px solid var(--line); overflow-wrap: anywhere }
+article section:target { border-top-color: var(--amber) }
+article section:target .num { color: var(--ink) }
+article h2 { display: flex; align-items: baseline; gap: .8em; font-size: clamp(1.5rem, 2.35vw, 2rem); letter-spacing: -.02em; margin-bottom: .75em }
+:lang(zh-Hans) article h2 { font-weight: 600; line-height: 1.35 }
+article h3 { font-weight: 600; font-size: 1.07rem; margin: 1.35em 0 .4em }
+article p, article li, article dd { color: var(--soft); font-size: 1.04rem; line-height: 1.83; text-wrap: pretty }
+article :is(ol, ul, details, p) + p { margin-top: .9em }
+article strong, article dt { color: var(--ink); font-weight: 570 }
+article a, .email { color: var(--amber) }
+article a:hover, .email:hover { color: #fcdcb7 }
+article .email { display: inline-block; margin: .65em 0 .8em; font-size: clamp(1rem, 2.6vw, 1.4rem) }
+article ol, article ul { padding-inline-start: 1.3em }
+article li { padding-inline-start: .25em }
+article li + li { margin-top: .65em }
+article li::marker { color: var(--amber) }
+details { margin: 1.25rem 0; border: 1px solid var(--line); border-radius: .6rem; background: rgb(253 221 181 / .035); padding: 0 1.2rem }
+summary { color: var(--ink); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.6rem; padding: .65rem 0 }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; color: var(--amber); font-size: 1.25rem }
+details[open] summary::after { content: "−" }
+details[open] { padding-bottom: 1.15rem }
+details p { font-size: .95rem; color: var(--soft) }
+details dl { margin-bottom: .9rem }
+details dl div { padding: .65rem 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(96px, 1fr) 4fr; gap: .75rem }
+details dd { font-size: .97rem; line-height: 1.67 }
+footer { border-top: 1px solid var(--line); padding: 1.7rem 0 2rem; gap: .8rem 1.75rem; flex-wrap: wrap; font-size: .87rem; color: var(--quiet) }
+footer p { margin-right: auto }
+footer a { display:inline-flex; align-items:center; min-height:44px; padding: .35rem 0; color: var(--soft); overflow-wrap: anywhere }
+@media (max-width: 880px) {
+  .wrap { width: 90% }
+  header { min-height: 78px }
+  .reading { display: block }
+  aside { position: static; padding: 1.1rem 0 1.3rem }
+  aside h2 { margin-bottom: .45rem }
+  aside nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .75rem }
+  article { max-width: none }
+}
+@media (max-width: 680px) {
+  .wrap { width: calc(100% - 42px) }
+  header { min-height: 70px }
+  .brand { font-size: 1.15rem; gap: .45rem }
+  .mark { zoom: .82 }
+  .nav { gap: 1.05rem; font-size: .89rem }
+  .lang::before { display: none }
+  .mast { padding: 2.4rem 0 1.75rem }
+  .mast h1 { margin: .3em 0 }
+  aside nav { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  aside a { font-size: .9rem; gap: .45rem; line-height: 1.38 }
+  article h2 { gap: .6em }
+  article p, article li { font-size: 1rem; line-height: 1.78 }
+  details { padding: 0 .85rem }
+  details dl div { display: block }
+  footer { gap: .18rem 1.05rem; padding: 1.2rem 0 }
+  footer p { width: 100% }
+}
+@media (max-width: 400px) {
+  .wrap { width: calc(100% - 30px) }
+  header { flex-wrap: wrap; column-gap: .3rem }
+  .nav { gap: clamp(.55rem, 3vw, .85rem); font-size: .82rem }
+  .brand { font-size: 1.05rem }
+  .lang { font-size: 1em }
+}
+@media (max-height: 590px) { aside { position: static } }
+@media print {
+  :root { color-scheme: light; --ink: #000; --amber: #5a3612; --line: #ccc; --quiet: #444; --soft: #222; background: white }
+  header, .skip, aside, footer a:last-child { display: none }
+  body, body.home { background: white }
+  .wrap { width: 100% }
+  .mast { padding: 1rem 0 }
+  .reading { display: block }
+  article { max-width: none }
+  article section { padding: 1rem 0 }
+  h1, h2, h3 { break-after: avoid }
+  p { orphans: 3; widows: 3 }
+}
