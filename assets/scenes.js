@@ -1,4 +1,34 @@
-// All effects are decorative. The page has no brew controls, saved state or analytics.
+// The ratio example only changes text on this page.
+(() => {
+  'use strict';
+  const scale = document.querySelector('.ratio');
+  if (!scale) return;
+  const dose = scale.querySelector('#grams');
+  const target = scale.querySelector('#yield');
+  const status = scale.querySelector('[role="status"]');
+  const steps = scale.querySelectorAll('button[data-step]');
+  const zh = document.documentElement.lang.startsWith('zh');
+  let grams = Number(dose.textContent);
+  const update = () => {
+    dose.textContent = grams;
+    target.textContent = 2 * grams;
+    status.textContent = zh ? `粉量 ${grams} 克，目标液重 ${2 * grams} 克` :
+      `${grams} grams in, ${2 * grams} grams out`;
+    for (const button of steps) {
+      const next = grams + Number(button.dataset.step);
+      button.disabled = next < 7 || next > 25;
+    }
+  };
+  for (const button of steps) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      grams += Number(button.dataset.step);
+      update();
+    });
+  }
+})();
+
+
 (() => {
   'use strict';
   const q = selector => document.querySelector(selector);
@@ -9,6 +39,14 @@
   // The two hidden views would normally wait to load until after a tap.
   // Give the hero priority and warm the stills once the tour is near.
   const preview = q('.preview');
+  const mobile = window.matchMedia('(max-width: 740px)');
+  const screens = q('.options');
+  // Only narrow layouts use tabs. The desktop gallery shows all three.
+  function syncGroup() {
+    screens?.setAttribute('role', mobile.matches ? 'radiogroup' : 'group');
+  }
+  syncGroup();
+  mobile.addEventListener?.('change', syncGroup);
   if (preview && 'IntersectionObserver' in window) {
     const warm = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
@@ -51,7 +89,7 @@
       if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) advance(link.dataset.preview);
     });
   }
-  // One real app screen at a time. Enhance the still only on browsers
+  // Enhance each real screen only on browsers
   // with a modal top layer, leaving the unenhanced tour fully navigable.
   if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
     const zh = document.documentElement.lang.startsWith('zh');

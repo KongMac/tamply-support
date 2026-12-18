@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index,follow">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#100d0a">
+  <meta name="theme-color" content="#f6f6f2">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src 'self' blob:; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'self'">
   <title>Tamply · Espresso practice and shot logging</title>
   <meta name="description" content="Practice on a 3D espresso machine, compare shots and keep track of your beans. Explore all 28 guided models in Tamply for iOS and Android.">
   <meta property="og:title" content="Tamply · Espresso practice and shot logging">
   <meta property="og:description" content="Practice on a 3D espresso machine, compare shots and keep track of your beans. Explore all 28 guided models in Tamply for iOS and Android.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://kongmac.github.io/tamply-support/assets/espresso.webp">
+  <meta property="og:image" content="https://kongmac.github.io/tamply-support/assets/classic.webp">
   <link rel="alternate" hreflang="zh-Hans" href="../index.html">
   <link rel="icon" type="image/png" href="../assets/icon.png">
   <link rel="stylesheet" href="../assets/site.css">
@@ -23,36 +23,43 @@
 <body class="home" id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap">
-    <a class="brand" href="index.html" aria-current="page"><span class="mark" aria-hidden="true"></span>Tamply</a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#tour">Inside the app</a>
+    <a href="index.html" class="brand" aria-current="page"><span class="mark" aria-hidden="true"></span>Tamply</a>
+    <nav class="nav chapters" aria-label="Main navigation">
+      <a href="#tour" data-preview="studio">Screens</a>
       <a href="#records">Shot log</a>
+      <a href="#ritual">Brew ratio</a>
       <a href="#models">Machines</a>
       <a href="support.html">Support</a>
       <a class="lang" lang="zh-Hans" hreflang="zh-Hans" href="../index.html">中文</a>
     </nav>
   </header>
   <main id="main" tabindex="-1">
-    <section class="opening">
-      <img class="pour" src="../assets/espresso.webp" alt="" width="1536" height="1024" fetchpriority="high">
-      <div class="wrap">
-        <div class="headline">
-          <p class="kicker">Tamply for iOS &amp; Android</p>
-          <h1>Practice espresso<br><em>on your phone.</em></h1>
-          <p class="dek">Learn to tamp, lock in the portafilter and stop a shot in 3D. At your own machine, log the dose, yield and taste.</p>
-          <div class="hero-links">
-            <a class="cta" href="../assets/cremastage-en.mp4" id="watch" aria-haspopup="dialog"><span class="play" aria-hidden="true"></span>Watch film <time datetime="PT24S">00:24</time></a>
-            <a class="quiet-link" href="#tour" data-preview="studio">App tour</a>
-          </div>
-        </div>
+    <section class="opening wrap">
+      <div class="intro">
+        <h1>Tamply</h1>
+        <p class="subtitle">An espresso simulator</p>
       </div>
-      <nav class="chapters wrap" aria-label="Explore Tamply">
-        <a href="#tour" data-preview="studio">The machine</a>
-        <a href="#extraction" data-preview="guide">Guided practice</a>
-        <a href="#records">Shot log</a>
-        <a href="#ritual">Daily recipes</a>
-        <a href="#models">Model list</a>
-      </nav>
+      <div class="info">
+        <p class="dek">Practice locking in the portafilter and pulling a shot in 3D. At your own machine, log the dose, time and taste.</p>
+        <div class="hero-links">
+          <a href="../assets/cremastage-en.mp4" id="watch" aria-haspopup="dialog"><span class="play" aria-hidden="true"></span>Play film <time datetime="PT24S">00:24</time></a>
+          <a class="line-link" href="#extraction" data-preview="guide">See the lesson</a>
+        </div>
+        <p class="os">In testing for iOS and Android</p>
+      </div>
+      <figure class="machine">
+        <div class="drawing">
+          <img class="pour" src="../assets/classic.webp" width="2000" height="1800" fetchpriority="high" alt="Classic E24 model in red, with the brew switch in the middle and the steam knob on the right">
+          <svg viewBox="0 0 1000 900" aria-hidden="true" fill="none">
+            <path d="M397 206 329 138H91 M685 232 787 173H940 M292 493 200 430H79"/>
+            <circle cx="397" cy="206" r="7"/><circle cx="685" cy="232" r="7"/><circle cx="292" cy="493" r="7"/>
+          </svg>
+          <span class="brew">Brew switch</span>
+          <span class="steam">Steam</span>
+          <span class="handle">Portafilter</span>
+        </div>
+        <figcaption>Gaggia Classic E24 <span>Model study</span></figcaption>
+      </figure>
     </section>
     <dialog id="theater" aria-label="Tamply official film">
       <div class="film-bar"><strong>Tamply</strong><button type="button" autofocus>Close　×</button></div>
@@ -60,72 +67,59 @@
       <video playsinline controls preload="none" aria-label="Official film with music and on-screen titles" src="../assets/cremastage-en.mp4"></video>
       <p>A short tour of Tamply, from the machine controls to the shot log.</p>
     </dialog>
-    <section id="tour" class="tour">
+    <section id="tour" class="tour wrap">
       <span id="extraction" class="scene-anchor" aria-hidden="true"></span>
       <span id="daily-pick" class="scene-anchor" aria-hidden="true"></span>
-      <div class="wrap preview">
-        <div class="tour-title">
-          <p class="kicker">Inside the app</p>
-          <h2>Find the<br><em>brew switch.</em></h2>
-        </div>
-        <div class="options" role="radiogroup" aria-label="Choose an app screen">
+      <div class="section-heading">
+        <h2>Inside Tamply</h2>
+        <p>Development build with a sample recipe</p>
+      </div>
+      <div class="preview">
+        <div class="options" role="group" aria-label="Choose a screen">
           <input class="choice" type="radio" name="preview" id="studio" aria-label="Machine" aria-controls="pane-studio" checked>
-          <input class="choice" type="radio" name="preview" id="guide" aria-label="Practice" aria-controls="pane-guide">
+          <input class="choice" type="radio" name="preview" id="guide" aria-label="Extraction" aria-controls="pane-guide">
           <input class="choice" type="radio" name="preview" id="daily" aria-label="Recipe" aria-controls="pane-daily">
           <div class="switches">
             <label for="studio">Machine</label>
-            <label for="guide">Practice</label>
+            <label for="guide">Extraction</label>
             <label for="daily">Recipe</label>
           </div>
-          <div id="pane-studio" class="scene">
-            <div class="scene-note">
-              <h3>Meet the Classic E24</h3>
-              <p>The grinder sits on the left, the machine on the right. Find the group head and steam wand, then see where the portafilter locks in.</p>
-            </div>
-            <div class="camera" aria-hidden="true"><span>Gaggia &nbsp; / &nbsp; Classic E24</span></div>
-            <div class="phone">
-              <img width="1170" height="2532" src="../assets/studio-en.webp" alt="Classic E24 and a separate grinder on the 3D practice bar" loading="lazy">
-            </div>
-          </div>
-          <div id="pane-guide" class="scene">
-            <div class="scene-note">
-              <h3>Stop at 36 grams</h3>
-              <p>Follow the highlight to the middle switch. Press it to start the shot, watch the simulated weight rise, then press again when it reaches 36 grams.</p>
-            </div>
-            <div class="camera" aria-hidden="true"><span>Classic E24 &nbsp; / &nbsp; Extraction</span></div>
-            <div class="phone">
-              <img width="1170" height="2532" src="../assets/guide-en.webp" alt="The Classic E24 lesson highlights its middle coffee switch. Two streams flow into the cup above the simulated weight, target and Stop shot button" loading="lazy">
-            </div>
-          </div>
-          <div id="pane-daily" class="scene">
-            <div class="scene-note">
-              <h3>Try another ratio</h3>
-              <p>Open the daily pick to compare the dose and yield of two recipes. Save the one you’d like to brew again.</p>
-            </div>
-            <div class="camera" aria-hidden="true"><span>Daily pick &nbsp; / &nbsp; Comparison</span></div>
-            <div class="phone">
-              <img width="1170" height="2532" src="../assets/daily-en.webp" alt="A daily recipe example with an extraction ratio and a comparison recipe" loading="lazy">
-            </div>
-          </div>
+          <figure class="scene" id="pane-studio">
+            <div class="phone"><img width="1170" height="2532" src="../assets/studio-en.webp" alt="Classic E24 and a separate grinder on the 3D practice bar" loading="lazy"></div>
+            <figcaption>
+              <h3>Choose a machine</h3>
+              <p>Select the Classic E24 and rotate the view to see how the portafilter lines up with the group head.</p>
+            </figcaption>
+          </figure>
+          <figure class="scene" id="pane-guide">
+            <div class="phone"><img width="1170" height="2532" src="../assets/guide-en.webp" alt="The Classic E24 lesson highlights its middle coffee switch. Two streams flow into the cup above the simulated weight, target and Stop shot button" loading="lazy"></div>
+            <figcaption>
+              <h3>Stop the shot</h3>
+              <p>Press the middle switch. Watch the simulated weight climb and press it again at 36 grams.</p>
+            </figcaption>
+          </figure>
+          <figure class="scene" id="pane-daily">
+            <div class="phone"><img width="1170" height="2532" src="../assets/daily-en.webp" alt="A daily recipe example with an extraction ratio and a comparison recipe" loading="lazy"></div>
+            <figcaption>
+              <h3>Save a recipe</h3>
+              <p>Compare two brew ratios in the daily pick. Save the recipe you’d like to try next.</p>
+            </figcaption>
+          </figure>
         </div>
-        <small>Development build with a sample recipe. The simulation cannot operate your machine.</small>
       </div>
     </section>
     <section id="records" class="logbook">
-      <div class="wrap two">
-        <div>
-          <p class="kicker">Shot log</p>
-          <h2>How did you make<br><em>that last cup?</em></h2>
-          <p>Same beans. Same 18 grams in the basket. But today you pulled 3.5 grams more espresso in four seconds less.</p>
-          <p>Keep the grind, dose, yield and time alongside your tasting notes. When you want yesterday’s coffee again, you have a place to start.</p>
-          <a class="quiet-link" href="support.html#manual">How to log a shot</a>
+      <div class="wrap log">
+        <div class="log-copy">
+          <h2>Shot log</h2>
+          <p>Keep your grind setting, dose, yield and time alongside tasting notes. Pull up a favourite shot before the next bag.</p>
         </div>
         <div class="exhibit">
           <canvas width="520" height="460" aria-hidden="true"></canvas>
-          <div class="paper">
-            <div class="receipt-head"><b>Tamply</b><span>Sample log</span></div>
-            <p class="drink">Espresso</p>
+        </div>
+        <div class="paper">
             <table>
+              <caption>Example log · One bag of beans</caption>
               <thead>
                 <tr><th scope="col">Classic E24</th><th scope="col">Yesterday</th><th scope="col">Today</th></tr>
               </thead>
@@ -136,29 +130,38 @@
                 <tr><th scope="row">Taste</th><td>Balanced</td><td>Tart</td></tr>
               </tbody>
             </table>
-            <p class="tasting">Next time, stop the shot at 36 g.</p>
-          </div>
+          <a class="line-link" href="support.html#manual">How to log a shot</a>
         </div>
       </div>
     </section>
-    <section id="ritual" class="ritual">
-      <img src="../assets/flight.webp" alt="" width="1536" height="1024" fetchpriority="low">
-      <div class="wrap">
-        <p class="kicker">Daily recipes</p>
-        <h2>A recipe that<br><em>fits your basket.</em></h2>
-        <p>The recipe calls for 19 grams in and 38 out, but your basket holds 18. Tamply keeps the ratio and gives you a new target of 36 grams.</p>
-        <a href="#daily-pick" data-preview="daily" class="quiet-link">See a sample recipe</a>
+    <section id="ritual" class="ritual wrap">
+      <div>
+        <h2>Brew ratio</h2>
+        <p>The recipe calls for 19 g of coffee and 38 g of espresso. Change the dose to suit your basket and keep the same 1 to 2 ratio.</p>
+        <a class="line-link" href="#daily-pick" data-preview="daily">View the recipe screen</a>
+      </div>
+      <div class="ratio" role="group" aria-label="Example at a one to two ratio">
+        <div class="dose">
+          <span>Coffee in</span>
+          <div class="measure">
+            <button hidden type="button" data-step="-1" aria-label="Decrease dose by one gram">−</button>
+            <b><span id="grams">18</span> <small>g</small></b>
+            <button hidden type="button" data-step="1" aria-label="Increase dose by one gram">+</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 60 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M0 13h57M45 1l12 12-12 12"/></svg>
+        <div class="yield">
+          <span>Espresso out</span>
+          <div class="measure"><b><span id="yield">36</span> <small>g</small></b></div>
+        </div>
+        <div class="sr-only" role="status"></div>
       </div>
     </section>
-    <section id="models" class="models">
-      <div class="wrap">
-        <div class="collection">
-          <div>
-            <p class="kicker">Machine library</p>
-            <h2>Find <em>your machine.</em></h2>
-          </div>
-          <p>Guided 3D practice covers 28 models from 6 brands. Another 464 have reference notes, a timer and manual logging. Check the full model number on your machine.</p>
-        </div>
+    <section id="models" class="models wrap">
+      <div class="section-heading">
+        <h2>Machines</h2>
+        <p>Guided practice for 28 models across 6 brands. Another 464 have reference notes, a timer and manual logging.</p>
+      </div>
         <ul class="lineup">
             <li><img width="256" height="256" fetchpriority="low" src="../assets/ec9555.webp" alt=""><span>De’Longhi</span><b>EC9555</b></li>
             <li><img width="256" height="256" fetchpriority="low" src="../assets/bes870.webp" alt=""><span>Breville</span><b>BES870</b></li>
@@ -180,20 +183,16 @@
             </dl>
           <p>An asterisk marks an approximate model. The final five variants share the EC685 practice steps. Check the full suffix and use the manual for your machine.</p>
         </details>
-        <a class="quiet-link" href="support.html#machines">About model support</a>
-      </div>
+      <a class="line-link" href="support.html#machines">About model support</a>
     </section>
     <section id="access" class="access">
       <div class="wrap">
+        <h2>Availability</h2>
         <div>
-          <p class="kicker">iOS &amp; Android</p>
-          <h2>Tamply is in testing.</h2>
-        </div>
-        <div>
-          <p>The app is not yet available in stores. Purchases are not open yet. Both annual and lifetime plans unlock all features. Only the annual plan offers a 3-day free trial, subject to store eligibility.</p>
+          <p>The app is not yet available in stores. Purchases are not open yet. An annual subscription or a lifetime purchase unlocks all features. Only the annual plan offers a 3-day free trial, subject to store eligibility.</p>
           <div class="actions">
-            <a class="quiet-link" href="support.html#contact">Contact the developer</a>
-            <a class="quiet-link" href="terms.html">Plan details</a>
+            <a class="line-link" href="support.html#contact">Contact the developer</a>
+            <a class="line-link" href="terms.html">Purchase terms</a>
           </div>
         </div>
       </div>
