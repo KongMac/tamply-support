@@ -38,10 +38,31 @@ dialog::backdrop { background: #111111f2 }
 }
 .still-viewer img { width: auto; max-width: 96vw; height: auto; max-height: calc(98dvh - 56px); border-radius: 0; object-fit: contain }
 
-/* Cabinet front, artwork drawn on the same 1000 x 900 grid as the render. */
-.home { --pad: clamp(3.5rem, 6.25vw, 6.6rem) }
+/* Espresso photography, warm paper and dark roast sections. */
+.home {
+  --pad: clamp(3.5rem, 6.25vw, 6.6rem);
+  --ground: #100e0c;
+  background: var(--ground);
+}
+.home main { background: #f6f2ea }
+.tour, .models {
+  --ink: #261f19;
+  --soft: #43392e;
+  --quiet: #645444;
+  --accent: #945021;
+  --amber: #834217;
+  --line: #38210f33;
+  color-scheme: light;
+  color: var(--ink);
+}
 .home .wrap { width: min(1220px,88%) }
-.home header { min-height: 82px }
+.home header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  min-height: 82px;
+  text-shadow: 0 1px 8px #170b05;
+}
 .home .nav { color: var(--ink); font-weight: 520 }
 .home h1, .home h2, .home h3 { color: inherit; font-weight: 650; letter-spacing: -.044em; text-wrap: balance }
 .home h1 { font-size: clamp(5rem,8vw,8.35rem); line-height: 1.03; letter-spacing: -.08em; margin: 0 }
@@ -50,16 +71,33 @@ dialog::backdrop { background: #111111f2 }
 html:lang(zh) .home h1 { font-size: clamp(5.6rem,8.7vw,9rem); letter-spacing: -.055em; margin-left: -.05em; font-weight: 720 }
 html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: -.025em }
 .home p { text-wrap: pretty }
-.opening {
-  display: grid; align-items: start; grid-template-columns: 38% 62%;
-  grid-template-rows: 1fr 1fr;
-  padding: clamp(1.65rem,2.65vw,3rem) 0 clamp(2.8rem,3.25vw,3.5rem);
+.opening, .ritual {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  background: #0b0806;
 }
-.intro, .info { padding-left: 0; z-index: 1 }
-.intro { grid-area: 1 / 1; align-self: end; margin-bottom: 1.3rem }
-.subtitle { font-size: clamp(1.55rem,2.44vw,2.6rem); margin-top: .45em; letter-spacing: -.045em; line-height: 1.24; font-weight: 560 }
+.opening { min-height: clamp(630px, max(89svh, 54vw), 1180px); padding: 126px 0 66px }
+.opening > img, .ritual > img, .opening::after, .ritual::after {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.opening > img { object-position: 52% 43%; filter: saturate(.76) brightness(.96) }
+.opening::after, .ritual::after { content: ""; z-index: -1 }
+.opening::after {
+  background: linear-gradient(180deg, #0a0806ca, transparent 22% 70%, #080603a6),
+    linear-gradient(90deg, #0c0907cf, #0d09066e 40%, transparent 68%);
+}
+.intro { margin-bottom: 1.35rem }
+.info { width: 48% }
+.subtitle { color: #f2d2a6; font-size: clamp(1.55rem,2.44vw,2.6rem); margin-top: .45em; letter-spacing: -.045em; line-height: 1.24; font-weight: 560 }
 html:lang(zh) .subtitle { font-weight: 570; letter-spacing: -.03em }
-.info { grid-area: 2 / 1 }
 .dek, .log-copy p, .ritual p, .access p, .section-heading p, .scene p {
   font-size: clamp(1.02rem,1.25vw,1.16rem); line-height: 1.68; color: var(--soft);
 }
@@ -72,12 +110,13 @@ html:lang(zh) .subtitle { font-weight: 570; letter-spacing: -.03em }
   min-height: 46px; font-size: 1rem; font-weight: 550;
 }
 .line-link { text-decoration-thickness: 1px; text-underline-offset: .34em }
-#watch { background: var(--ink); text-decoration: none; color: white; border-radius: 5px; padding: .8em 1.32em }
-#watch:hover { background: #b82f15 }
-#watch time { font-variant-numeric: tabular-nums; font-weight: 400; font-size: .85rem; color: #e5e4dc }
+#watch { background: var(--ink); text-decoration: none; color: #21160a; border-radius: 5px; padding: .8em 1.32em }
+#watch:hover { background: #ffdcaa }
+#watch time { font-variant-numeric: tabular-nums; font-weight: 400; font-size: .85rem; color: #4b3a2d }
 .play { width: 0; border: .35em solid transparent; border-right: 0; border-left: .56em solid }
 .os { color: var(--quiet); font-size: .9rem }
-.machine { margin-left: 2.5%; width: min(97.5%,720px); justify-self: center; grid-area: 1 / 2 / 3 / 3; align-self: center; position: relative }
+.catalog { display: grid; grid-template-columns: 46% 50%; justify-content: space-between; align-items: center }
+.machine { width: 100%; justify-self: center }
 .drawing { position: relative; width: 100%; aspect-ratio: 10 / 9; isolation: isolate }
 .drawing img, .drawing svg { position: absolute; inset: 0; width: 100%; height: 100% }
 .drawing img {
@@ -94,7 +133,7 @@ html:lang(zh) .subtitle { font-weight: 570; letter-spacing: -.03em }
 .machine figcaption span { font-size: .9em; margin-left: .6em; color: var(--quiet) }
 
 /* Native screen details. Keep the uncut image in the full-size viewer. */
-.tour, .ritual, .models { padding-block: var(--pad); position: relative; border-top: 1px solid var(--line) }
+.tour, .models { padding-block: var(--pad); position: relative }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1.1rem 2rem; margin-bottom: clamp(1.8rem,3.5vw,3.35rem) }
 .section-heading p { max-width: 36em; color: var(--quiet); font-size: 1rem }
 .scene-anchor { position: absolute; top: 0; left: 0 }
@@ -128,74 +167,87 @@ html:lang(zh) .subtitle { font-weight: 570; letter-spacing: -.03em }
   .scene:has(.enlarge-still:hover) h3, .scene:has(.enlarge-still:hover) h3::after { color: var(--amber) }
 }
 
-/* One real example rather than a facsimile of an app screen. */
-.logbook { background: #20201e; color: white }
+/* Comparing two extractions. */
+.logbook { background: #191511; color: white }
 .log { padding-block: var(--pad); display: grid; grid-template-columns: 40% 50%; column-gap: 10%; row-gap: 2rem }
 .log-copy { grid-area: 1 / 2; align-self: end }
-.log-copy p { max-width: 30em; margin-top: 1.35rem; color: #cfceca }
+.log-copy p { max-width: 30em; margin-top: 1.35rem; color: #e1d7c9 }
 .exhibit { grid-area: 1 / 1 / 3 / 2; align-self: center }
 .exhibit canvas { display: none }
 .illustrated canvas { display: block; width: 100%; height: auto; aspect-ratio: 520 / 460 }
 .log:not(:has(.illustrated)) .log-copy { grid-area: 1 / 1; align-self: start }
 .paper { grid-area: 2 / 2; align-self: start }
 .paper table { width: 100%; text-align: right; border-collapse: collapse; font-variant-numeric: tabular-nums }
-.paper caption { color: #c4c4bf; text-align: left; font-size: .9rem; margin-bottom: .7rem }
+.paper caption { color: #beaf9e; text-align: left; font-size: .9rem; margin-bottom: .7rem }
 .paper :is(th,td) { padding: .46rem 0; border-top: 1px solid #ffffff42; font-weight: 450 }
-.paper :is(th,td):first-child { text-align: left; color: #cfceca }
+.paper :is(th,td):first-child { text-align: left; color: #e1d7c9 }
 .paper th { font-size: .93rem }
 .paper td { font-size: 1.16rem }
 .paper .line-link { margin-top: .9rem }
-.paper .line-link:hover { color: #ffa38b }
-.ritual, .access .wrap { display: grid; grid-template-columns: 40% 50%; column-gap: 10%; row-gap: 2rem; align-items: center }
-.ritual p { margin: 1.35rem 0 1rem; max-width: 24em }
+.paper .line-link:hover { color: #f2ce9d }
+.access .wrap { display: grid; grid-template-columns: 40% 50%; column-gap: 10%; row-gap: 2rem; align-items: center }
+.ritual { min-height: min(53vw,910px); padding-block: var(--pad) }
+.ritual > img { object-position: 60% 50%; filter: saturate(.78) }
+.ritual::after { background: linear-gradient(90deg,#0b0806ee 0%, #0b0806ad 39%, transparent 69%) }
+.ritual p { max-width: min(23em,42%); margin: 1.35rem 0 0 }
+.ritual .line-link { margin-top: 1.65rem }
+.ritual .ratio { width: min(47%,465px); margin-top: 2rem; justify-content: space-between }
 .ratio { display: flex; justify-content: space-evenly; align-items: center; text-align: center; gap: 1rem }
 .ratio svg { width: 10%; margin-top: 1.7rem }
 .measure { margin-top: .65rem; display: flex; gap: clamp(.3rem,1vw,1.2rem); align-items: center; justify-content: center }
-.measure b { white-space: nowrap; min-width: 1.45em; font-size: clamp(3.25rem,5vw,5.25rem); line-height: 1.1; letter-spacing: -.06em; font-weight: 560; font-variant-numeric: tabular-nums }
+.measure b { white-space: nowrap; min-width: 1.45em; font-size: clamp(2.75rem,4.4vw,4.3rem); line-height: 1.1; letter-spacing: -.06em; font-weight: 560; font-variant-numeric: tabular-nums }
 .measure small { font-size: .5em; vertical-align: .12em; margin-left: -.15em }
-.measure button { color: var(--ink); font: 400 1.45rem/1 var(--sans); width: 44px; height: 44px; background: transparent; border: 1px solid #a09f98; border-radius: 50%; cursor: pointer }
-.measure button:hover { background: white; border-color: currentColor }
+.measure button { color: var(--ink); font: 400 1.45rem/1 var(--sans); width: 44px; height: 44px; background: transparent; border: 1px solid #fff6e680; border-radius: 50%; cursor: pointer }
+.measure button:hover { background: #fff6e624; border-color: currentColor }
 .measure button:disabled { opacity: .35; cursor: default }
 @media (min-width: 741px) and (max-width: 900px) { .ratio { font-size: .88rem } }
 .yield { white-space: nowrap }
-.yield b { color: #c83215 }
+.yield b { color: #f2ce9d }
 .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap }
-.lineup { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 1.8rem 1.4rem }
+.lineup { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.8rem 1.4rem }
 .lineup li { display: flex; flex-direction: column; align-items: center; font-size: .94rem; text-align: center }
-.lineup img { width: 100%; height: auto; max-width: 180px; margin-bottom: .9rem }
+.lineup img { width: 100%; height: auto; max-width: 152px; margin-bottom: .9rem }
 .lineup span { color: var(--quiet) }
 .lineup b { font-size: clamp(1.08rem,1.45vw,1.36rem); font-weight: 550; letter-spacing: -.03em }
 .models details { margin: 2.8rem 0 .7rem; border-width: 1px 0; padding-inline: 0 }
 .models summary { min-height: 72px; font-weight: 550; font-size: 1.15rem }
 .models summary::after { font-size: 1.55rem }
 .models details[open] { padding-bottom: 1.5rem }
-.access { padding-block: 4rem; background: #e9e9e4 }
+.access { padding-block: 4rem; background: #17130f }
 .access .wrap { align-items: start }
 .actions { margin-top: 1rem }
-.home footer { border-top: none }
+.home footer { border-color: var(--line) }
 @media (max-width: 1030px) {
   .home .wrap { width: 90% }
-  .intro, .info { padding-left: 0 }
+  .ritual .ratio { width: 49% }
   .hero-links { gap: .6rem 1rem }
   #watch { padding: .75rem .95rem }
   .hero-links a { font-size: .91rem }
   .home .nav { gap: 1.3rem; font-size: .9rem }
-  .log, .ritual, .access .wrap { grid-template-columns: 41% 53%; column-gap: 6% }
-  .lineup { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .log, .access .wrap { grid-template-columns: 41% 53%; column-gap: 6% }
+  .lineup { column-gap: .6rem }
   .lineup img { max-width: 154px }
 }
 @media (max-width: 880px) {
   .home header { min-height: 74px }
   .home .nav { gap: .98rem }
   .home .nav [href="#ritual"] { display: none }
-  .opening { grid-template-columns: 42% 58%; padding-block: 2.8rem; grid-template-rows: min-content auto }
+  .opening { min-height: clamp(575px,76svh,710px); padding-block: 108px 54px }
+  .opening::after { background: linear-gradient(#090602c7,transparent 25% 70%,#090602ba),linear-gradient(90deg,#090603ef 0%,#0906038a 45%, transparent 72%) }
+  .ritual > img { object-position: 51% 50% }
+  .ritual::after { background: linear-gradient(90deg,#0b0806eb 0%, #0b0806b8 45%, transparent 74%) }
+  .ritual .ratio { width: 51% }
+  .ritual p { max-width: 48% }
+  .lineup b { font-size: 1rem }
+  .lineup li { font-size: .8rem }
   .intro { margin-bottom: 1rem }
   .home h1 { font-size: 4.75rem }
   html:lang(zh) .home h1 { font-size: 5rem }
-  .subtitle { font-size: 1.45rem }
+  .subtitle { color: #f2d2a6; font-size: 1.45rem }
   .hero-links { margin: 1rem 0 .65rem; gap: .8rem }
   .hero-links a, #watch { font-size: .86rem }
-  .machine { margin-left: 0 }
+  .steam { right: 1% }
+  .brew { left: 4% }
   .drawing span { font-size: .75rem }
   .measure b { font-size: 2.8rem }
   .ratio { gap: .5rem; justify-content: space-between }
@@ -207,14 +259,22 @@ html:lang(zh) .subtitle { font-weight: 570; letter-spacing: -.03em }
   .home .nav a[href="#tour"], .home .nav a[href="#records"] { display: none }
   .home .nav { font-size: .85rem; gap: .85rem }
   .home .lang { margin: 0 }
-  .opening { grid-template-columns: 100%; grid-template-rows: auto auto auto; padding: 2.5rem 0 2.8rem }
-  .intro, .info, .machine { grid-area: auto }
+  .opening, .ritual { display: block; min-height: 0 }
+  .opening { padding: clamp(310px,95vw,535px) 0 3rem }
+  .opening > img, .opening::after { height: clamp(360px,112vw,655px); object-position: 92% center }
+  .opening::after { background: linear-gradient(#080603e6,transparent 27% 53%,#0b0806b0 77%,#0b0806) }
+  .info { width: 100%; margin-top: 1.25rem }
+  .ritual { padding-top: clamp(270px,84vw,480px) }
+  .ritual > img, .ritual::after { height: clamp(344px,109vw,590px); object-position: 98% center }
+  .ritual::after { background: linear-gradient(transparent 46%,#0b0806 98%) }
+  .ritual .ratio, .ritual p { width: 100%; max-width: 420px }
+  .catalog { display: block }
   .intro { display: flex; align-items: baseline; gap: 1.15rem; margin: 0 }
   .home h1 { font-size: clamp(3.2rem,12vw,5rem) }
   html:lang(zh) .home h1 { font-size: clamp(3.6rem,14vw,5rem) }
   .subtitle { margin: 0; font-size: clamp(1.18rem,4.85vw,1.75rem) }
   html:lang(en) .intro { flex-wrap: wrap; gap: .65rem 1.3rem }
-  .machine { grid-row: 2; margin: 1.25rem auto 1.65rem; width: min(100%,450px) }
+  .machine { margin: 2rem auto 2.5rem; width: min(100%,450px) }
   .drawing span { font-size: clamp(.68rem,3.1vw,.85rem) }
   .steam { right: 0 }
   .drawing svg { overflow: visible }
@@ -242,10 +302,10 @@ html:lang(zh) .subtitle { font-weight: 570; letter-spacing: -.03em }
 
   .scene h3 { margin-top: 1.1rem }
   .scene p { max-width: none }
-  .log, .ritual, .access .wrap { grid-template-columns: 100%; gap: 1.5rem }
+  .log, .access .wrap { grid-template-columns: 100%; gap: 1.5rem }
   .log .log-copy, .log .exhibit, .log .paper { grid-area: auto }
   .exhibit { width: min(78%, 330px); margin-inline: auto }
-  .ratio { margin-top: 1rem }
+  .ritual .ratio { margin-top: 1.4rem }
   .measure b { font-size: clamp(2.5rem,10vw,3.5rem) }
   .measure { gap: .65rem }
   .lineup { gap: 1.6rem .65rem }
@@ -276,6 +336,9 @@ html:lang(zh) .subtitle { font-weight: 570; letter-spacing: -.03em }
 }
 @media print {
   .drawing img { mask: none }
+  .opening > img, .opening::after, .ritual > img, .ritual::after { display: none }
+  .home .opening, .home .ritual, .home .access { min-height: 0; background: white; color: black }
+  .home .subtitle, .home .os, .home .dek, .home .ritual p, .home .yield b, .home .access p { color: black }
   .home section { break-inside: avoid; padding-block: 1.25rem }
   .logbook { background: white; color: black }
   .log-copy p, .paper :is(th,td):first-child, .paper caption { color: #222 }

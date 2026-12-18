@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index,follow">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#f6f6f2">
+  <meta name="theme-color" content="#100d0a">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src 'self' blob:; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'self'">
   <title>Tamply · Espresso practice and shot logging</title>
   <meta name="description" content="Practice on a 3D espresso machine, compare shots and keep track of your beans. Explore all 28 guided models in Tamply for iOS and Android.">
   <meta property="og:title" content="Tamply · Espresso practice and shot logging">
   <meta property="og:description" content="Practice on a 3D espresso machine, compare shots and keep track of your beans. Explore all 28 guided models in Tamply for iOS and Android.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://kongmac.github.io/tamply-support/assets/classic.webp">
+  <meta property="og:image" content="https://kongmac.github.io/tamply-support/assets/espresso.webp">
   <link rel="alternate" hreflang="zh-Hans" href="../index.html">
   <link rel="icon" type="image/png" href="../assets/icon.png">
   <link rel="stylesheet" href="../assets/site.css">
@@ -34,32 +34,22 @@
     </nav>
   </header>
   <main id="main" tabindex="-1">
-    <section class="opening wrap">
-      <div class="intro">
-        <h1>Tamply</h1>
-        <p class="subtitle">An espresso simulator</p>
-      </div>
-      <div class="info">
-        <p class="dek">Practice locking in the portafilter and pulling a shot in 3D. At your own machine, log the dose, time and taste.</p>
-        <div class="hero-links">
-          <a href="../assets/cremastage-en.mp4" id="watch" aria-haspopup="dialog"><span class="play" aria-hidden="true"></span>Play film <time datetime="PT24S">00:24</time></a>
-          <a class="line-link" href="#extraction" data-preview="guide">See the lesson</a>
+    <section class="opening">
+      <img class="pour" src="../assets/espresso.webp" width="1536" height="1024" alt="" fetchpriority="high">
+      <div class="wrap">
+        <div class="intro">
+          <h1>Tamply</h1>
+          <p class="subtitle">An espresso simulator</p>
         </div>
-        <p class="os">In testing for iOS and Android</p>
-      </div>
-      <figure class="machine">
-        <div class="drawing">
-          <img class="pour" src="../assets/classic.webp" width="2000" height="1800" fetchpriority="high" alt="Classic E24 model in red, with the brew switch in the middle and the steam knob on the right">
-          <svg viewBox="0 0 1000 900" aria-hidden="true" fill="none">
-            <path d="M397 206 329 138H91 M685 232 787 173H940 M292 493 200 430H79"/>
-            <circle cx="397" cy="206" r="7"/><circle cx="685" cy="232" r="7"/><circle cx="292" cy="493" r="7"/>
-          </svg>
-          <span class="brew">Brew switch</span>
-          <span class="steam">Steam</span>
-          <span class="handle">Portafilter</span>
+        <div class="info">
+          <p class="dek">Practice locking in the portafilter and pulling a shot in 3D. At your own machine, log the dose, time and taste.</p>
+          <div class="hero-links">
+            <a href="../assets/cremastage-en.mp4" id="watch" aria-haspopup="dialog"><span class="play" aria-hidden="true"></span>Play film <time datetime="PT24S">00:24</time></a>
+            <a class="line-link" href="#extraction" data-preview="guide">See the lesson</a>
+          </div>
+          <p class="os">In testing for iOS and Android</p>
         </div>
-        <figcaption>Gaggia Classic E24 <span>Model study</span></figcaption>
-      </figure>
+      </div>
     </section>
     <dialog id="theater" aria-label="Tamply official film">
       <div class="film-bar"><strong>Tamply</strong><button type="button" autofocus>Close　×</button></div>
@@ -134,27 +124,28 @@
         </div>
       </div>
     </section>
-    <section id="ritual" class="ritual wrap">
-      <div>
+    <section id="ritual" class="ritual">
+      <img src="../assets/flight.webp" alt="" width="1536" height="1024" fetchpriority="low">
+      <div class="wrap">
         <h2>Brew ratio</h2>
         <p>The recipe calls for 19 g of coffee and 38 g of espresso. Change the dose to suit your basket and keep the same 1 to 2 ratio.</p>
-        <a class="line-link" href="#daily-pick" data-preview="daily">View the recipe screen</a>
-      </div>
-      <div class="ratio" role="group" aria-label="Example at a one to two ratio">
-        <div class="dose">
-          <span>Coffee in</span>
-          <div class="measure">
-            <button hidden type="button" data-step="-1" aria-label="Decrease dose by one gram">−</button>
-            <b><span id="grams">18</span> <small>g</small></b>
-            <button hidden type="button" data-step="1" aria-label="Increase dose by one gram">+</button>
+        <div class="ratio" role="group" aria-label="Example at a one to two ratio">
+          <div class="dose">
+            <span>Coffee in</span>
+            <div class="measure">
+              <button hidden type="button" data-step="-1" aria-label="Decrease dose by one gram">−</button>
+              <b><span id="grams">18</span> <small>g</small></b>
+              <button hidden type="button" data-step="1" aria-label="Increase dose by one gram">+</button>
+            </div>
           </div>
+          <svg viewBox="0 0 60 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M0 13h57M45 1l12 12-12 12"/></svg>
+          <div class="yield">
+            <span>Espresso out</span>
+            <div class="measure"><b><span id="yield">36</span> <small>g</small></b></div>
+          </div>
+          <div class="sr-only" role="status"></div>
         </div>
-        <svg viewBox="0 0 60 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M0 13h57M45 1l12 12-12 12"/></svg>
-        <div class="yield">
-          <span>Espresso out</span>
-          <div class="measure"><b><span id="yield">36</span> <small>g</small></b></div>
-        </div>
-        <div class="sr-only" role="status"></div>
+        <a class="line-link" href="#daily-pick" data-preview="daily">View the recipe screen</a>
       </div>
     </section>
     <section id="models" class="models wrap">
@@ -162,6 +153,20 @@
         <h2>Machines</h2>
         <p>Guided practice for 28 models across 6 brands. Another 464 have reference notes, a timer and manual logging.</p>
       </div>
+      <div class="catalog">
+        <figure class="machine">
+          <div class="drawing">
+            <img src="../assets/classic.webp" width="2000" height="1800" fetchpriority="low" alt="Classic E24 model in red, with the brew switch in the middle and the steam knob on the right">
+            <svg viewBox="0 0 1000 900" aria-hidden="true" fill="none">
+              <path d="M397 206 329 138H91 M685 232 787 173H940 M292 493 200 430H79"/>
+              <circle cx="397" cy="206" r="7"/><circle cx="685" cy="232" r="7"/><circle cx="292" cy="493" r="7"/>
+            </svg>
+            <span class="brew">Brew switch</span>
+            <span class="steam">Steam</span>
+            <span class="handle">Portafilter</span>
+          </div>
+          <figcaption>Gaggia Classic E24 <span>Model study</span></figcaption>
+        </figure>
         <ul class="lineup">
             <li><img width="256" height="256" fetchpriority="low" src="../assets/ec9555.webp" alt=""><span>De’Longhi</span><b>EC9555</b></li>
             <li><img width="256" height="256" fetchpriority="low" src="../assets/bes870.webp" alt=""><span>Breville</span><b>BES870</b></li>
@@ -170,6 +175,7 @@
             <li><img width="256" height="256" fetchpriority="low" src="../assets/silvia.webp" alt=""><span>Rancilio</span><b>Silvia</b></li>
             <li><img width="256" height="256" fetchpriority="low" src="../assets/pe3366.webp" alt=""><span>Petrus</span><b>PE3366</b></li>
         </ul>
+      </div>
         <details>
           <summary>Browse all 28 practice models</summary>
           <dl>

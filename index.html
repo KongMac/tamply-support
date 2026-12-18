@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index,follow">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#f6f6f2">
+  <meta name="theme-color" content="#100d0a">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src 'self' blob:; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'self'">
   <title>萃炼 Tamply · 意式咖啡机 3D 练习与萃取记录</title>
   <meta name="description" content="在手机上跟着 3D 意式咖啡机练压粉、锁手柄和停泵。看看萃炼支持的 28 款机型，了解如何记录和对照每一杯。">
   <meta property="og:title" content="萃炼 Tamply · 意式咖啡机 3D 练习与萃取记录">
   <meta property="og:description" content="在手机上跟着 3D 意式咖啡机练压粉、锁手柄和停泵。看看萃炼支持的 28 款机型，了解如何记录和对照每一杯。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://kongmac.github.io/tamply-support/assets/classic.webp">
+  <meta property="og:image" content="https://kongmac.github.io/tamply-support/assets/espresso.webp">
   <link rel="alternate" hreflang="en" href="en/index.html">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="stylesheet" href="assets/site.css">
@@ -34,32 +34,22 @@
     </nav>
   </header>
   <main id="main" tabindex="-1">
-    <section class="opening wrap">
-      <div class="intro">
-        <h1>萃炼</h1>
-        <p class="subtitle">意式咖啡机模拟器</p>
-      </div>
-      <div class="info">
-        <p class="dek">先在手机上练习锁手柄、开泵和停泵。<br>用真机时，记下每杯的粉量、时间和味道。</p>
-        <div class="hero-links">
-          <a href="assets/cremastage-zh.mp4" id="watch" aria-haspopup="dialog"><span class="play" aria-hidden="true"></span>播放短片 <time datetime="PT24S">00:24</time></a>
-          <a class="line-link" href="#extraction" data-preview="guide">查看跟练画面</a>
+    <section class="opening">
+      <img class="pour" src="assets/espresso.webp" width="1536" height="1024" alt="" fetchpriority="high">
+      <div class="wrap">
+        <div class="intro">
+          <h1>萃炼</h1>
+          <p class="subtitle">意式咖啡机模拟器</p>
         </div>
-        <p class="os">iOS 和 Android 版本测试中</p>
-      </div>
-      <figure class="machine">
-        <div class="drawing">
-          <img class="pour" src="assets/classic.webp" width="2000" height="1800" fetchpriority="high" alt="红色 Classic E24 的三维示意图，中间是咖啡键，蒸汽旋钮在机身右侧">
-          <svg viewBox="0 0 1000 900" aria-hidden="true" fill="none">
-            <path d="M397 206 329 138H91 M685 232 787 173H940 M292 493 200 430H79"/>
-            <circle cx="397" cy="206" r="7"/><circle cx="685" cy="232" r="7"/><circle cx="292" cy="493" r="7"/>
-          </svg>
-          <span class="brew">咖啡键</span>
-          <span class="steam">蒸汽旋钮</span>
-          <span class="handle">冲煮手柄</span>
+        <div class="info">
+          <p class="dek">先在手机上练习锁手柄、开泵和停泵。<br>用真机时，记下每杯的粉量、时间和味道。</p>
+          <div class="hero-links">
+            <a href="assets/cremastage-zh.mp4" id="watch" aria-haspopup="dialog"><span class="play" aria-hidden="true"></span>播放短片 <time datetime="PT24S">00:24</time></a>
+            <a class="line-link" href="#extraction" data-preview="guide">查看跟练画面</a>
+          </div>
+          <p class="os">iOS 和 Android 版本测试中</p>
         </div>
-        <figcaption>Gaggia Classic E24 <span>模型示意</span></figcaption>
-      </figure>
+      </div>
     </section>
     <dialog id="theater" aria-label="Tamply 官方宣传片">
       <div class="film-bar"><strong>Tamply</strong><button type="button" autofocus>关闭　×</button></div>
@@ -134,27 +124,28 @@
         </div>
       </div>
     </section>
-    <section id="ritual" class="ritual wrap">
-      <div>
+    <section id="ritual" class="ritual">
+      <img src="assets/flight.webp" alt="" width="1536" height="1024" fetchpriority="low">
+      <div class="wrap">
         <h2>配方换算</h2>
         <p>这份配方用 19 克粉，萃出 38 克咖啡液。换个粉碗，按 1∶2 的比例算算要萃多少。</p>
-        <a class="line-link" href="#daily-pick" data-preview="daily">查看配方画面</a>
-      </div>
-      <div class="ratio" role="group" aria-label="一比二粉液比示例">
-        <div class="dose">
-          <span>咖啡粉</span>
-          <div class="measure">
-            <button hidden type="button" data-step="-1" aria-label="减少一克咖啡粉">−</button>
-            <b><span id="grams">18</span> <small>g</small></b>
-            <button hidden type="button" data-step="1" aria-label="增加一克咖啡粉">+</button>
+        <div class="ratio" role="group" aria-label="一比二粉液比示例">
+          <div class="dose">
+            <span>咖啡粉</span>
+            <div class="measure">
+              <button hidden type="button" data-step="-1" aria-label="减少一克咖啡粉">−</button>
+              <b><span id="grams">18</span> <small>g</small></b>
+              <button hidden type="button" data-step="1" aria-label="增加一克咖啡粉">+</button>
+            </div>
           </div>
+          <svg viewBox="0 0 60 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M0 13h57M45 1l12 12-12 12"/></svg>
+          <div class="yield">
+            <span>目标液重</span>
+            <div class="measure"><b><span id="yield">36</span> <small>g</small></b></div>
+          </div>
+          <div class="sr-only" role="status"></div>
         </div>
-        <svg viewBox="0 0 60 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M0 13h57M45 1l12 12-12 12"/></svg>
-        <div class="yield">
-          <span>目标液重</span>
-          <div class="measure"><b><span id="yield">36</span> <small>g</small></b></div>
-        </div>
-        <div class="sr-only" role="status"></div>
+        <a class="line-link" href="#daily-pick" data-preview="daily">查看配方画面</a>
       </div>
     </section>
     <section id="models" class="models wrap">
@@ -162,6 +153,20 @@
         <h2>机型库</h2>
         <p>6 个品牌、28 款机型可以跟练。另有 464 款可查资料、手动计时和记录。</p>
       </div>
+      <div class="catalog">
+        <figure class="machine">
+          <div class="drawing">
+            <img src="assets/classic.webp" width="2000" height="1800" fetchpriority="low" alt="红色 Classic E24 的三维示意图，中间是咖啡键，蒸汽旋钮在机身右侧">
+            <svg viewBox="0 0 1000 900" aria-hidden="true" fill="none">
+              <path d="M397 206 329 138H91 M685 232 787 173H940 M292 493 200 430H79"/>
+              <circle cx="397" cy="206" r="7"/><circle cx="685" cy="232" r="7"/><circle cx="292" cy="493" r="7"/>
+            </svg>
+            <span class="brew">咖啡键</span>
+            <span class="steam">蒸汽旋钮</span>
+            <span class="handle">冲煮手柄</span>
+          </div>
+          <figcaption>Gaggia Classic E24 <span>模型示意</span></figcaption>
+        </figure>
         <ul class="lineup">
             <li><img width="256" height="256" fetchpriority="low" src="assets/ec9555.webp" alt=""><span>De’Longhi</span><b>EC9555</b></li>
             <li><img width="256" height="256" fetchpriority="low" src="assets/bes870.webp" alt=""><span>Breville</span><b>BES870</b></li>
@@ -170,6 +175,7 @@
             <li><img width="256" height="256" fetchpriority="low" src="assets/silvia.webp" alt=""><span>Rancilio</span><b>Silvia</b></li>
             <li><img width="256" height="256" fetchpriority="low" src="assets/pe3366.webp" alt=""><span>Petrus</span><b>PE3366</b></li>
         </ul>
+      </div>
         <details>
           <summary>查看全部 28 款练习机型</summary>
           <dl>
