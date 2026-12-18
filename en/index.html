@@ -3,36 +3,185 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#12100e">
+  <meta name="robots" content="index,follow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
-  <title>Tamply</title>
-  <link rel="alternate" hreflang="zh-Hans" href="../">
+  <meta name="theme-color" content="#100d0a">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src 'self' blob:; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'self'">
+  <title>Tamply · Espresso practice and shot logging</title>
+  <meta name="description" content="Try the routine in 3D before you buy a machine. Once it’s home, find the right controls, log each shot and choose one thing to change next time.">
+  <meta property="og:title" content="Tamply · Espresso practice and shot logging">
+  <meta property="og:description" content="Try the routine in 3D before you buy a machine. Once it’s home, find the right controls, log each shot and choose one thing to change next time.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://kongmac.github.io/tamply-support/assets/espresso.webp">
+  <link rel="alternate" hreflang="zh-Hans" href="../index.html">
   <link rel="icon" type="image/png" href="../assets/icon.png">
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/home.css">
+  <script defer src="../assets/pour.js"></script>
+  <script defer src="../assets/scenes.js"></script>
 </head>
-<body>
-  <div class="wrap" id="top">
-    <header>
-      <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Tamply</a>
-      <nav class="nav">
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy policy</a>
-        <a href="terms.html">Purchase terms</a>
-        <a class="lang" href="../" lang="zh-Hans" hreflang="zh-Hans">中文</a>
-      </nav>
-    </header>
-    <main id="main">
-      <div class="mast">
-        <h1>Tamply</h1>
-        <p class="lead">Support, privacy policy and purchase terms for the coffee practice and logging app.</p>
-        <p class="lead"><a href="support.html">Support</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Purchase terms</a></p>
+<body class="home" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="brand" href="index.html" aria-current="page"><span class="mark" aria-hidden="true"></span>Tamply</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#tour">Inside the app</a>
+      <a href="#models">Machines</a>
+      <a href="support.html">Support</a>
+      <a class="lang" lang="zh-Hans" hreflang="zh-Hans" href="../index.html">中文</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="opening">
+      <img class="pour" src="../assets/espresso.webp" alt="" width="1536" height="1024" fetchpriority="high">
+      <div class="wrap">
+        <div class="headline">
+          <p class="kicker">3D espresso studio · iOS &amp; Android</p>
+          <h1>Rehearse your<br><em>first espresso.</em></h1>
+          <p class="dek">Learn the moves in 3D before you buy a machine. Already half a bag in? Turn your last shot into one change for the next.</p>
+          <div class="hero-links">
+            <a class="cta" href="../assets/cremastage-en.mp4" id="watch" aria-haspopup="dialog"><span class="play" aria-hidden="true"></span>Watch film <time datetime="PT24S">00:24</time></a>
+            <a class="quiet-link" href="#tour" data-preview="studio">See the app</a>
+          </div>
+        </div>
       </div>
-    </main>
-    <footer>
-      <p>Contact the independent developer</p>
-      <a class="email" href="mailto:iam_mackong@hotmail.com">iam_mackong@hotmail.com</a>
-    </footer>
-  </div>
+      <nav class="chapters wrap" aria-label="Where are you in your coffee journey?">
+          <a href="#tour" data-preview="studio"><i>01</i><strong>Before you buy</strong><span>See the routine</span></a>
+          <a href="#extraction" data-preview="guide"><i>02</i><strong>Just unboxed</strong><span>Find that button</span></a>
+          <a href="#records"><i>03</i><strong>Sour again</strong><span>Read your last shot</span></a>
+          <a href="#ritual"><i>04</i><strong>Daily ideas</strong><span>Discover a recipe</span></a>
+          <a href="#models"><i>05</i><strong>Switching brands</strong><span>Meet the line-up</span></a>
+      </nav>
+    </section>
+    <dialog id="theater" aria-label="Tamply official film">
+      <div class="film-bar"><strong>Tamply</strong><button type="button" autofocus>Close　×</button></div>
+      <p role="status" hidden data-retrying="Connection interrupted. Retrying…" data-fallback="Seeking may be unavailable in basic playback." data-retry="Reload film">Loading film…</p>
+      <video playsinline controls preload="none" aria-label="Official film with music and on-screen titles" src="../assets/cremastage-en.mp4"></video>
+      <p>Practice before you buy, learn the controls, review your shot and find a daily recipe.</p>
+    </dialog>
+    <section id="tour" class="tour">
+      <span id="extraction" class="scene-anchor" aria-hidden="true"></span>
+      <span id="daily-pick" class="scene-anchor" aria-hidden="true"></span>
+      <div class="wrap preview">
+        <div class="tour-title">
+          <p class="kicker">Inside the app</p>
+          <h2>From the manual<br>to the machine.</h2>
+        </div>
+        <div class="options" role="radiogroup" aria-label="Choose an app screen">
+          <input class="choice" type="radio" name="preview" id="studio" aria-label="Machine" aria-controls="pane-studio" checked><input class="choice" type="radio" name="preview" id="guide" aria-label="Guided tour" aria-controls="pane-guide"><input class="choice" type="radio" name="preview" id="daily" aria-label="Daily pick" aria-controls="pane-daily">
+          <div class="switches"><label for="studio">Machine</label><label for="guide">Guided tour</label><label for="daily">Daily pick</label></div>
+
+          <div id="pane-studio" class="scene">
+            <div class="scene-note">
+              <h3>Would I use this every morning?</h3>
+              <p>A beautiful machine is easy to want. Try its routine in 3D, from the grinder to the cup, before you give it a spot on your counter.</p>
+            </div>
+            <div class="camera" aria-hidden="true"><span>01 / 03　3D STUDIO</span></div>
+            <div class="phone">
+              <img width="1170" height="2532" src="../assets/studio-en.webp" alt="Classic E24 and a separate grinder on the 3D practice bar" loading="lazy">
+            </div>
+          </div>
+          <div id="pane-guide" class="scene">
+            <div class="scene-note">
+              <h3>Which one is the brew switch?</h3>
+              <p>On the Classic E24, the middle switch starts the shot and stops it. Follow the ring, watch the simulated weight climb and practise stopping at your target.</p>
+            </div>
+            <div class="camera" aria-hidden="true"><span>02 / 03　GUIDED VIEW</span></div>
+            <div class="phone">
+              <img width="1170" height="2532" src="../assets/guide-en.webp" alt="The Classic E24 lesson highlights its middle coffee switch. Two streams flow into the cup above the simulated weight, target and Stop shot button" loading="lazy">
+            </div>
+          </div>
+          <div id="pane-daily" class="scene">
+            <div class="scene-note">
+              <h3>Still making the same latte?</h3>
+              <p>A different recipe each day pairs a bean with a tasting prompt. Discover what happens to the flavour when the cup cools.</p>
+            </div>
+            <div class="camera" aria-hidden="true"><span>03 / 03　DAILY PICK</span></div>
+            <div class="phone">
+              <img width="1170" height="2532" src="../assets/daily-en.webp" alt="A daily recipe example with an extraction ratio and a comparison recipe" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <small>Machine and guided practice captures come from a development build. The daily recipe is an example. Practice does not control a physical machine.</small>
+      </div>
+    </section>
+    <section id="records" class="logbook">
+      <div class="wrap two">
+        <div>
+          <p class="kicker">03 · Shot review</p>
+          <h2>Sour again.<br>What changed?</h2>
+          <p>Yesterday it was sweet. Today it’s thin and sharp. Change the grind, dose and time all at once and you’ll never know which one helped.</p>
+          <p>Log the shot in Tamply. Daily review compares your brew to its target, flags estimates and gives you one thing to try next.</p>
+          <a class="quiet-link" href="support.html#manual">How the app keeps a log</a>
+        </div>
+        <div class="exhibit">
+          <canvas width="520" height="460" aria-hidden="true"></canvas>
+          <div class="paper">
+            <div class="receipt-head"><b>Tamply</b><span>Sample log</span></div>
+            <p class="drink">Espresso<span>№ 02</span></p>
+            <dl>
+              <div><dt>Yield vs target</dt><dd>+3.5 g</dd></div>
+              <div><dt>Time vs target</dt><dd>−4 s</dd></div>
+            </dl>
+            <p class="tasting">Next shot　·　Focus on yield. Keep the grind steady.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="ritual" class="ritual">
+      <img src="../assets/flight.webp" alt="" width="1536" height="1024" loading="lazy">
+      <div class="wrap">
+        <p class="kicker">04 · Daily recipes</p>
+        <h2>Tomorrow,<br>something new.</h2>
+        <p>Start with the daily recipe. Or scale a published recipe from a competition barista or roaster to your basket and see how it compares with your usual shot.</p>
+        <a href="#daily-pick" data-preview="daily" class="quiet-link">See a recipe example</a>
+      </div>
+    </section>
+    <section id="models" class="models wrap">
+      <p class="kicker">05 · Across brands</p>
+      <h2>New machine, new muscle memory.</h2>
+      <p>Used to a preset button? Explore a manual switch in the app. Guided practice for 28 models across 6 brands. Another 464 entries support reference and manual shot logging.</p>
+      <ul class="lineup">
+          <li><img width="256" height="256" loading="lazy" src="../assets/ec9555.webp" alt=""><span>De’Longhi</span><b>EC9555</b></li>
+          <li><img width="256" height="256" loading="lazy" src="../assets/bes870.webp" alt=""><span>Breville</span><b>BES870</b></li>
+          <li><img width="256" height="256" loading="lazy" src="../assets/gaggiae24.webp" alt=""><span>Gaggia</span><b>Classic E24</b></li>
+          <li><img width="256" height="256" loading="lazy" src="../assets/crm3149.webp" alt=""><span>Gemilai</span><b>CRM3149</b></li>
+          <li><img width="256" height="256" loading="lazy" src="../assets/silvia.webp" alt=""><span>Rancilio</span><b>Silvia</b></li>
+          <li><img width="256" height="256" loading="lazy" src="../assets/pe3366.webp" alt=""><span>Petrus</span><b>PE3366</b></li>
+      </ul>
+      <details>
+        <summary>Browse all 28 practice models</summary>
+        <dl>
+          <div><dt>De’Longhi</dt><dd>EC9555 · EC9865 · EC9355 · EC9155 · EC885 · EC685 · ECP35.31</dd></div>
+          <div><dt>Gemilai</dt><dd>CRM3605* · CRM3005E · CRM3007L* · CRM3128* · CRM3145* · CRM3149 · CRM3120C*</dd></div>
+          <div><dt>Breville</dt><dd>BES870 · BES878 · BES500 · BES450</dd></div>
+          <div><dt>Rancilio</dt><dd>Silvia</dd></div>
+          <div><dt>Gaggia</dt><dd>Classic E24</dd></div>
+          <div><dt>Petrus</dt><dd>PE3366 · PE3899* · PE3922*</dd></div>
+          <div><dt>Shared with EC685</dt><dd>EC785.BG · EC685.BK EX:4 · EC685.M EX:4 · EC685.R EX:4 · EC685.W EX:4</dd></div>
+          </dl>
+        <p>An asterisk marks an approximate model. The final five variants share the EC685 practice steps. Check the full suffix and use the manual for your machine.</p>
+      </details>
+      <a class="quiet-link" href="support.html#machines">About model support</a>
+    </section>
+    <section id="access" class="access">
+      <div class="wrap">
+        <p class="kicker">iOS &amp; Android</p>
+        <h2>Tamply is coming soon.</h2>
+        <p>The app is not yet available in stores. Purchases are not open yet. Both annual and lifetime plans unlock all features. Only the annual plan offers a 3-day free trial, subject to store eligibility.</p>
+        <a class="cta" href="support.html#contact">Contact the developer</a>
+        <a class="quiet-link" href="terms.html">Plan details</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>Tamply · Independent developer</p>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="privacy.html#remove">Delete records</a>
+    <a href="terms.html">Terms</a>
+    <a class="email" href="mailto:iam_mackong@hotmail.com">iam_mackong@hotmail.com</a>
+    <a href="#top">Back to top</a>
+  </footer>
 </body>
 </html>
