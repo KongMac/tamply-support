@@ -422,3 +422,4 @@ html:lang(zh) .cue strong { font-weight: 500 }
   .options { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem }
   .options .scene { display: block !important }
 }
+.model-notice { color: var(--quiet); font-size: .9rem; line-height: 1.65; max-width: 78ch; margin: 1.45rem 0 .65rem }
