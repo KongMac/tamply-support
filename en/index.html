@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index,follow">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#100d0a">
+  <meta name="theme-color" content="#f8f4ee">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <title>Tamply · Espresso practice and shot logging</title>
   <meta name="description" content="Practice on a 3D espresso machine, compare shots and keep track of your beans. Explore all 28 guided models in Tamply for iOS and Android.">
   <meta property="og:title" content="Tamply · Espresso practice and shot logging">
   <meta property="og:description" content="Practice on a 3D espresso machine, compare shots and keep track of your beans. Explore all 28 guided models in Tamply for iOS and Android.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://kongmac.github.io/tamply-support/assets/espresso.webp">
+  <meta property="og:image" content="https://kongmac.github.io/tamply-support/assets/morning-espresso.webp">
   <link rel="alternate" hreflang="zh-Hans" href="../index.html">
-  <link rel="alternate" type="video/mp4" href="../assets/cremastage-en.mp4">
+  <link rel="alternate" type="video/mp4" href="../assets/Tamply-en.mp4">
   <link rel="icon" type="image/png" href="../assets/icon.png">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../assets/home.css">
@@ -26,9 +26,9 @@
   <header class="wrap">
     <a href="index.html" class="brand" aria-current="page"><span class="mark" aria-hidden="true"></span>Tamply</a>
     <nav class="nav chapters" aria-label="Main navigation">
-      <a href="#tour" data-preview="studio">Screens</a>
+      <a href="#tour" data-preview="studio">Compare</a>
       <a href="#records">Shot log</a>
-      <a href="#ritual">Brew ratio</a>
+      <a href="#ritual">Recipes</a>
       <a href="#models">Machines</a>
       <a href="support.html">Support</a>
       <a class="lang" lang="zh-Hans" hreflang="zh-Hans" href="../index.html">中文</a>
@@ -36,24 +36,65 @@
   </header>
   <main id="main" tabindex="-1">
     <section class="opening">
-      <div id="theater">
-        <img class="pour" src="../assets/espresso.webp" width="1536" height="1024" alt="" fetchpriority="high">
-        <p class="still-title" aria-hidden="true">Before that<br><span>first shot.</span></p>
-        <video muted autoplay loop playsinline disablepictureinpicture disableremoteplayback
-               preload="none" aria-hidden="true" data-wide="../assets/hero-wide-en.mp4" data-tall="../assets/hero-tall-en.mp4"></video>
-        <button type="button" class="motion" hidden aria-label="Play animation" data-pause="Pause animation"></button>
-      </div>
-      <div class="wrap">
-        <div class="intro">
-          <h1>Tamply</h1>
-          <p class="subtitle">An espresso simulator</p>
-        </div>
-        <div class="info">
-          <p class="dek">Practice locking in the portafilter and pulling a shot in 3D. At your own machine, log the dose, time and taste.</p>
-          <div class="hero-links">
-            <a class="line-link" href="#extraction" data-preview="guide">See the lesson</a>
+      <div id="theater" data-shot="open">
+        <div class="capture" aria-hidden="true">
+          <img class="pour" src="../assets/morning-espresso.webp" width="1254" height="1254" alt="" fetchpriority="high">
+          <div class="handset">
+            <video muted autoplay loop playsinline disablepictureinpicture disableremoteplayback
+                   preload="none" data-src="../assets/walk-en.mp4"></video>
           </div>
-          <p class="os">In testing for iOS and Android</p>
+        </div>
+        <button type="button" class="motion" hidden aria-label="Play demonstration" data-pause="Pause demonstration"></button>
+        <div class="titles wrap">
+          <h1>Tamply for home espresso</h1>
+          <p class="sr-only">Try the 3D controls, compare a built-in grinder with a separate one, then review dose, yield and time on a practice receipt.</p>
+          <div class="lines" aria-hidden="true">
+            <div class="cue current" data-scene="open" data-at="0">
+              <strong>New machine.<br>Where to start?</strong>
+              <p>Practise on a 3D version of your machine. When you pull a real shot, keep the settings and tasting notes together.</p>
+            </div>
+            <div class="cue" data-scene="choose" data-at="4">
+              <strong>Try a machine<br>before you buy.</strong>
+              <p>Pick the De’Longhi EC9555. The grinder on the left dispenses coffee straight into the portafilter.</p>
+            </div>
+            <div class="cue" data-scene="lever" data-at="9">
+              <strong>De’Longhi EC9555<br>Grind and tamp.</strong>
+              <p>Set the grind on the hopper. Pull the lever on the left to tamp, then move the portafilter to the group head.</p>
+            </div>
+            <div class="cue" data-scene="shot" data-at="16">
+              <strong>18 grams in,<br>36 grams out.</strong>
+              <p>Press OK and follow the simulated weight. This espresso recipe uses a 1:2 ratio.</p>
+            </div>
+            <div class="cue" data-scene="receipt" data-at="20">
+              <strong>See the shot<br>on one receipt.</strong>
+              <p>Check your grind, dose and time after practice. You’ll have a starting point for the next shot with these beans.</p>
+            </div>
+            <div class="cue" data-scene="drinks" data-at="25">
+              <strong>Long black<br>or cold brew?</strong>
+              <p>Open the drinks menu. A long black calls for hot water and espresso. Cold brew has its own program on the EC9555.</p>
+            </div>
+            <div class="cue" data-scene="change" data-at="32">
+              <strong>Try a different<br>setup at home.</strong>
+              <p>Switch to the Gaggia Classic E24 to see how the workflow changes with a separate grinder.</p>
+            </div>
+            <div class="cue" data-scene="external" data-at="36">
+              <strong>Classic E24<br>Grind separately.</strong>
+              <p>Dose at the grinder, tamp by hand and lock the portafilter into the machine.</p>
+            </div>
+            <div class="cue" data-scene="manual" data-at="39">
+              <strong>You decide<br>when to stop.</strong>
+              <p>Press the middle switch to start. As the simulated weight approaches your target, press it again to stop.</p>
+            </div>
+            <div class="cue" data-scene="daily" data-at="44">
+              <strong>What’s on for<br>tomorrow?</strong>
+              <p>Pick a recipe in Daily, then look up the last grind setting for your bag in Beans.</p>
+            </div>
+          </div>
+          <div class="hero-links">
+            <a class="line-link" href="#records">Dialling in<span aria-hidden="true">↓</span></a>
+            <a class="line-link" href="#tour" data-preview="studio">Compare<span aria-hidden="true">↓</span></a>
+            <span class="os">In testing on iOS and Android</span>
+          </div>
         </div>
       </div>
     </section>
@@ -61,48 +102,49 @@
       <span id="extraction" class="scene-anchor" aria-hidden="true"></span>
       <span id="daily-pick" class="scene-anchor" aria-hidden="true"></span>
       <div class="section-heading">
-        <h2>Inside Tamply</h2>
-        <p>Development build with a sample recipe</p>
+        <h2>Built-in or separate grinder?</h2>
+        <p>Try both workflows before you buy, or compare a different machine with the one you already own using the same recipe.</p>
       </div>
       <div class="preview">
         <div class="options" role="group" aria-label="Choose a screen">
-          <input class="choice" type="radio" name="preview" id="studio" aria-label="Machine" aria-controls="pane-studio" checked>
-          <input class="choice" type="radio" name="preview" id="guide" aria-label="Extraction" aria-controls="pane-guide">
-          <input class="choice" type="radio" name="preview" id="daily" aria-label="Recipe" aria-controls="pane-daily">
+          <input class="choice" type="radio" name="preview" id="studio" aria-label="EC9555" aria-controls="pane-studio" checked>
+          <input class="choice" type="radio" name="preview" id="guide" aria-label="Classic E24" aria-controls="pane-guide">
+          <input class="choice" type="radio" name="preview" id="daily" aria-label="Daily" aria-controls="pane-daily">
           <div class="switches">
-            <label for="studio">Machine</label>
-            <label for="guide">Extraction</label>
-            <label for="daily">Recipe</label>
+            <label for="studio">EC9555</label>
+            <label for="guide">Classic E24</label>
+            <label for="daily">Daily</label>
           </div>
           <figure class="scene" id="pane-studio">
-            <div class="phone"><img width="1170" height="2532" src="../assets/studio-en.webp" alt="Classic E24 and a separate grinder on the 3D practice bar" loading="lazy"></div>
+            <div class="phone"><img width="1170" height="2532" src="../assets/studio-en.webp" alt="The EC9555 practice bar with an integrated grinder on the left, group head on the right and grind and temperature settings below" loading="lazy"></div>
             <figcaption>
-              <h3>Choose a machine</h3>
-              <p>Select the Classic E24 and rotate the view to see how the portafilter lines up with the group head.</p>
+              <h3>De’Longhi EC9555</h3>
+              <p>Grind straight into the portafilter and tamp with the side lever. Move to the right to pull your shot.</p>
             </figcaption>
           </figure>
           <figure class="scene" id="pane-guide">
-            <div class="phone"><img width="1170" height="2532" src="../assets/guide-en.webp" alt="The Classic E24 lesson highlights its middle coffee switch. Two streams flow into the cup above the simulated weight, target and Stop shot button" loading="lazy"></div>
+            <div class="phone"><img width="1170" height="2532" src="../assets/guide-en.webp" alt="The Classic E24 lesson highlights its middle coffee switch above two streams of espresso and the simulated shot weight" loading="lazy"></div>
             <figcaption>
-              <h3>Stop the shot</h3>
-              <p>Press the middle switch. Watch the simulated weight climb and press it again at 36 grams.</p>
+              <h3>Gaggia Classic E24</h3>
+              <p>Use a separate grinder and tamp by hand. Press the middle switch to brew, then again as the simulated weight nears 36 g.</p>
             </figcaption>
           </figure>
           <figure class="scene" id="pane-daily">
-            <div class="phone"><img width="1170" height="2532" src="../assets/daily-en.webp" alt="A daily recipe example with an extraction ratio and a comparison recipe" loading="lazy"></div>
+            <div class="phone"><img width="1170" height="2532" src="../assets/daily-en.webp" alt="Today’s Dirty recipe with dose, yield, time and a second recipe for comparison" loading="lazy"></div>
             <figcaption>
-              <h3>Save a recipe</h3>
-              <p>Compare two brew ratios in the daily pick. Save the recipe you’d like to try next.</p>
+              <h3>A new recipe to try</h3>
+              <p>Compare recipes in Daily. Check the espresso dose for a Dirty, then take the recipe to the practice bar.</p>
             </figcaption>
           </figure>
         </div>
+        <p class="caption">Captured in the iOS development build. Practice uses simulated data. Tamply does not control your machine.</p>
       </div>
     </section>
     <section id="records" class="logbook">
       <div class="wrap log">
         <div class="log-copy">
-          <h2>Shot log</h2>
-          <p>Keep your grind setting, dose, yield and time alongside tasting notes. Pull up a favourite shot before the next bag.</p>
+          <h2>Same beans. Why is today’s shot sour?</h2>
+          <p>Log two real shots. Today you got the same yield from the same dose, four seconds faster. Try a slightly finer grind, keep the rest steady and taste again.</p>
         </div>
         <div class="exhibit">
           <canvas width="520" height="460" aria-hidden="true"></canvas>
@@ -115,7 +157,7 @@
               </thead>
               <tbody>
                 <tr><th scope="row">Dose</th><td>18 g</td><td>18 g</td></tr>
-                <tr><th scope="row">Yield</th><td>36 g</td><td>39.5 g</td></tr>
+                <tr><th scope="row">Yield</th><td>36 g</td><td>36 g</td></tr>
                 <tr><th scope="row">Time</th><td>26 s</td><td>22 s</td></tr>
                 <tr><th scope="row">Taste</th><td>Balanced</td><td>Tart</td></tr>
               </tbody>
@@ -125,25 +167,41 @@
       </div>
     </section>
     <section id="ritual" class="ritual">
-      <img src="../assets/flight.webp" alt="" width="1536" height="1024" fetchpriority="low">
+      <img src="../assets/morning-flight.webp" alt="" width="1254" height="1254" fetchpriority="low">
       <div class="wrap">
-        <h2>Brew ratio</h2>
-        <p>The recipe calls for 19 g of coffee and 38 g of espresso. Change the dose to suit your basket and keep the same 1 to 2 ratio.</p>
-        <div class="ratio" role="group" aria-label="Example at a one to two ratio">
-          <div class="dose">
-            <span>Coffee in</span>
-            <div class="measure">
-              <button hidden type="button" data-step="-1" aria-label="Decrease dose by one gram">−</button>
-              <b><span id="grams">18</span> <small>g</small></b>
-              <button hidden type="button" data-step="1" aria-label="Increase dose by one gram">+</button>
+        <h2>Three drinks, three recipes</h2>
+        <div class="drinks" role="group" hidden aria-label="Choose a drink">
+          <button type="button" aria-controls="brew-espresso" aria-pressed="true">Espresso</button>
+          <button type="button" aria-controls="brew-americano" aria-pressed="false">Long black</button>
+          <button type="button" aria-controls="brew-cold" aria-pressed="false">Cold brew</button>
+        </div>
+        <div class="method" id="brew-espresso">
+          <h3>Espresso</h3>
+          <p>Choose a dose that fits your basket. At a 1:2 ratio, 18 g of coffee yields 36 g of espresso. Adjust the dose below to recalculate.</p>
+          <div class="ratio" role="group" aria-label="Example at a one to two ratio">
+            <div class="dose">
+              <span>Coffee in</span>
+              <div class="measure">
+                <button hidden type="button" data-step="-1" aria-label="Decrease dose by one gram">−</button>
+                <b><span id="grams">18</span> <small>g</small></b>
+                <button hidden type="button" data-step="1" aria-label="Increase dose by one gram">+</button>
+              </div>
             </div>
+            <svg viewBox="0 0 60 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M0 13h57M45 1l12 12-12 12"/></svg>
+            <div class="yield">
+              <span>Espresso out</span>
+              <div class="measure"><b><span id="yield">36</span> <small>g</small></b></div>
+            </div>
+            <div class="sr-only" role="status"></div>
           </div>
-          <svg viewBox="0 0 60 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M0 13h57M45 1l12 12-12 12"/></svg>
-          <div class="yield">
-            <span>Espresso out</span>
-            <div class="measure"><b><span id="yield">36</span> <small>g</small></b></div>
-          </div>
-          <div class="sr-only" role="status"></div>
+        </div>
+        <div class="method" id="brew-americano">
+          <h3>Long black</h3>
+          <p>For this exercise, pour 120 ml of hot water first, then pull 36 g of espresso from 18 g of coffee. For a milder drink, add a little more water next time.</p>
+        </div>
+        <div class="method" id="brew-cold">
+          <h3>Cold brew</h3>
+          <p>Choose Cold Brew on the EC9555. Factory volumes are about 110 ml for a single or 180 ml for a double, before ice. The cycle takes under 5 minutes. The Classic E24 lacks this program.</p>
         </div>
         <a class="line-link" href="#daily-pick" data-preview="daily">View the recipe screen</a>
       </div>
@@ -156,7 +214,7 @@
       <div class="catalog">
         <figure class="machine">
           <div class="drawing">
-            <img src="../assets/classic.webp" width="2000" height="1800" fetchpriority="low" alt="Classic E24 model in red, with the brew switch in the middle and the steam knob on the right">
+            <img src="../assets/classic.webp" width="2000" height="1800" fetchpriority="low" alt="Classic E24 model in silver, with the brew switch in the middle and the steam knob on the right">
             <svg viewBox="0 0 1000 900" aria-hidden="true" fill="none">
               <path d="M397 206 329 138H91 M685 232 787 173H940 M292 493 200 430H79"/>
               <circle cx="397" cy="206" r="7"/><circle cx="685" cy="232" r="7"/><circle cx="292" cy="493" r="7"/>

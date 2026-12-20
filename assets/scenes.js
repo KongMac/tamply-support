@@ -172,8 +172,26 @@
   sync();
 })();
 
-// Only load the layout that is on screen. Keep a user pause across tab
-// changes and scrolling, independently of the system's motion preference.
+// With no script all three recipes remain readable.
+(() => {
+  const options = document.querySelector('.drinks');
+  if (!options) return;
+  function choose(selected) {
+    for (const button of options.children) {
+      const method = document.getElementById(button.getAttribute('aria-controls'));
+      method.hidden = button !== selected;
+      button.setAttribute('aria-pressed', String(button === selected));
+    }
+  }
+  for (const button of options.children) {
+    button.addEventListener('click', () => choose(button));
+  }
+  choose(options.firstElementChild);
+  options.hidden = false;
+})();
+
+// Use the recording as the only clock. Native text stays sharp and
+// reflows independently of the screen capture on either orientation.
 (() => {
   'use strict';
   const hero = document.getElementById('theater');
@@ -182,13 +200,26 @@
   const motion = hero.querySelector('.motion');
   const playLabel = motion.getAttribute('aria-label');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const portrait = matchMedia('(max-aspect-ratio: 4/5)');
+  const cues = hero.querySelectorAll('.cue');
+  const cuts = Array.from(cues, cue => Number(cue.dataset.at));
   let visible = !window.IntersectionObserver;
   let paused = reduced.matches;
   let retry, retried = false;
+  let current = 0;
 
+  function show(t) {
+    // Return to the opening composition before the file loops.
+    let index = t >= movie.duration - 1 ? 0 : cuts.length - 1;
+    while (index && t < cuts[index]) index--;
+    if (index === current) return;
+    cues[current].classList.remove('current');
+    current = index;
+    hero.dataset.shot = cues[index].dataset.scene;
+    cues[index].classList.add('current');
+  }
   function still() {
-    hero.classList.remove('live');
+    hero.classList.remove('live', 'running');
+    show(0);
     motion.setAttribute('aria-label', playLabel);
   }
   function sync() {
@@ -198,27 +229,31 @@
       movie.pause();
       return;
     }
-    const src = portrait.matches ? movie.dataset.tall : movie.dataset.wide;
-    if (movie.getAttribute('src') !== src || movie.error) {
+    if (!movie.hasAttribute('src') || movie.error) {
       still();
       movie.muted = true;
-      movie.src = src;
+      movie.src = movie.dataset.src;
     }
     movie.play().catch(error => {
       if (error.name === 'AbortError' || movie.error) return;
-      // A browser may require a gesture even for a silent animation.
       paused = true;
       still();
     });
   }
-
   movie.addEventListener('playing', () => {
     if (!visible || document.hidden || paused) return movie.pause();
     retried = false;
-    hero.classList.add('live');
+    hero.classList.add('live', 'running');
+    show(movie.currentTime);
     motion.setAttribute('aria-label', motion.dataset.pause);
   });
-  movie.addEventListener('pause', () => motion.setAttribute('aria-label', playLabel));
+  movie.addEventListener('timeupdate', () => {
+    if (hero.classList.contains('live')) show(movie.currentTime);
+  });
+  movie.addEventListener('pause', () => {
+    hero.classList.remove('running');
+    motion.setAttribute('aria-label', playLabel);
+  });
   movie.addEventListener('error', () => {
     // WebKit may still report paused=false after a failed media request.
     movie.pause();
@@ -236,10 +271,6 @@
   reduced.addEventListener('change', () => {
     paused = reduced.matches;
     if (paused) still();
-    sync();
-  });
-  portrait.addEventListener('change', () => {
-    still();
     sync();
   });
   window.addEventListener('online', () => {

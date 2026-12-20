@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index,follow">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#100d0a">
+  <meta name="theme-color" content="#f8f4ee">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <title>萃炼 Tamply · 意式咖啡机 3D 练习与萃取记录</title>
   <meta name="description" content="在手机上跟着 3D 意式咖啡机练压粉、锁手柄和停泵。看看萃炼支持的 28 款机型，了解如何记录和对照每一杯。">
   <meta property="og:title" content="萃炼 Tamply · 意式咖啡机 3D 练习与萃取记录">
   <meta property="og:description" content="在手机上跟着 3D 意式咖啡机练压粉、锁手柄和停泵。看看萃炼支持的 28 款机型，了解如何记录和对照每一杯。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://kongmac.github.io/tamply-support/assets/espresso.webp">
+  <meta property="og:image" content="https://kongmac.github.io/tamply-support/assets/morning-espresso.webp">
   <link rel="alternate" hreflang="en" href="en/index.html">
-  <link rel="alternate" type="video/mp4" href="assets/cremastage-zh.mp4">
+  <link rel="alternate" type="video/mp4" href="assets/Tamply-zh.mp4">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/home.css">
@@ -26,9 +26,9 @@
   <header class="wrap">
     <a href="index.html" class="brand" aria-current="page"><span class="mark" aria-hidden="true"></span>Tamply</a>
     <nav class="nav chapters" aria-label="主导航">
-      <a href="#tour" data-preview="studio">应用预览</a>
+      <a href="#tour" data-preview="studio">机型对比</a>
       <a href="#records">萃取记录</a>
-      <a href="#ritual">配方换算</a>
+      <a href="#ritual">饮品配方</a>
       <a href="#models">机型库</a>
       <a href="support.html">使用帮助</a>
       <a class="lang" lang="en" hreflang="en" href="en/index.html">English</a>
@@ -36,24 +36,65 @@
   </header>
   <main id="main" tabindex="-1">
     <section class="opening">
-      <div id="theater">
-        <img class="pour" src="assets/espresso.webp" width="1536" height="1024" alt="" fetchpriority="high">
-        <p class="still-title" aria-hidden="true">第一杯，<br><span>可以先彩排。</span></p>
-        <video muted autoplay loop playsinline disablepictureinpicture disableremoteplayback
-               preload="none" aria-hidden="true" data-wide="assets/hero-wide-zh.mp4" data-tall="assets/hero-tall-zh.mp4"></video>
-        <button type="button" class="motion" hidden aria-label="播放首页动画" data-pause="暂停首页动画"></button>
-      </div>
-      <div class="wrap">
-        <div class="intro">
-          <h1>萃炼</h1>
-          <p class="subtitle">意式咖啡机模拟器</p>
-        </div>
-        <div class="info">
-          <p class="dek">先在手机上练习锁手柄、开泵和停泵。<br>用真机时，记下每杯的粉量、时间和味道。</p>
-          <div class="hero-links">
-            <a class="line-link" href="#extraction" data-preview="guide">查看跟练画面</a>
+      <div id="theater" data-shot="open">
+        <div class="capture" aria-hidden="true">
+          <img class="pour" src="assets/morning-espresso.webp" width="1254" height="1254" alt="" fetchpriority="high">
+          <div class="handset">
+            <video muted autoplay loop playsinline disablepictureinpicture disableremoteplayback
+                   preload="none" data-src="assets/walk-zh.mp4"></video>
           </div>
-          <p class="os">iOS 和 Android 版本测试中</p>
+        </div>
+        <button type="button" class="motion" hidden aria-label="播放首页演示" data-pause="暂停首页演示"></button>
+        <div class="titles wrap">
+          <h1>萃炼　意式咖啡机模拟器</h1>
+          <p class="sr-only">选好机型，在 3D 吧台练习研磨、压粉和萃取。对照练习小票上的粉量、液重和时间，再记录真机做出的味道。</p>
+          <div class="lines" aria-hidden="true">
+            <div class="cue current" data-scene="open" data-at="0">
+              <strong>新买的咖啡机，<br>第一杯怎么调？</strong>
+              <p>选好自己的机型，跟着 3D 演示练一遍。<br>换到真机，记下这杯的做法和味道。</p>
+            </div>
+            <div class="cue" data-scene="choose" data-at="4">
+              <strong>买机器之前，<br>先试试怎么用。</strong>
+              <p>从机型列表选一台德龙 EC9555。磨豆机就在机身左边，手柄可以直接接粉。</p>
+            </div>
+            <div class="cue" data-scene="lever" data-at="9">
+              <strong>德龙 EC9555<br>磨好粉，压下侧杆。</strong>
+              <p>跟着镜头找到豆仓上的研磨刻度。接完粉，拉下左侧压粉杆，再把手柄移到冲煮头。</p>
+            </div>
+            <div class="cue" data-scene="shot" data-at="16">
+              <strong>18 克粉，<br>先试着萃到 36 克。</strong>
+              <p>按下 OK 键，观察杯里的模拟液重。这杯浓缩用的是 1∶2 的粉液比。</p>
+            </div>
+            <div class="cue" data-scene="receipt" data-at="20">
+              <strong>做完一杯，<br>看看萃取小票。</strong>
+              <p>练习结束，核对研磨度、粉量和时间。下次用同一包豆，就有了参照。</p>
+            </div>
+            <div class="cue" data-scene="drinks" data-at="25">
+              <strong>美式和冷萃，<br>分别怎么做？</strong>
+              <p>切换右上角的饮品。美式要另算热水量，德龙这台机器做冷萃有专门的程序。</p>
+            </div>
+            <div class="cue" data-scene="change" data-at="32">
+              <strong>家里已有一台，<br>再试试别的机型。</strong>
+              <p>换到加吉亚 Classic E24，看看分开磨豆和萃取，操作上多了哪几步。</p>
+            </div>
+            <div class="cue" data-scene="external" data-at="36">
+              <strong>Classic E24<br>先在旁边磨豆。</strong>
+              <p>在独立磨豆机上接粉。压好粉，再把手柄锁进咖啡机。</p>
+            </div>
+            <div class="cue" data-scene="manual" data-at="39">
+              <strong>看着液重，<br>自己决定何时停。</strong>
+              <p>按中间的咖啡键开始萃取。等模拟液重接近目标，再按一次停泵。</p>
+            </div>
+            <div class="cue" data-scene="daily" data-at="44">
+              <strong>明天早上，<br>试试一杯 Dirty。</strong>
+              <p>在「每日一杯」看配方，再到豆库查查这包豆子上次用的研磨度。</p>
+            </div>
+          </div>
+          <div class="hero-links">
+            <a class="line-link" href="#records">调参实例<span aria-hidden="true">↓</span></a>
+            <a class="line-link" href="#tour" data-preview="studio">机型对比<span aria-hidden="true">↓</span></a>
+            <span class="os">iOS 和 Android 测试中</span>
+          </div>
         </div>
       </div>
     </section>
@@ -61,48 +102,49 @@
       <span id="extraction" class="scene-anchor" aria-hidden="true"></span>
       <span id="daily-pick" class="scene-anchor" aria-hidden="true"></span>
       <div class="section-heading">
-        <h2>应用预览</h2>
-        <p>开发版截图与示例配方</p>
+        <h2>一体机和分体机的区别</h2>
+        <p>挑第一台咖啡机时，先试试两种操作顺序。家里已有一台，也能用熟悉的配方换台机器练。</p>
       </div>
       <div class="preview">
         <div class="options" role="group" aria-label="选择画面">
-          <input class="choice" type="radio" name="preview" id="studio" aria-label="机型" aria-controls="pane-studio" checked>
-          <input class="choice" type="radio" name="preview" id="guide" aria-label="萃取" aria-controls="pane-guide">
-          <input class="choice" type="radio" name="preview" id="daily" aria-label="配方" aria-controls="pane-daily">
+          <input class="choice" type="radio" name="preview" id="studio" aria-label="EC9555" aria-controls="pane-studio" checked>
+          <input class="choice" type="radio" name="preview" id="guide" aria-label="Classic E24" aria-controls="pane-guide">
+          <input class="choice" type="radio" name="preview" id="daily" aria-label="每日一杯" aria-controls="pane-daily">
           <div class="switches">
-            <label for="studio">机型</label>
-            <label for="guide">萃取</label>
-            <label for="daily">配方</label>
+            <label for="studio">EC9555</label>
+            <label for="guide">Classic E24</label>
+            <label for="daily">每日一杯</label>
           </div>
           <figure class="scene" id="pane-studio">
-            <div class="phone"><img width="1170" height="2532" src="assets/studio-zh.webp" alt="Classic E24 与独立磨豆机的 3D 练习画面" loading="lazy"></div>
+            <div class="phone"><img width="1170" height="2532" src="assets/studio-zh.webp" alt="德龙 EC9555 的 3D 吧台，左侧内置磨豆机，右侧冲煮头，下方可设置研磨度和水温" loading="lazy"></div>
             <figcaption>
-              <h3>选择机型</h3>
-              <p>在吧台选好 Classic E24，转动视角，看看手柄和冲煮头怎么对齐。</p>
+              <h3>德龙 EC9555 · 一体机</h3>
+              <p>内置磨豆机，侧杆压粉。先在左边接粉、压粉，再把手柄移到右边萃取。</p>
             </figcaption>
           </figure>
           <figure class="scene" id="pane-guide">
-            <div class="phone"><img width="1170" height="2532" src="assets/guide-zh.webp" alt="Classic E24 跟做第 6 步，光圈标出中间的咖啡键。双股咖啡流入杯中，底部显示模拟液重、目标克数和停止萃取按钮" loading="lazy"></div>
+            <div class="phone"><img width="1170" height="2532" src="assets/guide-zh.webp" alt="Classic E24 萃取中，光圈标出中间的咖啡键，底部显示模拟液重和停止萃取按钮" loading="lazy"></div>
             <figcaption>
-              <h3>练习停泵</h3>
-              <p>按中间的咖啡键开始萃取。屏幕上显示的是模拟液重，这杯的目标是 36 克。</p>
+              <h3>加吉亚 Classic E24 · 分体机</h3>
+              <p>单独磨豆，手动压粉。按中间的咖啡键开泵，等模拟液重快到 36 克，再按一次。</p>
             </figcaption>
           </figure>
           <figure class="scene" id="pane-daily">
-            <div class="phone"><img width="1170" height="2532" src="assets/daily-zh.webp" alt="每日配方示例、萃取比例和对照配方" loading="lazy"></div>
+            <div class="phone"><img width="1170" height="2532" src="assets/daily-zh.webp" alt="每日一杯展示 Dirty 的粉量、液重、时间与对照配方" loading="lazy"></div>
             <figcaption>
-              <h3>换个配方</h3>
-              <p>在「每日一杯」里对照两种粉液比，收藏想试的那一份。</p>
+              <h3>换一杯试试</h3>
+              <p>在「每日一杯」里对照配方。想试试 Dirty，就先看这杯浓缩要用多少粉，再把配方带到吧台。</p>
             </figcaption>
           </figure>
         </div>
+        <p class="caption">画面录自 iOS 开发版。练习使用模拟数据，萃炼不会操作你的咖啡机。</p>
       </div>
     </section>
     <section id="records" class="logbook">
       <div class="wrap log">
         <div class="log-copy">
-          <h2>萃取记录</h2>
-          <p>记下每一杯的研磨度、粉量、液重和时间。下次换豆前，翻一翻哪次的味道最合口。</p>
+          <h2>同一包豆，今天怎么偏酸了？</h2>
+          <p>把两次真机萃取记下来。粉量和液重一样，今天却快了 4 秒。下一杯可以把研磨调细一点，其他条件先不动，再尝尝有什么变化。</p>
         </div>
         <div class="exhibit">
           <canvas width="520" height="460" aria-hidden="true"></canvas>
@@ -115,7 +157,7 @@
               </thead>
               <tbody>
                 <tr><th scope="row">粉量</th><td>18 g</td><td>18 g</td></tr>
-                <tr><th scope="row">液重</th><td>36 g</td><td>39.5 g</td></tr>
+                <tr><th scope="row">液重</th><td>36 g</td><td>36 g</td></tr>
                 <tr><th scope="row">时间</th><td>26 s</td><td>22 s</td></tr>
                 <tr><th scope="row">口感</th><td>均衡</td><td>偏酸</td></tr>
               </tbody>
@@ -125,27 +167,43 @@
       </div>
     </section>
     <section id="ritual" class="ritual">
-      <img src="assets/flight.webp" alt="" width="1536" height="1024" fetchpriority="low">
+      <img src="assets/morning-flight.webp" alt="" width="1254" height="1254" fetchpriority="low">
       <div class="wrap">
-        <h2>配方换算</h2>
-        <p>这份配方用 19 克粉，萃出 38 克咖啡液。换个粉碗，按 1∶2 的比例算算要萃多少。</p>
-        <div class="ratio" role="group" aria-label="一比二粉液比示例">
-          <div class="dose">
-            <span>咖啡粉</span>
-            <div class="measure">
-              <button hidden type="button" data-step="-1" aria-label="减少一克咖啡粉">−</button>
-              <b><span id="grams">18</span> <small>g</small></b>
-              <button hidden type="button" data-step="1" aria-label="增加一克咖啡粉">+</button>
-            </div>
-          </div>
-          <svg viewBox="0 0 60 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M0 13h57M45 1l12 12-12 12"/></svg>
-          <div class="yield">
-            <span>目标液重</span>
-            <div class="measure"><b><span id="yield">36</span> <small>g</small></b></div>
-          </div>
-          <div class="sr-only" role="status"></div>
+        <h2>浓缩、美式和冷萃的配方</h2>
+        <div class="drinks" role="group" hidden aria-label="选择饮品">
+          <button type="button" aria-controls="brew-espresso" aria-pressed="true">意式浓缩</button>
+          <button type="button" aria-controls="brew-americano" aria-pressed="false">美式</button>
+          <button type="button" aria-controls="brew-cold" aria-pressed="false">冷萃</button>
         </div>
-        <a class="line-link" href="#daily-pick" data-preview="daily">查看配方画面</a>
+        <div class="method" id="brew-espresso">
+          <h3>意式浓缩</h3>
+          <p>选适合粉碗的粉量。这里用 1∶2 起步，18 克粉对应 36 克咖啡液。换个粉量，看看目标液重怎么变。</p>
+          <div class="ratio" role="group" aria-label="一比二粉液比示例">
+            <div class="dose">
+              <span>咖啡粉</span>
+              <div class="measure">
+                <button hidden type="button" data-step="-1" aria-label="减少一克咖啡粉">−</button>
+                <b><span id="grams">18</span> <small>g</small></b>
+                <button hidden type="button" data-step="1" aria-label="增加一克咖啡粉">+</button>
+              </div>
+            </div>
+            <svg viewBox="0 0 60 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M0 13h57M45 1l12 12-12 12"/></svg>
+            <div class="yield">
+              <span>目标液重</span>
+              <div class="measure"><b><span id="yield">36</span> <small>g</small></b></div>
+            </div>
+            <div class="sr-only" role="status"></div>
+          </div>
+        </div>
+        <div class="method" id="brew-americano">
+          <h3>美式</h3>
+          <p>这份练习先接 120 毫升热水，再用 18 克粉萃出 36 克浓缩。觉得太浓，下一杯可以只多加一点水。热水单独算。</p>
+        </div>
+        <div class="method" id="brew-cold">
+          <h3>冷萃</h3>
+          <p>在德龙 EC9555 上选择 Cold Brew 程序。出厂设置下，单杯约 110 毫升，双杯约 180 毫升，不含冰。程序用时少于 5 分钟，Classic E24 没有这项程序。</p>
+        </div>
+        <a class="line-link" href="#daily-pick" data-preview="daily">看看「每日一杯」</a>
       </div>
     </section>
     <section id="models" class="models wrap">
@@ -156,7 +214,7 @@
       <div class="catalog">
         <figure class="machine">
           <div class="drawing">
-            <img src="assets/classic.webp" width="2000" height="1800" fetchpriority="low" alt="红色 Classic E24 的三维示意图，中间是咖啡键，蒸汽旋钮在机身右侧">
+            <img src="assets/classic.webp" width="2000" height="1800" fetchpriority="low" alt="银色 Classic E24 的三维示意图，中间是咖啡键，蒸汽旋钮在机身右侧">
             <svg viewBox="0 0 1000 900" aria-hidden="true" fill="none">
               <path d="M397 206 329 138H91 M685 232 787 173H940 M292 493 200 430H79"/>
               <circle cx="397" cy="206" r="7"/><circle cx="685" cy="232" r="7"/><circle cx="292" cy="493" r="7"/>

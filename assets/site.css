@@ -1,14 +1,14 @@
 /* Tamply — navigation and reading pages. */
 :root {
-  color-scheme: dark;
-  --ink: #fff8ee;
-  --soft: #e1d7c9;
-  --quiet: #beaf9e;
-  --accent: #efbd7b;
-  --amber: #f1cb99;
-  --line: #ffffff2e;
-  --ground: #14120f;
-  --sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  color-scheme: light;
+  --ink: #292521;
+  --soft: #514b45;
+  --quiet: #69625b;
+  --accent: #87502d;
+  --amber: #77401f;
+  --line: #67422736;
+  --ground: #f8f4ee;
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   background: var(--ground);
   color: var(--ink);
   font: 100%/1.62 var(--sans);
@@ -24,7 +24,7 @@ body {
 a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px }
 a:hover, summary:hover { color: var(--amber) }
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; border-radius: 3px }
-::selection { color: #15110e; background: #ffb9a6 }
+::selection { color: #15110e; background: #e7c7a8 }
 .skip { position: fixed; top: 1rem; left: 1rem; z-index: 5; color: #16100b; background: white; padding: .5rem 1rem }
 .skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
 .wrap { width: min(1120px, 88%); margin: 0 auto }
@@ -45,7 +45,7 @@ header a, footer a, aside a { text-decoration: none }
 .lang { font-size: .94em; margin-left: .25em; text-decoration: underline; text-underline-offset: .26em }
 .status { color: var(--quiet); font-weight: 550; font-size: .92rem }
 h1, h2 { font-family: var(--sans); font-weight: 640; line-height: 1.19; text-wrap: balance }
-h1 { font-size: clamp(2.65rem, 5.65vw, 5rem); letter-spacing: -.035em; margin: .33em 0 }
+h1 { font-size: clamp(1.9rem, 4vw, 2.85rem); letter-spacing: -.035em; margin: .33em 0 }
 :lang(zh-Hans) h1 { font-weight: 600; line-height: 1.26; letter-spacing: .015em }
 h1 em { color: var(--amber); font-weight: inherit }
 :lang(zh-Hans) h1 em { font-style: normal }
@@ -57,7 +57,7 @@ h1 em { color: var(--amber); font-weight: inherit }
 @media (min-width: 970px) {
   .mast { display: grid; grid-template-columns: 45% 49%; column-gap: 6%; align-items: center }
   .mast .status { grid-area: 1 / 1 }
-  .mast h1 { grid-area: 2 / 1; font-size: clamp(3rem, 5vw, 4.6rem); margin: .25em 0 0 }
+  .mast h1 { grid-area: 2 / 1; font-size: clamp(2rem, 3.5vw, 2.85rem); margin: .25em 0 0 }
   .mast .lead { grid-area: 1 / 2 / 3 / 3; align-self: end }
   .mast .meta { grid-area: 3 / 2 }
 }
@@ -75,7 +75,7 @@ article { min-width: 0; max-width: 765px }
 article section { padding: clamp(1.65rem, 3vw, 2.6rem) 0; border-top: 1px solid var(--line); overflow-wrap: anywhere }
 article section:target { border-top-color: var(--amber) }
 article section:target .num { color: var(--ink) }
-article h2 { display: flex; align-items: baseline; gap: .8em; font-size: clamp(1.5rem, 2.35vw, 2rem); letter-spacing: -.02em; margin-bottom: .75em }
+article h2 { display: flex; align-items: baseline; gap: .8em; font-size: clamp(1.32rem, 2vw, 1.6rem); letter-spacing: -.02em; margin-bottom: .75em }
 :lang(zh-Hans) article h2 { font-weight: 600; line-height: 1.35 }
 article h3 { font-weight: 600; font-size: 1.07rem; margin: 1.35em 0 .4em }
 article p, article li, article dd { color: var(--soft); font-size: 1.04rem; line-height: 1.83; text-wrap: pretty }
