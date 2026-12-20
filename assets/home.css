@@ -1,19 +1,6 @@
-/* Film and full-size stills */
+/* Full-size app stills */
 body:has(dialog[open]) { overflow: hidden }
 dialog::backdrop { background: #111111f2 }
-#theater {
-  width: min(94vw, 1200px);
-  color: #fff7ed;
-  padding: 0;
-  border: 1px solid #fff2de35;
-  background: #1c1c19;
-  border-radius: 4px;
-  max-height: 96dvh;
-}
-#theater video { display: block; width: 100%; aspect-ratio: 16/9; max-height: 72dvh; background: black }
-.film-bar { display: flex; align-items: center; justify-content: space-between; gap: .35rem; padding: .4rem 1rem .4rem 1.25rem }
-.film-bar button { background: transparent; color: white; min-height: 44px; border: 0; cursor: pointer; font: inherit }
-#theater p { text-align: center; margin: .9rem auto; color: #f3f3f0; padding: 0 1rem; font-size: .94rem }
 .still-viewer {
   background: transparent;
   color: white;
@@ -334,7 +321,109 @@ html:lang(zh) .subtitle { font-weight: 570; letter-spacing: -.03em }
   .measure b { font-size: 2.15rem }
   .ratio { font-size: .83rem }
 }
+/* The film occupies the cover's own space in the document. */
+.home { --mast: 82px }
+.home:has(.watching) header { border-color: transparent }
+/* The exposed photograph is also a touch target. */
+#watch::before { content: ""; position: absolute; inset: var(--mast) 0 0 52%; cursor: pointer }
+@media (max-width: 740px) {
+  #watch::before { inset: var(--mast) 0 auto; height: calc(clamp(310px,95vw,535px) - var(--mast)) }
+}
+.opening.watching { display: block; padding: var(--mast) 0 0; min-height: 0 }
+.opening.watching > .wrap, .opening.watching::after { display: none }
+.opening.watching .pour { visibility: hidden }
+.opening.watching:has(.loading) .pour { visibility: visible; height: 100% }
+.opening.watching:has(.loading)::after {
+  display: block; height: 100%; background: linear-gradient(#0b080688, #0b080692 56%, #0b0806 98%);
+}
+#theater { position: relative; width: 100%; color: #fff9ef; background: #0b0806 }
+.screen {
+  position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9;
+  max-height: 100svh; display: grid; place-items: center;
+}
+.screen video, .screen canvas {
+  grid-area: 1 / 1; display: block; width: 100%; height: 100%;
+  min-width: 0; min-height: 0; border: 0; border-radius: 0;
+}
+.screen video { position: relative; object-fit: contain; cursor: pointer; background: transparent }
+.screen canvas { position: absolute; inset: 0; visibility: hidden; pointer-events: none }
+.screen.wide canvas { visibility: visible; filter: blur(14px); transform: scale(1.08) }
+.screen.wide video { width: auto; max-width: 100%; aspect-ratio: 16/9; mask-image: linear-gradient(90deg, transparent, black 2% 98%, transparent) }
+.screen { mask-image: linear-gradient(transparent,black 3% 97%,transparent) }
+.transport {
+  position: absolute; inset: auto 0 0;
+  padding: 2.4rem clamp(.4rem,3vw,3.3rem) .4rem;
+  display: flex; gap: .65rem; align-items: center;
+  background: linear-gradient(transparent, #0b0806bf);
+  transition: opacity .24s ease;
+}
+#theater.quiet .transport:not(:has(:focus-visible)) { opacity: 0; pointer-events: none }
+#theater.quiet .screen video { cursor: none }
+#theater button {
+  color: inherit; font: inherit; font-size: .91rem;
+  background: transparent; border: none; padding: 0;
+  min-width: 44px; height: 44px; cursor: pointer;
+  display: inline-grid; place-items: center; white-space: nowrap;
+}
+#theater button:hover { color: var(--amber) }
+#theater button svg { width: 22px; height: 22px; fill: currentColor }
+#theater :focus-visible { outline-offset: -2px }
+#theater .return { padding-inline: .35rem }
+#theater .pause, #theater .silent, #theater.running .start, #theater.muted .waves { display: none }
+#theater.running .pause, #theater.muted .silent { display: inline }
+.transport span { font-size: .85rem; font-variant-numeric: tabular-nums }
+.transport input {
+  flex: 1; min-width: 0; height: 44px; cursor: pointer; margin: 0;
+  appearance: none; -webkit-appearance: none; border: 0;
+  background: linear-gradient(90deg, currentColor var(--played, 0%), #ffffff50 0) center / 100% 2px no-repeat;
+  color: var(--amber);
+}
+.transport input::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 11px; height: 11px; border-radius: 50%; background: #fff8ed;
+}
+.transport input::-moz-range-thumb { width: 11px; height: 11px; border-radius: 50%; border: 0; background: #fff8ed }
+.transport input::-moz-range-track { background: transparent }
+.feedback {
+  position: absolute; top: 0; width: 100%; text-align: center;
+  background: linear-gradient(#0b0806cf,transparent); color: white;
+}
+.feedback:has([hidden]) { display: none }
+.feedback p { font-size: .9rem; padding: .85rem 1rem; text-shadow: 0 1px 3px #000 }
+.feedback:has(button) p { padding-block: .45rem 0 }
+.feedback button { text-decoration: underline; text-underline-offset: 4px }
+#theater.loading { background: transparent }
+#theater.loading .screen > * { visibility: hidden }
+#theater.loading .feedback { top: 44%; transform: translateY(-50%); background: transparent }
+#theater.loading .transport > :not(.return) { visibility: hidden }
+@media (max-width: 880px) { .home { --mast: 74px } }
+@media (max-width: 740px) { .home { --mast: 67px } }
+@media (max-width: 740px) and (orientation: portrait) {
+  .opening.watching { padding-bottom: 3rem }
+  .opening.watching > .wrap { display: block; margin-top: 1.5rem }
+  .opening.watching .hero-links { margin: .5rem 0 }
+  .opening.watching #watch { display: none }
+  .transport { position: static; padding: .15rem .55rem; background: transparent }
+  #theater.quiet .transport:not(:has(:focus-visible)) { opacity: 1; pointer-events: auto }
+}
+@media (max-width: 550px) {
+  .transport { gap: .4rem }
+  .transport span, #theater button { font-size: .78rem }
+  #theater .return { padding-inline: 0 .3rem }
+}
+@media (max-width: 355px) {
+  .transport .duration { display: none }
+  .transport { gap: .25rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #theater:not(.loading) video { animation: appear .28s ease-out }
+  .opening:not(.watching) > .wrap { animation: appear .28s ease-out }
+  @keyframes appear { from { opacity: 0 } to { opacity: 1 } }
+}
+@media (prefers-reduced-motion: reduce) { .transport { transition: none } }
+
 @media print {
+  #theater { display: none }
+  .home .opening.watching > .wrap { display: block }
   .drawing img { mask: none }
   .opening > img, .opening::after, .ritual > img, .ritual::after { display: none }
   .home .opening, .home .ritual, .home .access { min-height: 0; background: white; color: black }
