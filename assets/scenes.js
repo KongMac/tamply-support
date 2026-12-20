@@ -130,46 +130,6 @@
     }
   }
 
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if ('IntersectionObserver' in window) {
-    const reveal = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) {
-        entry.target.classList.add('entered');
-        reveal.unobserve(entry.target);
-      }
-    }, {threshold: .12});
-    for (const item of document.querySelectorAll('.exhibit')) reveal.observe(item);
-  }
-  const canvas = q('.exhibit canvas');
-  if (!window.BrewPour || !canvas || !canvas.getContext('2d')) return;
-  const film = window.BrewPour(canvas);
-  if (!film) return;
-  canvas.parentElement.classList.add('illustrated');
-  let elapsed = 0, frame = 0, last = 0, visible = !('IntersectionObserver' in window);
-  const length = 3800;
-  function draw(now) {
-    elapsed += last ? Math.min(now - last, 100) : 0;
-    last = now;
-    const t = Math.min(1, elapsed / length);
-    film.set(.1 + .68 * (t * t * (3 - 2 * t)), t < 1);
-    frame = t < 1 ? requestAnimationFrame(draw) : 0;
-  }
-  function sync() {
-    if (frame) cancelAnimationFrame(frame);
-    frame = last = 0;
-    if (motion.matches) elapsed = length;
-    if (visible && !document.hidden && elapsed < length) frame = requestAnimationFrame(draw);
-    else film.set(.78, false);
-  }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio >= .2;
-      sync();
-    }, {threshold: .2}).observe(canvas);
-  }
-  motion.addEventListener?.('change', sync);
-  document.addEventListener('visibilitychange', sync);
-  sync();
 })();
 
 // With no script all three recipes remain readable.
@@ -190,97 +150,122 @@
   options.hidden = false;
 })();
 
-// Use the recording as the only clock. Native text stays sharp and
-// reflows independently of the screen capture on either orientation.
+// On the cover the video itself fills the stage. The second player, for the
+// walkthrough, stays detached from the network until expressly opened.
 (() => {
   'use strict';
-  const hero = document.getElementById('theater');
-  if (!hero) return;
-  const movie = hero.querySelector('video');
-  const motion = hero.querySelector('.motion');
-  const playLabel = motion.getAttribute('aria-label');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const cues = hero.querySelectorAll('.cue');
-  const cuts = Array.from(cues, cue => Number(cue.dataset.at));
-  let visible = !window.IntersectionObserver;
-  let paused = reduced.matches;
-  let retry, retried = false;
-  let current = 0;
+  const portrait = matchMedia('(max-aspect-ratio: 9/10)');
 
-  function show(t) {
-    // Return to the opening composition before the file loops.
-    let index = t >= movie.duration - 1 ? 0 : cuts.length - 1;
-    while (index && t < cuts[index]) index--;
+  function player(stage, source, captions) {
+    const video = stage.querySelector('video');
+    const control = stage.querySelector('.motion');
+    const playLabel = control.getAttribute('aria-label');
+    let visible = !window.IntersectionObserver;
+    let paused = reduced.matches;
+    let timer, retried = false;
+
+    function poster() {
+      stage.classList.remove('running', 'live');
+      captions?.(0);
+      control.setAttribute('aria-label', playLabel);
+    }
+    function sync() {
+      clearTimeout(timer);
+      if (document.hidden || !visible || paused || stage.closest('[hidden]')) {
+        video.autoplay = false;
+        video.pause();
+        return;
+      }
+      const src = source(video);
+      if (video.getAttribute('src') !== src || video.error) {
+        poster();
+        video.muted = true;
+        video.src = src;
+      }
+      video.play().catch(error => {
+        if (error.name === 'AbortError' || video.error) return;
+        paused = true;
+        poster();
+      });
+    }
+    video.addEventListener('playing', () => {
+      if (!visible || document.hidden || paused) return video.pause();
+      retried = false;
+      stage.classList.add('live', 'running');
+      captions?.(video.currentTime);
+      control.setAttribute('aria-label', control.dataset.pause);
+    });
+    if (captions) {
+      video.addEventListener('timeupdate', () => {
+        if (stage.classList.contains('live')) captions(video.currentTime);
+      });
+    }
+    video.addEventListener('pause', () => {
+      stage.classList.remove('running');
+      control.setAttribute('aria-label', playLabel);
+    });
+    video.addEventListener('error', () => {
+      video.pause();
+      poster();
+      if (!retried && !paused && visible) {
+        retried = true;
+        timer = setTimeout(sync, 1600);
+      }
+    });
+    control.hidden = false;
+    control.addEventListener('click', () => {
+      paused = !video.error && !video.paused;
+      sync();
+    });
+    reduced.addEventListener('change', () => {
+      paused = reduced.matches;
+      if (paused) poster();
+      sync();
+    });
+    window.addEventListener('online', () => {
+      if (video.error) sync();
+    });
+    document.addEventListener('visibilitychange', sync);
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(entries => {
+        visible = entries[entries.length - 1].isIntersecting;
+        sync();
+      }).observe(stage);
+    } else sync();
+    return {sync, setPaused(value) { paused = value; sync(); }};
+  }
+
+  const cover = player(document.getElementById('theater'),
+    video => portrait.matches ? video.dataset.tall : video.dataset.wide);
+  portrait.addEventListener('change', cover.sync);
+
+  const toggle = document.querySelector('.lesson-toggle');
+  const panel = document.getElementById('walkthrough');
+  const lesson = document.getElementById('lesson');
+  const cues = [...lesson.querySelectorAll('.cue')];
+  const openLabel = toggle.textContent;
+  let current = 0;
+  const guide = player(lesson, video => video.dataset.src, time => {
+    let index = time >= 49 ? 0 : cues.length - 1;
+    while (index && time < Number(cues[index].dataset.at)) index--;
     if (index === current) return;
     cues[current].classList.remove('current');
     current = index;
-    hero.dataset.shot = cues[index].dataset.scene;
+    lesson.dataset.shot = cues[index].dataset.scene;
     cues[index].classList.add('current');
-  }
-  function still() {
-    hero.classList.remove('live', 'running');
-    show(0);
-    motion.setAttribute('aria-label', playLabel);
-  }
-  function sync() {
-    clearTimeout(retry);
-    if (!visible || document.hidden || paused) {
-      movie.autoplay = false;
-      movie.pause();
-      return;
-    }
-    if (!movie.hasAttribute('src') || movie.error) {
-      still();
-      movie.muted = true;
-      movie.src = movie.dataset.src;
-    }
-    movie.play().catch(error => {
-      if (error.name === 'AbortError' || movie.error) return;
-      paused = true;
-      still();
-    });
-  }
-  movie.addEventListener('playing', () => {
-    if (!visible || document.hidden || paused) return movie.pause();
-    retried = false;
-    hero.classList.add('live', 'running');
-    show(movie.currentTime);
-    motion.setAttribute('aria-label', motion.dataset.pause);
   });
-  movie.addEventListener('timeupdate', () => {
-    if (hero.classList.contains('live')) show(movie.currentTime);
-  });
-  movie.addEventListener('pause', () => {
-    hero.classList.remove('running');
-    motion.setAttribute('aria-label', playLabel);
-  });
-  movie.addEventListener('error', () => {
-    // WebKit may still report paused=false after a failed media request.
-    movie.pause();
-    still();
-    if (!retried && !paused && visible) {
-      retried = true;
-      retry = setTimeout(sync, 1600);
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-controls', panel.id);
+  toggle.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute('aria-expanded', String(!panel.hidden));
+    toggle.textContent = panel.hidden ? openLabel : toggle.dataset.close;
+    guide.setPaused(panel.hidden);
+    if (!panel.hidden) {
+      panel.scrollIntoView({block:'center', behavior: reduced.matches ? 'instant' : 'smooth'});
     }
   });
-  motion.hidden = false;
-  motion.addEventListener('click', () => {
-    paused = !movie.error && !movie.paused;
-    sync();
-  });
-  reduced.addEventListener('change', () => {
-    paused = reduced.matches;
-    if (paused) still();
-    sync();
-  });
-  window.addEventListener('online', () => {
-    if (movie.error) sync();
-  });
-  document.addEventListener('visibilitychange', sync);
-  if (window.IntersectionObserver) {
-    new IntersectionObserver(entries => {
-      visible = entries[entries.length - 1].isIntersecting;
-      sync();
-    }).observe(hero);
-  } else sync();
 })();

@@ -29,11 +29,13 @@ dialog::backdrop { background: #111111f2 }
 .home { --pad: clamp(3.5rem, 6.25vw, 6.6rem); --paper: #fdfbf7 }
 .home main { background: var(--paper) }
 .home .wrap { width: min(1120px,88%) }
-.home header { min-height: 76px; border: 0 }
-.home .nav { color: var(--ink); font-weight: 500 }
-.home h1, .home h2, .home h3 { color: inherit; font-weight: 600; letter-spacing: -.028em; text-wrap: balance }
-.home h2 { font-size: clamp(1.42rem,2.45vw,1.95rem); line-height: 1.34 }
-.home h3 { font-size: clamp(1.08rem,1.45vw,1.24rem); line-height: 1.35; letter-spacing: -.02em }
+.home header { min-height: 64px; border: 0 }
+.home .product { font-size: .88rem; margin-left: 1.35rem; margin-right: auto; color: var(--quiet) }
+@media (max-width: 1000px) { .home .product { display: none } }
+.home .nav { color: var(--ink); font-weight: 400; font-size: .9rem }
+.home h1, .home h2, .home h3 { color: inherit; font-weight: 500; letter-spacing: -.012em; text-wrap: balance }
+.home h2 { font-size: clamp(1.32rem,2.25vw,1.72rem); line-height: 1.34 }
+.home h3 { font-size: clamp(1.04rem,1.36vw,1.16rem); line-height: 1.35; letter-spacing: -.02em }
 html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
 .home p { text-wrap: pretty }
 /* Place text on solid paper and let only the photograph fade at the edge. */
@@ -56,10 +58,10 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
   mask-image: linear-gradient(90deg, transparent, black 22%);
 }
 .log-copy p, .ritual p, .access p, .section-heading p, .scene p {
-  font-size: clamp(1rem,1.15vw,1.06rem); line-height: 1.68; color: var(--soft);
+  font-size: 1rem; line-height: 1.68; color: var(--soft);
 }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.65rem }
-.line-link { display: inline-flex; align-items: center; min-height: 46px; font-size: 1rem; font-weight: 550; text-decoration-thickness: 1px; text-underline-offset: .34em }
+.line-link { display: inline-flex; align-items: center; min-height: 46px; font-size: 1rem; font-weight: 500; text-decoration-thickness: 1px; text-underline-offset: .34em }
 .catalog { display: grid; grid-template-columns: 46% 50%; justify-content: space-between; align-items: center }
 .machine { width: 100%; justify-self: center }
 .drawing { position: relative; width: 100%; aspect-ratio: 10 / 9; isolation: isolate }
@@ -80,7 +82,7 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
 /* Native screen details. Keep the uncut image in the full-size viewer. */
 .tour, .models { padding-block: var(--pad); position: relative }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1.1rem 2rem; margin-bottom: clamp(1.8rem,3.5vw,3.35rem) }
-.section-heading p { max-width: min(49%, 31em); color: var(--soft); font-size: 1rem }
+.section-heading p { max-width: min(55%, 34em); color: var(--soft); font-size: 1rem }
 .scene-anchor { position: absolute; top: 0; left: 0 }
 .options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: clamp(1.5rem,3.6vw,3.5rem); position: relative }
 .choice, .switches { display: none }
@@ -111,18 +113,19 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
 }
 
 /* Comparing two extractions. */
-.logbook { background: #f6f1ea; color: var(--ink) }
+.logbook { position: relative; background: #f8f4ee; color: var(--ink) }
 .log { padding-block: var(--pad); display: grid; grid-template-columns: 40% 50%; column-gap: 10%; row-gap: 2rem }
 .log-copy { grid-area: 1 / 2; align-self: end }
 .log-copy p { max-width: 30em; margin-top: 1.35rem; color: var(--soft) }
-.exhibit { grid-area: 1 / 1 / 3 / 2; align-self: center }
-.exhibit canvas { display: none }
-.illustrated canvas { display: block; width: 100%; height: auto; aspect-ratio: 520 / 460 }
-.log:not(:has(.illustrated)) .log-copy { grid-area: 1 / 1; align-self: start }
+.exhibit { position: absolute; left: max(0px,50% - 790px); top: 0; height: 100%; width: min(50%,780px) }
+.exhibit img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%; mask-image: linear-gradient(90deg,black 78%,transparent) }
+@media (min-width: 1580px) {
+  .exhibit img { mask-image: linear-gradient(90deg,transparent,black 13% 78%,transparent) }
+}
 .paper { grid-area: 2 / 2; align-self: start }
 .paper table { width: 100%; text-align: right; border-collapse: collapse; font-variant-numeric: tabular-nums }
 .paper caption { color: var(--quiet); text-align: left; font-size: .9rem; margin-bottom: .7rem }
-.paper :is(th,td) { padding: .46rem 0; border-top: 1px solid var(--line); font-weight: 450 }
+.paper :is(th,td) { padding: .46rem 0; border-top: 1px solid var(--line); font-weight: 400 }
 .paper :is(th,td):first-child { text-align: left; color: var(--soft) }
 .paper th { font-size: .93rem }
 .paper td { font-size: 1.02rem }
@@ -131,13 +134,13 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
 .access .wrap { display: grid; grid-template-columns: 40% 50%; column-gap: 10%; row-gap: 2rem; align-items: center }
 .ritual { min-height: min(49vw,710px); padding-block: var(--pad) }
 .models { background: var(--paper) }
+.model-notice { color: var(--quiet); font-size: .9rem; line-height: 1.65; max-width: 78ch; margin: 1.45rem 0 .65rem }
 .ritual p { max-width: min(26em,44%); margin: 1.35rem 0 0 }
 .ritual .line-link { margin-top: 1.65rem }
-.ritual .ratio { width: min(47%,465px); margin-top: 2rem; justify-content: space-between }
+.ritual .ratio { width: min(46%,404px); margin-top: 2rem; justify-content: space-between }
 .ratio { display: flex; justify-content: space-evenly; align-items: center; text-align: center; gap: 1rem }
-.ratio svg { width: 10%; margin-top: 1.7rem }
 .measure { margin-top: .65rem; display: flex; gap: clamp(.3rem,1vw,1.2rem); align-items: center; justify-content: center }
-.measure b { white-space: nowrap; min-width: 1.45em; font-size: clamp(2.1rem,3.2vw,2.75rem); line-height: 1.1; letter-spacing: -.06em; font-weight: 560; font-variant-numeric: tabular-nums }
+.measure b { white-space: nowrap; min-width: 1.45em; font-size: clamp(1.8rem,2.55vw,2.1rem); line-height: 1.2; letter-spacing: -.02em; font-weight: 500; font-variant-numeric: tabular-nums }
 .measure small { font-size: .5em; vertical-align: .12em; margin-left: -.15em }
 .measure button { color: var(--ink); font: 400 1.45rem/1 var(--sans); width: 44px; height: 44px; background: transparent; border: 1px solid #977357; border-radius: 50%; cursor: pointer }
 .measure button:hover { background: #f1e7d9; border-color: currentColor }
@@ -150,9 +153,9 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
 .lineup li { display: flex; flex-direction: column; align-items: center; font-size: .94rem; text-align: center }
 .lineup img { width: 100%; height: auto; max-width: 152px; margin-bottom: .9rem }
 .lineup span { color: var(--quiet) }
-.lineup b { font-size: clamp(1.08rem,1.45vw,1.36rem); font-weight: 550; letter-spacing: -.03em }
+.lineup b { font-size: 1.06rem; font-weight: 500 }
 .models details { margin: 2.8rem 0 .7rem; border-width: 1px 0; padding-inline: 0 }
-.models summary { min-height: 72px; font-weight: 550; font-size: 1.15rem }
+.models summary { min-height: 72px; font-weight: 500; font-size: 1.15rem }
 .models summary::after { font-size: 1.55rem }
 .models details[open] { padding-bottom: 1.5rem }
 .access { padding-block: 4rem; background: var(--ground) }
@@ -221,7 +224,9 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
   .scene p { max-width: none }
   .log, .access .wrap { grid-template-columns: 100%; gap: 1.5rem }
   .log .log-copy, .log .exhibit, .log .paper { grid-area: auto }
-  .exhibit { width: min(78%, 330px); margin-inline: auto }
+  .log { padding-top: 0; row-gap: 1rem }
+  .log .exhibit { grid-row: 1; position: relative; width: 100vw; margin-left: calc(50% - 50vw); height: min(100vw,520px) }
+  .exhibit img { mask-image: linear-gradient(black 88%,transparent) }
   .ritual .ratio { margin-top: 1.4rem }
   .ritual .measure b { font-size: 2rem }
   .measure b { font-size: clamp(2.5rem,10vw,3.5rem) }
@@ -239,7 +244,6 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
   .measure { gap: .3rem }
   .measure b { font-size: 2.45rem }
   .ratio { font-size: .88rem; gap: 4px }
-  .ratio svg { width: 8% }
   .lineup { grid-template-columns: repeat(2, minmax(0,1fr)) }
 }
 @media (max-width: 360px) {
@@ -249,10 +253,61 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
   .ratio { font-size: .83rem }
 }
 
-/* The status line is the label. Captions share one text area to keep
-   the action and photograph still as the native screen recording plays. */
-.opening { background: var(--ground) }
+/* The full frame is visible on first paint. Nothing sits over the film
+   except the transparent pause target. Both aspect ratios have a matching still. */
 #theater {
+  position: relative;
+  width: 100%;
+  height: clamp(47.5vw, 100svh - 200px, 55vw);
+  overflow: hidden;
+  background: #ebe3d9;
+}
+#theater picture, #theater img, #theater video {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+#theater video { opacity: 0 }
+#theater.live video { opacity: 1 }
+#theater video::-webkit-media-controls { display: none !important }
+@media (max-aspect-ratio: 9/10) {
+  #theater { height: clamp(113vw, 72svh, 133vw) }
+}
+.intro {
+  padding-block: clamp(1.75rem, 2.6vw, 2.1rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.home .intro h1 { font: 500 clamp(1.55rem, 2.3vw, 1.875rem)/1.25 var(--sans); margin: 0 }
+.intro p { max-width: 36em; line-height: 1.65; margin-top: .55rem; color: var(--soft); font-size: 1rem }
+.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.55rem; flex-shrink: 0 }
+.hero-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .94rem; text-decoration: none }
+.hero-links .lesson-toggle { color: var(--amber); font-weight: 500 }
+.hero-links a:hover { text-decoration: underline; text-underline-offset: .35em }
+@media (max-width: 900px) {
+  .intro { display: block }
+  .hero-links { margin-top: .75rem; gap: .25rem 1.2rem }
+  .hero-links a { font-size: .9rem }
+}
+@media (max-width: 440px) {
+  .intro { padding-block: 1.75rem 1rem }
+  .intro p { font-size: 1rem }
+  .hero-links { gap: .25rem 1rem; margin-top: .45rem }
+  .hero-links a { font-size: .875rem }
+  html:lang(en) .hero-links { gap: .25rem .85rem }
+  html:lang(en) .hero-links a { font-size: .83rem }
+}
+
+/* Optional, separately loaded app walkthrough. */
+.opening { background: var(--ground) }
+#lesson {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -286,14 +341,14 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
   border-radius: 11.4% / 5.27%;
   box-shadow: 0 12px 30px -14px #55341652;
 }
-#theater:not([data-shot=open]) .pour { opacity: 0 }
-#theater:not([data-shot=open]) .handset { opacity: 1 }
+#lesson:not([data-shot=open]) .pour { opacity: 0 }
+#lesson:not([data-shot=open]) .handset { opacity: 1 }
 .capture video { width: 100%; height: 100%; display: block; pointer-events: none }
 .capture video::-webkit-media-controls { display: none !important }
 .titles { position: relative; align-self: center; pointer-events: none; padding-block: 3rem }
-.home h1 {
+.lesson-label {
   margin: 0 0 1.3rem;
-  font: 550 .96rem/1.5 var(--sans);
+  font: 500 .94rem/1.5 var(--sans);
   color: var(--accent);
   letter-spacing: 0;
 }
@@ -302,17 +357,13 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
 .cue.current { visibility: visible; opacity: 1 }
 .cue strong {
   display: block;
-  font: 600 clamp(1.92rem, 3.55vw, 2.9rem)/1.29 var(--sans);
+  font: 500 clamp(1.56rem, 2.7vw, 2rem)/1.3 var(--sans);
   letter-spacing: 0;
   text-wrap: balance;
 }
-html:lang(en) .cue strong { line-height: 1.12; letter-spacing: -.035em }
+html:lang(en) .cue strong { line-height: 1.12; letter-spacing: -.015em }
 html:lang(zh) .cue strong { font-weight: 500 }
 .cue p { max-width: 23em; font-size: clamp(1rem, 1.23vw, 1.1rem); margin-top: 1.1em; line-height: 1.72; color: var(--soft) }
-.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.6rem; margin-top: 1.6rem; max-width: 48% }
-.hero-links a { pointer-events: auto; color: var(--amber); gap: .55em; text-decoration: none; font-size: .96rem }
-.hero-links a:hover { text-decoration: underline }
-.os { font-size: .82rem; color: var(--quiet) }
 .motion {
   position: absolute;
   inset: 0;
@@ -356,24 +407,18 @@ html:lang(zh) .cue strong { font-weight: 500 }
   .ritual > img { mask-image: linear-gradient(90deg, transparent, black 20% 90%, transparent) }
 }
 @media (max-width: 980px) {
-  .hero-links { gap: .6rem 1.3rem; margin-top: 1rem }
-  .os { width: 100% }
   .cue strong { font-size: clamp(1.65rem,3.55vw,2rem) }
   .capture { left: 49% }
   .pour { height: auto; top: auto; align-self: center }
   .lines { width: 48% }
 }
 @media (max-width: 740px) {
-  #theater { display: flex; flex-direction: column-reverse; min-height: 0 }
+  #lesson { display: flex; flex-direction: column-reverse; min-height: 0 }
   .titles { padding: 1.65rem 0 .95rem }
-  .home h1 { font-size: .86rem; margin-bottom: .75rem }
+  .lesson-label { font-size: .86rem; margin-bottom: .75rem }
   .lines { width: 100%; max-width: 33rem }
-  .cue strong { font-size: clamp(1.62rem,7.45vw,2rem); line-height: 1.26 }
+  .cue strong { font-size: clamp(1.4rem,6.5vw,1.7rem); line-height: 1.26 }
   .cue p { font-size: 1rem; line-height: 1.57; margin-top: .72em; max-width: 27em }
-  .hero-links { display: flex; max-width: none; margin-top: .45rem; gap: .45rem 1.1rem }
-  .hero-links a { font-size: .9rem }
-  .os { width: auto; font-size: .77rem }
-  html:lang(en) .os { display: none }
   .capture { position: relative; inset: auto; height: clamp(365px, min(123vw, 58svh), 590px) }
   .pour { height: 100%; top: 0; object-fit: cover; mask-image: linear-gradient(transparent, black 12% 84%, transparent) }
   .handset { height: 94% }
@@ -382,38 +427,34 @@ html:lang(zh) .cue strong { font-weight: 500 }
   .drinks button { font-size: .95rem }
 }
 @media (max-width: 380px) {
-  .os { display: none }
   .drinks button { font-size: .87rem }
   .drinks:not([hidden]) { gap: .87rem }
 }
 @media (max-width: 740px) and (max-height: 760px) and (orientation: portrait) {
   .home header { min-height: 54px }
   .titles { padding: .55rem 0 .25rem }
-  .home h1 { margin-bottom: .45rem }
+  .lesson-label { margin-bottom: .45rem }
   .cue p { font-size: .95rem; margin-top: .55rem; line-height: 1.46 }
-  .hero-links { margin-top: .2rem }
   .capture { height: clamp(315px, 100svh - 312px, 445px) }
 }
 @media (max-width: 935px) and (orientation: landscape) and (max-height: 500px) {
   .home header { min-height: 54px }
-  #theater { display: grid; min-height: max(300px, 100svh - 54px) }
-  .home h1 { margin-bottom: .55rem }
+  #lesson { display: grid; min-height: max(300px, 100svh - 54px) }
+  .lesson-label { margin-bottom: .55rem }
   .capture { position: absolute; inset: 0 0 0 53%; height: auto }
   .pour { width: auto; height: 100%; max-width: 100%; top: auto; aspect-ratio: 1 }
   .titles { padding: 1rem 0 }
   .lines { width: 53% }
   .cue p { font-size: .92rem; line-height: 1.5 }
   .cue strong { font-size: 1.52rem }
-  .hero-links { margin-top: .25rem }
-  .os { display: none }
 }
 
 @media print {
-  #theater { display: none }
+  #lesson, #theater { display: none }
   .drawing img { mask: none }
-  .ritual > img { display: none }
+  .ritual > img, .exhibit { display: none }
   .home .opening, .home .ritual, .home .access { min-height: 0; background: white; color: black }
-  .home .subtitle, .home .os, .home .home .ritual p, .home .yield b, .home .access p { color: black }
+  .home .ritual p, .home .yield b, .home .access p { color: black }
   .home .hero-links { display: none }
   .home section { break-inside: avoid; padding-block: 1.25rem }
   .logbook { background: white; color: black }
@@ -422,4 +463,3 @@ html:lang(zh) .cue strong { font-weight: 500 }
   .options { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem }
   .options .scene { display: block !important }
 }
-.model-notice { color: var(--quiet); font-size: .9rem; line-height: 1.65; max-width: 78ch; margin: 1.45rem 0 .65rem }
