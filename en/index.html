@@ -6,7 +6,7 @@
   <meta name="robots" content="index,follow">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#100d0a">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src 'self' blob:; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <title>Tamply · Espresso practice and shot logging</title>
   <meta name="description" content="Practice on a 3D espresso machine, compare shots and keep track of your beans. Explore all 28 guided models in Tamply for iOS and Android.">
   <meta property="og:title" content="Tamply · Espresso practice and shot logging">
@@ -14,6 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://kongmac.github.io/tamply-support/assets/espresso.webp">
   <link rel="alternate" hreflang="zh-Hans" href="../index.html">
+  <link rel="alternate" type="video/mp4" href="../assets/cremastage-en.mp4">
   <link rel="icon" type="image/png" href="../assets/icon.png">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../assets/home.css">
@@ -35,25 +36,12 @@
   </header>
   <main id="main" tabindex="-1">
     <section class="opening">
-      <img class="pour" src="../assets/espresso.webp" width="1536" height="1024" alt="" fetchpriority="high">
-      <div id="theater" role="region" aria-label="Tamply film" hidden>
-        <div class="screen">
-          <canvas width="160" height="90" aria-hidden="true"></canvas>
-          <video playsinline controls width="1280" height="720" preload="none" aria-label="Official film with music and on-screen titles" src="../assets/cremastage-en.mp4"></video>
-        </div>
-        <div class="transport">
-          <button type="button" class="toggle" aria-label="Play" data-pause="Pause">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
-          </button>
-          <span class="elapsed" aria-hidden="true">0:00</span>
-          <input type="range" min="0" max="24" step="0.1" value="0" aria-label="Playback position">
-          <span class="duration" aria-hidden="true">0:24</span>
-          <button type="button" class="sound" aria-label="Mute" data-unmute="Unmute">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2Z"/><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="silent" d="m16 9 6 6m-6 0 6-6"/></g></svg>
-          </button>
-          <button type="button" class="return">Back to cover</button>
-        </div>
-        <div class="feedback"><p role="status" hidden data-retrying="Connection interrupted. Retrying…" data-fallback="Seeking may be unavailable in basic playback." data-retry="Reload film">Loading film…</p></div>
+      <div id="theater">
+        <img class="pour" src="../assets/espresso.webp" width="1536" height="1024" alt="" fetchpriority="high">
+        <p class="still-title" aria-hidden="true">Before that<br><span>first shot.</span></p>
+        <video muted autoplay loop playsinline disablepictureinpicture disableremoteplayback
+               preload="none" aria-hidden="true" data-wide="../assets/hero-wide-en.mp4" data-tall="../assets/hero-tall-en.mp4"></video>
+        <button type="button" class="motion" hidden aria-label="Play animation" data-pause="Pause animation"></button>
       </div>
       <div class="wrap">
         <div class="intro">
@@ -63,7 +51,6 @@
         <div class="info">
           <p class="dek">Practice locking in the portafilter and pulling a shot in 3D. At your own machine, log the dose, time and taste.</p>
           <div class="hero-links">
-            <a href="../assets/cremastage-en.mp4" id="watch" aria-controls="theater"><span class="play" aria-hidden="true"></span>Play film <time datetime="PT24S">00:24</time></a>
             <a class="line-link" href="#extraction" data-preview="guide">See the lesson</a>
           </div>
           <p class="os">In testing for iOS and Android</p>

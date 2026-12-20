@@ -48,25 +48,23 @@ dialog::backdrop { background: #111111f2 }
   inset: 0 0 auto;
   z-index: 2;
   min-height: 82px;
+  border: 0;
   text-shadow: 0 1px 8px #170b05;
 }
 .home .nav { color: var(--ink); font-weight: 520 }
 .home h1, .home h2, .home h3 { color: inherit; font-weight: 650; letter-spacing: -.044em; text-wrap: balance }
-.home h1 { font-size: clamp(5rem,8vw,8.35rem); line-height: 1.03; letter-spacing: -.08em; margin: 0 }
 .home h2 { font-size: clamp(2rem,3.25vw,3.25rem); line-height: 1.18 }
 .home h3 { font-size: clamp(1.24rem,1.55vw,1.6rem); line-height: 1.35; letter-spacing: -.02em }
-html:lang(zh) .home h1 { font-size: clamp(5.6rem,8.7vw,9rem); letter-spacing: -.055em; margin-left: -.05em; font-weight: 720 }
 html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: -.025em }
 .home p { text-wrap: pretty }
-.opening, .ritual {
+.ritual {
   position: relative;
   isolation: isolate;
   display: grid;
   align-items: center;
   background: #0b0806;
 }
-.opening { min-height: clamp(630px, max(89svh, 54vw), 1180px); padding: 126px 0 66px }
-.opening > img, .ritual > img, .opening::after, .ritual::after {
+.ritual > img, .ritual::after {
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -75,33 +73,13 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: -.025em }
   object-fit: cover;
   pointer-events: none;
 }
-.opening > img { object-position: 52% 43%; filter: saturate(.76) brightness(.96) }
-.opening::after, .ritual::after { content: ""; z-index: -1 }
-.opening::after {
-  background: linear-gradient(180deg, #0a0806ca, transparent 22% 70%, #080603a6),
-    linear-gradient(90deg, #0c0907cf, #0d09066e 40%, transparent 68%);
-}
-.intro { margin-bottom: 1.35rem }
-.info { width: 48% }
-.subtitle { color: #f2d2a6; font-size: clamp(1.55rem,2.44vw,2.6rem); margin-top: .45em; letter-spacing: -.045em; line-height: 1.24; font-weight: 560 }
-html:lang(zh) .subtitle { font-weight: 570; letter-spacing: -.03em }
+.ritual::after { content: ""; z-index: -1 }
 .dek, .log-copy p, .ritual p, .access p, .section-heading p, .scene p {
   font-size: clamp(1.02rem,1.25vw,1.16rem); line-height: 1.68; color: var(--soft);
 }
-.dek { max-width: 22em }
 @media (min-width:741px) and (max-width:1040px), (max-width:365px) { .dek br { display: none } }
-.hero-links, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.65rem }
-.hero-links { margin: clamp(1.6rem,2.45vw,2.65rem) 0 1rem }
-#watch, .line-link {
-  display: inline-flex; gap: .65em; align-items: center; justify-content: center;
-  min-height: 46px; font-size: 1rem; font-weight: 550;
-}
-.line-link { text-decoration-thickness: 1px; text-underline-offset: .34em }
-#watch { background: var(--ink); text-decoration: none; color: #21160a; border-radius: 5px; padding: .8em 1.32em }
-#watch:hover { background: #ffdcaa }
-#watch time { font-variant-numeric: tabular-nums; font-weight: 400; font-size: .85rem; color: #4b3a2d }
-.play { width: 0; border: .35em solid transparent; border-right: 0; border-left: .56em solid }
-.os { color: var(--quiet); font-size: .9rem }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.65rem }
+.line-link { display: inline-flex; align-items: center; min-height: 46px; font-size: 1rem; font-weight: 550; text-decoration-thickness: 1px; text-underline-offset: .34em }
 .catalog { display: grid; grid-template-columns: 46% 50%; justify-content: space-between; align-items: center }
 .machine { width: 100%; justify-self: center }
 .drawing { position: relative; width: 100%; aspect-ratio: 10 / 9; isolation: isolate }
@@ -207,9 +185,6 @@ html:lang(zh) .subtitle { font-weight: 570; letter-spacing: -.03em }
 @media (max-width: 1030px) {
   .home .wrap { width: 90% }
   .ritual .ratio { width: 49% }
-  .hero-links { gap: .6rem 1rem }
-  #watch { padding: .75rem .95rem }
-  .hero-links a { font-size: .91rem }
   .home .nav { gap: 1.3rem; font-size: .9rem }
   .log, .access .wrap { grid-template-columns: 41% 53%; column-gap: 6% }
   .lineup { column-gap: .6rem }
@@ -219,20 +194,12 @@ html:lang(zh) .subtitle { font-weight: 570; letter-spacing: -.03em }
   .home header { min-height: 74px }
   .home .nav { gap: .98rem }
   .home .nav [href="#ritual"] { display: none }
-  .opening { min-height: clamp(575px,76svh,710px); padding-block: 108px 54px }
-  .opening::after { background: linear-gradient(#090602c7,transparent 25% 70%,#090602ba),linear-gradient(90deg,#090603ef 0%,#0906038a 45%, transparent 72%) }
   .ritual > img { object-position: 51% 50% }
   .ritual::after { background: linear-gradient(90deg,#0b0806eb 0%, #0b0806b8 45%, transparent 74%) }
   .ritual .ratio { width: 51% }
   .ritual p { max-width: 48% }
   .lineup b { font-size: 1rem }
   .lineup li { font-size: .8rem }
-  .intro { margin-bottom: 1rem }
-  .home h1 { font-size: 4.75rem }
-  html:lang(zh) .home h1 { font-size: 5rem }
-  .subtitle { color: #f2d2a6; font-size: 1.45rem }
-  .hero-links { margin: 1rem 0 .65rem; gap: .8rem }
-  .hero-links a, #watch { font-size: .86rem }
   .steam { right: 1% }
   .brew { left: 4% }
   .drawing span { font-size: .75rem }
@@ -246,21 +213,11 @@ html:lang(zh) .subtitle { font-weight: 570; letter-spacing: -.03em }
   .home .nav a[href="#tour"], .home .nav a[href="#records"] { display: none }
   .home .nav { font-size: .85rem; gap: .85rem }
   .home .lang { margin: 0 }
-  .opening, .ritual { display: block; min-height: 0 }
-  .opening { padding: clamp(310px,95vw,535px) 0 3rem }
-  .opening > img, .opening::after { height: clamp(360px,112vw,655px); object-position: 92% center }
-  .opening::after { background: linear-gradient(#080603e6,transparent 27% 53%,#0b0806b0 77%,#0b0806) }
-  .info { width: 100%; margin-top: 1.25rem }
-  .ritual { padding-top: clamp(270px,84vw,480px) }
+  .ritual { display: block; min-height: 0; padding-top: clamp(270px,84vw,480px) }
   .ritual > img, .ritual::after { height: clamp(344px,109vw,590px); object-position: 98% center }
   .ritual::after { background: linear-gradient(transparent 46%,#0b0806 98%) }
   .ritual .ratio, .ritual p { width: 100%; max-width: 420px }
   .catalog { display: block }
-  .intro { display: flex; align-items: baseline; gap: 1.15rem; margin: 0 }
-  .home h1 { font-size: clamp(3.2rem,12vw,5rem) }
-  html:lang(zh) .home h1 { font-size: clamp(3.6rem,14vw,5rem) }
-  .subtitle { margin: 0; font-size: clamp(1.18rem,4.85vw,1.75rem) }
-  html:lang(en) .intro { flex-wrap: wrap; gap: .65rem 1.3rem }
   .machine { margin: 2rem auto 2.5rem; width: min(100%,450px) }
   .drawing span { font-size: clamp(.68rem,3.1vw,.85rem) }
   .steam { right: 0 }
@@ -269,10 +226,6 @@ html:lang(zh) .subtitle { font-weight: 570; letter-spacing: -.03em }
   .handle { left: 2% }
   .brew { left: 2% }
   .machine figcaption { font-size: .77rem; margin: .25rem 0 0 }
-  .dek { max-width: 32em }
-  .hero-links { gap: 1.45rem; margin-top: 1.5rem }
-  .hero-links a, #watch { font-size: .94rem }
-  .os { font-size: .82rem }
   .section-heading { display: block; margin-bottom: 1.4rem }
   .section-heading p { margin-top: .55rem; font-size: .95rem }
   .options { display: block; max-width: 460px; margin-inline: auto }
@@ -305,7 +258,6 @@ html:lang(zh) .subtitle { font-weight: 570; letter-spacing: -.03em }
 @media (max-width: 400px) {
   .home .nav { gap: .7rem; font-size: .81rem }
   .home .brand { font-size: 1.2rem }
-  .hero-links { gap: .9rem }
   .measure { gap: .3rem }
   .measure b { font-size: 2.45rem }
   .ratio { font-size: .88rem; gap: 4px }
@@ -314,124 +266,121 @@ html:lang(zh) .subtitle { font-weight: 570; letter-spacing: -.03em }
 }
 @media (max-width: 360px) {
   .home .nav [href="#models"] { display: none }
-  .hero-links a, #watch { font-size: .86rem }
-  #watch { padding-inline: .8rem }
-  .intro { gap: .75rem }
   .switches { font-size: .9rem }
   .measure b { font-size: 2.15rem }
   .ratio { font-size: .83rem }
 }
-/* The film occupies the cover's own space in the document. */
-.home { --mast: 82px }
-.home:has(.watching) header { border-color: transparent }
-/* The exposed photograph is also a touch target. */
-#watch::before { content: ""; position: absolute; inset: var(--mast) 0 0 52%; cursor: pointer }
-@media (max-width: 740px) {
-  #watch::before { inset: var(--mast) 0 auto; height: calc(clamp(310px,95vw,535px) - var(--mast)) }
+/* One full-bleed cover. The photograph occupies the same space before playback
+   and when motion is disabled. No controls appear on hover or touch. */
+.opening {
+  --mast: 82px;
+  --coffee: #100c09;
+  background: var(--coffee);
+  padding-top: max(0px, calc(var(--mast) - 5.5vw));
 }
-.opening.watching { display: block; padding: var(--mast) 0 0; min-height: 0 }
-.opening.watching > .wrap, .opening.watching::after { display: none }
-.opening.watching .pour { visibility: hidden }
-.opening.watching:has(.loading) .pour { visibility: visible; height: 100% }
-.opening.watching:has(.loading)::after {
-  display: block; height: 100%; background: linear-gradient(#0b080688, #0b080692 56%, #0b0806 98%);
+#theater {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100svh - max(0px, var(--mast) - 5.5vw));
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #0005 6%, black 15% 90%, transparent);
 }
-#theater { position: relative; width: 100%; color: #fff9ef; background: #0b0806 }
-.screen {
-  position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9;
-  max-height: 100svh; display: grid; place-items: center;
+#theater video, #theater .pour, .motion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  pointer-events: none;
 }
-.screen video, .screen canvas {
-  grid-area: 1 / 1; display: block; width: 100%; height: 100%;
-  min-width: 0; min-height: 0; border: 0; border-radius: 0;
+#theater .pour { object-fit: cover; object-position: 71% 51%; transform: scale(1.09); transform-origin: 71% 51% }
+#theater video {
+  margin: auto;
+  object-fit: contain;
+  opacity: 0;
+  background: var(--coffee);
 }
-.screen video { position: relative; object-fit: contain; cursor: pointer; background: transparent }
-.screen canvas { position: absolute; inset: 0; visibility: hidden; pointer-events: none }
-.screen.wide canvas { visibility: visible; filter: blur(14px); transform: scale(1.08) }
-.screen.wide video { width: auto; max-width: 100%; aspect-ratio: 16/9; mask-image: linear-gradient(90deg, transparent, black 2% 98%, transparent) }
-.screen { mask-image: linear-gradient(transparent,black 3% 97%,transparent) }
-.transport {
-  position: absolute; inset: auto 0 0;
-  padding: 2.4rem clamp(.4rem,3vw,3.3rem) .4rem;
-  display: flex; gap: .65rem; align-items: center;
-  background: linear-gradient(transparent, #0b0806bf);
-  transition: opacity .24s ease;
-}
-#theater.quiet .transport:not(:has(:focus-visible)) { opacity: 0; pointer-events: none }
-#theater.quiet .screen video { cursor: none }
-#theater button {
-  color: inherit; font: inherit; font-size: .91rem;
-  background: transparent; border: none; padding: 0;
-  min-width: 44px; height: 44px; cursor: pointer;
-  display: inline-grid; place-items: center; white-space: nowrap;
-}
-#theater button:hover { color: var(--amber) }
-#theater button svg { width: 22px; height: 22px; fill: currentColor }
-#theater :focus-visible { outline-offset: -2px }
-#theater .return { padding-inline: .35rem }
-#theater .pause, #theater .silent, #theater.running .start, #theater.muted .waves { display: none }
-#theater.running .pause, #theater.muted .silent { display: inline }
-.transport span { font-size: .85rem; font-variant-numeric: tabular-nums }
-.transport input {
-  flex: 1; min-width: 0; height: 44px; cursor: pointer; margin: 0;
-  appearance: none; -webkit-appearance: none; border: 0;
-  background: linear-gradient(90deg, currentColor var(--played, 0%), #ffffff50 0) center / 100% 2px no-repeat;
-  color: var(--amber);
-}
-.transport input::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 11px; height: 11px; border-radius: 50%; background: #fff8ed;
-}
-.transport input::-moz-range-thumb { width: 11px; height: 11px; border-radius: 50%; border: 0; background: #fff8ed }
-.transport input::-moz-range-track { background: transparent }
-.feedback {
-  position: absolute; top: 0; width: 100%; text-align: center;
-  background: linear-gradient(#0b0806cf,transparent); color: white;
-}
-.feedback:has([hidden]) { display: none }
-.feedback p { font-size: .9rem; padding: .85rem 1rem; text-shadow: 0 1px 3px #000 }
-.feedback:has(button) p { padding-block: .45rem 0 }
-.feedback button { text-decoration: underline; text-underline-offset: 4px }
-#theater.loading { background: transparent }
-#theater.loading .screen > * { visibility: hidden }
-#theater.loading .feedback { top: 44%; transform: translateY(-50%); background: transparent }
-#theater.loading .transport > :not(.return) { visibility: hidden }
-@media (max-width: 880px) { .home { --mast: 74px } }
-@media (max-width: 740px) { .home { --mast: 67px } }
-@media (max-width: 740px) and (orientation: portrait) {
-  .opening.watching { padding-bottom: 3rem }
-  .opening.watching > .wrap { display: block; margin-top: 1.5rem }
-  .opening.watching .hero-links { margin: .5rem 0 }
-  .opening.watching #watch { display: none }
-  .transport { position: static; padding: .15rem .55rem; background: transparent }
-  #theater.quiet .transport:not(:has(:focus-visible)) { opacity: 1; pointer-events: auto }
-}
-@media (max-width: 550px) {
-  .transport { gap: .4rem }
-  .transport span, #theater button { font-size: .78rem }
-  #theater .return { padding-inline: 0 .3rem }
-}
-@media (max-width: 355px) {
-  .transport .duration { display: none }
-  .transport { gap: .25rem }
-}
+#theater video::-webkit-media-controls { display: none !important }
+#theater.live video { opacity: 1 }
+#theater.live :is(.pour, .still-title) { visibility: hidden }
 @media (prefers-reduced-motion: no-preference) {
-  #theater:not(.loading) video { animation: appear .28s ease-out }
-  .opening:not(.watching) > .wrap { animation: appear .28s ease-out }
-  @keyframes appear { from { opacity: 0 } to { opacity: 1 } }
+  .still-title { animation: reveal-title .25s .65s backwards }
+  @keyframes reveal-title { from { opacity: 0 } }
 }
-@media (prefers-reduced-motion: reduce) { .transport { transition: none } }
+.still-title {
+  position: absolute;
+  top: 40%;
+  left: 7.3%;
+  font: 600 6vw/1.18 "Songti SC", Georgia, serif;
+  letter-spacing: -.035em;
+}
+.still-title span { color: #ffc68d }
+:lang(en) .still-title span { font-style: italic }
+.motion {
+  pointer-events: auto;
+  background: transparent;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.motion:focus-visible::after {
+  content: attr(aria-label);
+  position: absolute;
+  left: 6%; bottom: 11%;
+  padding: .55rem .9rem;
+  color: var(--ink); background: var(--coffee);
+  font: 500 1rem/1.3 var(--sans);
+  outline: 2px solid var(--accent);
+}
+.opening > .wrap {
+  display: flex; gap: 1rem 4vw; align-items: center; justify-content: space-between;
+  padding-block: clamp(1.3rem,3.6vw,3.5rem) clamp(2.7rem,5vw,5rem);
+}
+.intro { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap }
+.home h1 { margin: 0; font-size: clamp(2.7rem,4.7vw,4.5rem); line-height: 1.06 }
+.subtitle { color: #f2d2a6; font-size: clamp(1.1rem,1.6vw,1.65rem); font-weight: 560; line-height: 1.28; letter-spacing: -.025em }
+.info { display: grid; grid-template-columns: 1fr auto; gap: .65rem 4vw; align-items: center }
+.dek { max-width: 29em }
+.os { font-size: .88rem; color: var(--quiet) }
+.hero-links { grid-area: 1 / 2 / 3; white-space: nowrap }
+@media (min-aspect-ratio: 16/9) {
+  #theater video {
+    width: auto; max-width: 100%; aspect-ratio: 16 / 9;
+    mask-image: linear-gradient(90deg, transparent, black 7% 89%, transparent);
+  }
+}
+@media (max-width: 880px) { .opening { --mast: 74px } }
+@media (max-width: 740px) { .opening { --mast: 67px } }
+@media (max-width: 990px) {
+  .opening > .wrap { display: block }
+  .intro { gap: .5rem 1rem }
+  .info { margin-top: 1.1rem }
+}
+@media (max-width: 640px) {
+  .info { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem }
+  .os { font-size: .82rem }
+  .hero-links a { font-size: .94rem }
+}
+@media (max-aspect-ratio: 4/5) {
+  .opening { padding-top: var(--mast) }
+  #theater { aspect-ratio: 3 / 4; max-height: none; mask-image: linear-gradient(transparent, black 5% 91%, transparent) }
+  #theater .pour { top: auto; height: 69.63%; object-position: 94% center; mask-image: linear-gradient(transparent, black 19%) }
+  .still-title { left: 6.2%; top: 11%; font-size: 11.35vw }
+}
 
 @media print {
   #theater { display: none }
-  .home .opening.watching > .wrap { display: block }
   .drawing img { mask: none }
-  .opening > img, .opening::after, .ritual > img, .ritual::after { display: none }
+  .ritual > img, .ritual::after { display: none }
   .home .opening, .home .ritual, .home .access { min-height: 0; background: white; color: black }
   .home .subtitle, .home .os, .home .dek, .home .ritual p, .home .yield b, .home .access p { color: black }
+  .home .hero-links { display: none }
   .home section { break-inside: avoid; padding-block: 1.25rem }
   .logbook { background: white; color: black }
   .log-copy p, .paper :is(th,td):first-child, .paper caption { color: #222 }
-  .hero-links, .exhibit, .measure button, .switches, .choice, .enlarge-still { display: none }
   .logbook .log .paper { grid-area: 1 / 2 }
   .options { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem }
   .options .scene { display: block !important }

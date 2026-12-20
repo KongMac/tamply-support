@@ -172,215 +172,84 @@
   sync();
 })();
 
-// The cover and film share one in-page section. No modal or scroll lock.
+// Only load the layout that is on screen. Keep a user pause across tab
+// changes and scrolling, independently of the system's motion preference.
 (() => {
   'use strict';
-  const film = document.querySelector('#theater');
-  const link = document.querySelector('#watch');
-  if (!film || !link) return;
-  const cover = film.closest('.opening');
-  const screen = film.querySelector('.screen');
-  const video = film.querySelector('video');
-  const backdrop = film.querySelector('canvas');
-  const status = film.querySelector('[role="status"]');
-  const back = film.querySelector('.return');
-  const toggle = film.querySelector('.toggle');
-  const sound = film.querySelector('.sound');
-  const progress = film.querySelector('input');
-  const elapsed = film.querySelector('.elapsed');
-  const loading = status.textContent;
-  const playLabel = toggle.getAttribute('aria-label');
-  const muteLabel = sound.getAttribute('aria-label');
-  const retry = document.createElement('button');
-  retry.type = 'button';
-  retry.textContent = status.dataset.retry;
-  let pending, idle, session = 0, nativePlayback = false;
-  video.controls = false;
-  function wake() {
-    clearTimeout(idle);
-    film.classList.remove('quiet');
-    if (!video.paused && !film.hidden && !progress.matches(':active')) {
-      idle = setTimeout(() => film.classList.add('quiet'), 2000);
-    }
+  const hero = document.getElementById('theater');
+  if (!hero) return;
+  const movie = hero.querySelector('video');
+  const motion = hero.querySelector('.motion');
+  const playLabel = motion.getAttribute('aria-label');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const portrait = matchMedia('(max-aspect-ratio: 4/5)');
+  let visible = !window.IntersectionObserver;
+  let paused = reduced.matches;
+  let retry, retried = false;
+
+  function still() {
+    hero.classList.remove('live');
+    motion.setAttribute('aria-label', playLabel);
   }
-  function clock(t) {
-    return Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
-  }
-  // In landscape only, extend the edge colours of the current frame to
-  // the margins. The actual film stays at its authored 16:9 aspect ratio.
-  function extendEdges() {
-    if (film.hidden || video.readyState < 2 || !screen.classList.contains('wide')) return;
-    const ctx = backdrop.getContext('2d');
-    if (!ctx) return;
-    const width = Math.round(160 * video.clientWidth / screen.clientWidth);
-    const left = Math.floor((160 - width) / 2);
-    ctx.drawImage(video, left, 0, width, 90);
-    ctx.drawImage(video, 0, 0, 2, video.videoHeight, 0, 0, left, 90);
-    ctx.drawImage(video, video.videoWidth-2, 0, 2, video.videoHeight, left+width, 0, 160-left-width, 90);
-  }
-  function fit() {
-    if (film.hidden) return;
-    screen.classList.toggle('wide', screen.clientWidth - screen.clientHeight * (16 / 9) > 1);
-    extendEdges();
-  }
-  if (window.ResizeObserver) new ResizeObserver(fit).observe(screen);
-  else window.addEventListener('resize', fit);
-  function updateTime() {
-    const current = video.currentTime || 0;
-    const length = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 24;
-    progress.max = length;
-    progress.value = current;
-    progress.style.setProperty('--played', (current / length * 100) + '%');
-    elapsed.textContent = clock(current);
-    progress.setAttribute('aria-valuetext', clock(current) + ' / ' + clock(length));
-    extendEdges();
-  }
-  function updatePlayback() {
-    film.classList.toggle('running', !video.paused);
-    toggle.setAttribute('aria-label', video.paused ? playLabel : toggle.dataset.pause);
-    wake();
-  }
-  function play() {
-    const rect = screen.getBoundingClientRect();
-    if (document.hidden || rect.bottom <= 0 || rect.top >= innerHeight) {
-      updatePlayback();
+  function sync() {
+    clearTimeout(retry);
+    if (!visible || document.hidden || paused) {
+      movie.autoplay = false;
+      movie.pause();
       return;
     }
-    // Keep the play button available if a browser needs a second gesture.
-    video.play().catch(updatePlayback);
-  }
-  function togglePlay() {
-    if (film.hidden || pending) return;
-    if (video.paused) play();
-    else video.pause();
-  }
-  function stop() {
-    if (film.hidden) return;
-    ++session;
-    pending?.abort();
-    pending = undefined;
-    clearTimeout(idle);
-    if (!video.paused) video.pause();
-    if (video.src.startsWith('blob:')) video.currentTime = 0;
-    else if (nativePlayback) video.load();
-    nativePlayback = false;
-    // WebKit can focus the nearest focusable ancestor after a tap.
-    const active = document.activeElement;
-    const restoreFocus = film.contains(active) || active?.contains(film);
-    const nearCover = cover.getBoundingClientRect().bottom > 0;
-    const atFilm = screen.getBoundingClientRect().top >= -1;
-    retry.remove();
-    status.hidden = true;
-    film.classList.remove('quiet', 'loading', 'running');
-    film.hidden = true;
-    cover.classList.remove('watching');
-    if (nearCover && restoreFocus) link.focus({preventScroll: true});
-    if (atFilm && nearCover) window.scrollTo({top: 0, behavior:'instant'});
-  }
-  // On a host without byte ranges, use one reusable seekable copy after
-  // the viewer presses play. Keep the original source for native fallback.
-  async function loadFilm() {
-    const currentSession = ++session;
-    const resume = video.ended ? 0 : video.currentTime;
-    retry.remove();
-    if (location.protocol !== 'file:' && !video.src.startsWith('blob:')) {
-      if (!video.paused) video.pause();
-      status.hidden = false;
-      film.classList.add('loading');
-      for (let attempt = 0; attempt < 2; attempt++) {
-        status.textContent = attempt ? status.dataset.retrying : loading;
-        const request = new AbortController();
-        pending = request;
-        const timer = setTimeout(() => request.abort(), 14000);
-        try {
-          const res = await fetch(link.href, {mode: 'same-origin', credentials: 'omit', redirect: 'error', signal: request.signal});
-          if (res.status !== 200) throw new Error('Film unavailable');
-          const movie = await res.blob();
-          if (currentSession !== session) return;
-          if (!movie.size || !movie.type.startsWith('video/mp4')) throw new Error('Bad film');
-          video.src = URL.createObjectURL(movie);
-          if (resume) video.currentTime = resume;
-          break;
-        } catch {
-          if (currentSession !== session) return;
-        } finally {
-          clearTimeout(timer);
-        }
-      }
-      pending = undefined;
-      film.classList.remove('loading');
-      status.hidden = video.src.startsWith('blob:');
-      if (!status.hidden) {
-        status.textContent = status.dataset.fallback;
-        status.after(retry);
-      }
+    const src = portrait.matches ? movie.dataset.tall : movie.dataset.wide;
+    if (movie.getAttribute('src') !== src || movie.error) {
+      still();
+      movie.muted = true;
+      movie.src = src;
     }
-    updateTime();
-    nativePlayback = !video.src.startsWith('blob:');
-    if (nativePlayback && video.error) video.load();
-    play();
+    movie.play().catch(error => {
+      if (error.name === 'AbortError' || movie.error) return;
+      // A browser may require a gesture even for a silent animation.
+      paused = true;
+      still();
+    });
   }
-  link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    cover.classList.add('watching');
-    film.hidden = false;
-    fit();
-    // Align the entire film even in a short landscape viewport.
-    // Using the precise position avoids the page's anchor scroll padding.
-    const rect = screen.getBoundingClientRect();
-    const top = window.scrollY + rect.top;
-    window.scrollTo({top: top + rect.height > innerHeight ? top : 0, behavior:'instant'});
-    back.focus({preventScroll:true});
-    loadFilm();
+
+  movie.addEventListener('playing', () => {
+    if (!visible || document.hidden || paused) return movie.pause();
+    retried = false;
+    hero.classList.add('live');
+    motion.setAttribute('aria-label', motion.dataset.pause);
   });
-  retry.addEventListener('click', () => {
-    back.focus({preventScroll:true});
-    loadFilm();
-  });
-  video.addEventListener('timeupdate', updateTime);
-  video.addEventListener('loadeddata', updateTime);
-  video.addEventListener('playing', updatePlayback);
-  video.addEventListener('pause', updatePlayback);
-  video.addEventListener('ended', stop);
-  video.addEventListener('error', () => {
-    if (film.hidden || pending) return;
-    status.hidden = false;
-    status.textContent = document.documentElement.lang.startsWith('zh') ? '短片暂时无法播放' : 'Film unavailable';
-    status.after(retry);
-    wake();
-  });
-  progress.addEventListener('input', () => {
-    if (video.readyState > 0) video.currentTime = Number(progress.value);
-    updateTime();
-    wake();
-  });
-  sound.addEventListener('click', () => {
-    video.muted = !video.muted;
-    sound.setAttribute('aria-label', video.muted ? sound.dataset.unmute : muteLabel);
-    film.classList.toggle('muted', video.muted);
-  });
-  back.addEventListener('click', stop);
-  toggle.addEventListener('click', togglePlay);
-  video.addEventListener('click', togglePlay);
-  for (const name of ['pointermove', 'pointerup', 'focusin']) film.addEventListener(name, wake);
-  document.addEventListener('keydown', e => {
-    if (film.hidden || e.defaultPrevented || document.querySelector('dialog[open]')) return;
-    if (e.key === 'Escape') stop();
-    else if (film.contains(e.target) && !e.metaKey && !e.altKey && !e.ctrlKey) {
-      wake();
-      if (e.key === 'k' || (e.code === 'Space' && e.target === progress)) {
-        e.preventDefault();
-        togglePlay();
-      }
+  movie.addEventListener('pause', () => motion.setAttribute('aria-label', playLabel));
+  movie.addEventListener('error', () => {
+    // WebKit may still report paused=false after a failed media request.
+    movie.pause();
+    still();
+    if (!retried && !paused && visible) {
+      retried = true;
+      retry = setTimeout(sync, 1600);
     }
   });
+  motion.hidden = false;
+  motion.addEventListener('click', () => {
+    paused = !movie.error && !movie.paused;
+    sync();
+  });
+  reduced.addEventListener('change', () => {
+    paused = reduced.matches;
+    if (paused) still();
+    sync();
+  });
+  portrait.addEventListener('change', () => {
+    still();
+    sync();
+  });
+  window.addEventListener('online', () => {
+    if (movie.error) sync();
+  });
+  document.addEventListener('visibilitychange', sync);
   if (window.IntersectionObserver) {
     new IntersectionObserver(entries => {
-      if (!film.hidden && !entries[entries.length-1].isIntersecting && !video.paused) video.pause();
-    }).observe(screen);
-  }
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && !video.paused) video.pause();
-  });
+      visible = entries[entries.length - 1].isIntersecting;
+      sync();
+    }).observe(hero);
+  } else sync();
 })();
