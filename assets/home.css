@@ -11,9 +11,12 @@
 .controls,.motion {display:flex;align-items:center}
 header{min-height:44px;position:absolute;left:var(--s);right:4.5vw;top:4cqh;justify-content:space-between}
 .content{position:absolute;left:var(--s);top:49%;transform:translateY(-50%);width:41%}
-.copy h2{font-size:clamp(28px,2.85vw,48px);font-weight:450;letter-spacing:-.014em;line-height:1.33;text-wrap:balance}
-.copy p{font-size:clamp(16px,1.18vw,20px);line-height:1.88;margin-top:1.45em;max-width:min(100%,25em);color:#403830;text-wrap:pretty}
+.content h1{font-size:clamp(24px,2.78vw,46px);font-weight:470;letter-spacing:-.02em;line-height:1.35}
+:lang(en) .content h1{font-size:clamp(22px,2.46vw,44px);line-height:1.18;letter-spacing:-.035em}
+.questions { margin-top:clamp(24px,4.3cqh,44px);min-height:7.2rem }
+.copy h2 {font-size:clamp(16px,1.34vw,22px);line-height:1.5;font-weight:560;letter-spacing:0}
 .copy p span{display:block}
+.copy p{font-size:clamp(16px,1.18vw,20px);line-height:1.88;margin-top:.55em;max-width:100%;color:#403830;text-wrap:pretty}
 .controls{position:absolute;bottom:8cqh;left:var(--s);width:min(39vw,550px);gap:clamp(8px,1.2vw,20px)}
 .tab{display:block;flex:1;min-height:48px;position:relative;text-align:left;white-space:nowrap;color:#5b5147;font-size:clamp(14px,1.05vw,17px);padding-bottom:9px}
 .tab::after,.tab::before{position:absolute;bottom:.4em;left:0;width:100%;height:2px;content:"";background:#41302236}
@@ -53,8 +56,13 @@ header{min-height:44px;position:absolute;left:var(--s);right:4.5vw;top:4cqh;just
  .brand{font-size:22px;gap:5px}
  .nav{gap:1.12rem;font-size:13px}
  .content{left:var(--s);width:calc(100% - 2 * var(--s));top:19%}
- .copy h2{font-size:clamp(23px,6.16vw,36px);letter-spacing:-.01em}
- .copy p{font-size:clamp(14px,3.85vw,18px);margin-top:.9em;line-height:1.75}
+ .content h1{font-size:clamp(23px,6.16vw,36px);letter-spacing:-.01em}
+ .copy p{font-size:clamp(14px,3.75vw,18px);margin-top:.28em;line-height:1.57}
+ .copy h2{font-size:clamp(15px,4.04vw,21px)}
+ .questions{margin-top:clamp(12px,2cqh,24px);min-height:0}
+ :lang(en) .content h1 {font-size:clamp(19px,5.65vw,36px)}
+ :lang(en) .copy p span{display:inline}
+ .content {top:19.9%}
  .controls{left:var(--s);width:calc(100% - 2 * var(--s) + 9px);gap:10px;bottom:62.8%;top:auto}
  .tab{font-size:clamp(13px,3.55vw,16px)}
  #play{width:35px}
@@ -65,17 +73,38 @@ header{min-height:44px;position:absolute;left:var(--s);right:4.5vw;top:4cqh;just
 }
 @media (max-width:370px){.nav{gap:10px;font-size:12px}.brand span{font-size:13px}.brand{font-size:20px}.controls{gap:6px}}
 @media (max-width:370px) {.copy p{font-size:13px}.content{top:19.7%} .tab{font-size:12px}}
-@media (min-width:660px) and (max-width:880px) and (orientation:landscape){.content{width:42%}.copy p{font-size:13px}.copy h2{font-size:25px}.nav{gap:.7rem}header{right:2.5vw}.controls{gap:6px}.tab{font-size:12px}}
+@media (min-width:660px) and (max-width:880px) and (orientation:landscape){.content{width:42%}.copy p{font-size:13px}.content h1{font-size:clamp(21px,3vw,25px)}.nav{gap:.7rem}header{right:2.5vw}.controls{gap:6px}.tab{font-size:12px}}
 @media (orientation:portrait) and (min-width:660px){.content{top:20%}.copy p{font-size:20px}.tab{font-size:18px}header{top:3cqh}.brand{font-size:30px}.nav{font-size:17px}.controls{bottom:64%}}
 @media (max-height:390px) and (orientation:landscape){.controls{bottom:5%}}
-@media (max-width:540px) and (orientation:landscape) and (min-aspect-ratio:6/5){.content{width:41%}.copy h2{font-size:19px}.copy p{font-size:11px}.tab{font-size:10px}#play{width:25px}.controls{gap:4px}.brand span{display:none}.nav{font-size:11px;gap:8px}.brand{font-size:18px}header{right:1vw}}
+@media (max-width:540px) and (orientation:landscape) and (min-aspect-ratio:6/5){.content{width:41%}.content h1{font-size:19px}.copy p{font-size:11px}.tab{font-size:10px}#play{width:25px}.controls{gap:4px}.brand span{display:none}.nav{font-size:11px;gap:8px}.brand{font-size:18px}header{right:1vw}}
+@media (max-height:470px) and (orientation:landscape) {
+  .questions { margin-top:12px;min-height:0 }
+  .copy h2 { font-size:14px }
+  .copy p { margin-top:.3em;line-height:1.45 }
+  :lang(en) .copy p span { display:inline }
+  .content h1 { font-size:clamp(17px,2.65vw,23px) }
+  :lang(en) .content h1 { font-size:clamp(15px,2.6vw,22px) }
+}
+@media (max-width:374px) {
+  .content h1 { font-size:clamp(19px,6vw,22px) }
+  .copy h2 { font-size:14px }
+  .questions { margin-top:10px }
+  .copy p { font-size:12.7px;line-height:1.5 }
+  :lang(en) .copy h2 { font-size:13.5px }
+}
+.opening h2 + p,.recipe-intro { margin-top:1rem }
+@media (max-width:760px) { .home .opening {gap:2.3rem} }
 /* The walkthrough, shot log and recipe bench use the same reading column. */
 :root { --space:clamp(64px,7.4vw,120px); --column: minmax(0,1fr) minmax(0,.89fr); --gutter: clamp(42px,7.6vw,128px) }
-.home :is(.opening,.log,.ritual,.access) h2 { font-size:clamp(1.55rem,2.23vw,2rem); font-weight:490 }
+.home :is(.opening,.log,.ritual,.access) h2 { font-size:clamp(1.36rem,2.04vw,1.88rem); font-weight:490 }
 .home :is(.opening,.log,.ritual,.access,.lesson-copy) p { line-height:1.92; color:var(--soft); text-wrap:pretty }
 .opening,.access .wrap,.ritual,.log,#lesson { display:grid;grid-template-columns:var(--column);column-gap:var(--gutter) }
 .opening,.ritual,.log,.access .wrap { padding-block:var(--space) }
 .opening h2,.access h2 { align-self:start }
+.opening>div { display:flex;flex-wrap:wrap;align-items:baseline;align-content:stretch }
+.opening>div p { width:100% }
+.opening>div a,.opening .duration { align-self:end }
+.opening .duration { line-height:44px }
 .opening a,.line-link { display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem;font-weight:510;text-underline-offset:.35rem;text-decoration-color:var(--accent) }
 .opening a,.paper a,.actions,.recipe-copy a { margin-top:1.25rem }
 .duration { margin-left:.7rem;font-size:.88rem;color:var(--quiet);font-variant-numeric:tabular-nums }

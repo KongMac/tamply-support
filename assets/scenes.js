@@ -167,7 +167,13 @@
   const cover = player(hero, show, true);
   hero.querySelector('.controls').hidden = false;
   tabs.forEach((tab, n) => tab.addEventListener('click', () => cover.jump(chapter * n + .04)));
-  document.querySelector('[data-preview="daily"]').addEventListener('click', () => cover.jump(chapter + .04));
+  for (const link of document.querySelectorAll('[data-preview]')) {
+    link.hidden = false;
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      cover.jump((link.dataset.preview === 'profile' ? 3 : 1) * chapter + .04);
+    });
+  }
 
   const toggle = document.querySelector('.lesson-toggle');
   const panel = document.getElementById('walkthrough');
