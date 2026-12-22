@@ -125,6 +125,11 @@ td strong { font-weight:580;color:var(--accent) }
 .access .wrap,.notice { border-top:1px solid var(--rule) }
 .access .wrap { padding-block:clamp(45px,5vw,78px) }
 .notice { padding-block:2.25rem }
+.notice p { max-width:44em }
+:lang(en) .notice p { max-width:65ch }
+@media (min-width:1000px) {
+  .notice #independence { max-width:none; display:grid; grid-template-columns:.9fr 1.24fr; gap:var(--gutter) }
+}
 @media (prefers-reduced-motion:no-preference) {
   .cue:not([hidden]),.method:not([inert]) { animation:enter .35s ease-out both }
 }
