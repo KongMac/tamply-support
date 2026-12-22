@@ -27,111 +27,6 @@
     });
   }
 })();
-
-
-(() => {
-  'use strict';
-  const q = selector => document.querySelector(selector);
-  const advance = (key) => {
-    const radio = document.getElementById(key);
-    if (radio && radio.matches('.choice')) radio.checked = true;
-  };
-  // The two hidden views would normally wait to load until after a tap.
-  // Give the hero priority and warm the stills once the tour is near.
-  const preview = q('.preview');
-  const mobile = window.matchMedia('(max-width: 740px)');
-  const screens = q('.options');
-  // Only narrow layouts use tabs. The desktop gallery shows all three.
-  function syncGroup() {
-    screens?.setAttribute('role', mobile.matches ? 'radiogroup' : 'group');
-  }
-  syncGroup();
-  mobile.addEventListener?.('change', syncGroup);
-  if (preview && 'IntersectionObserver' in window) {
-    const warm = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      warm.disconnect();
-      for (const image of preview.querySelectorAll('.phone img')) image.loading = 'eager';
-    }, {rootMargin: '800px 0px'});
-    warm.observe(preview);
-  }
-  // Match a shared link, reload, or history navigation to the visible still.
-  // Only explicit tab changes update the URL. Scrolling never writes history.
-  const sceneIds = new Map([['#tour', 'studio'], ['#extraction', 'guide'], ['#daily-pick', 'daily']]);
-  const selectFragment = () => {
-    const key = sceneIds.get(location.hash);
-    if (key) advance(key);
-  };
-  selectFragment();
-  window.addEventListener('hashchange', selectFragment);
-  // WebKit sometimes restores the top of the document on a fragment
-  // reload. Correct only a missed navigation, never an existing scroll.
-  window.addEventListener('pageshow', event => {
-    if (event.persisted || !sceneIds.has(location.hash)) return;
-    const original = location.hash;
-    requestAnimationFrame(() => {
-      if (original !== location.hash || window.scrollY > 1) return;
-      const tour = q('#tour');
-      if (tour && tour.getBoundingClientRect().top > 1) {
-        tour.scrollIntoView({block:'start', behavior:'instant'});
-      }
-    });
-  });
-  for (const [fragment, id] of sceneIds) {
-    document.getElementById(id)?.addEventListener('change', event => {
-      if (event.target.checked && location.protocol !== 'file:') {
-        history.replaceState(history.state, '', fragment);
-      }
-    });
-  }
-  for (const link of document.querySelectorAll('a[data-preview]')) {
-    link.addEventListener('click', event => {
-      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) advance(link.dataset.preview);
-    });
-  }
-  // Enhance each real screen only on browsers
-  // with a modal top layer, leaving the unenhanced tour fully navigable.
-  if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
-    const zh = document.documentElement.lang.startsWith('zh');
-    const viewer = document.createElement('dialog');
-    viewer.className = 'still-viewer';
-    const close = document.createElement('button');
-    close.type = 'button';
-    close.textContent = zh ? '关闭' : 'Close';
-    close.autofocus = true;
-    viewer.append(close);
-    document.body.append(viewer);
-    let opener;
-    const dismiss = () => viewer.close();
-    close.addEventListener('click', dismiss);
-    viewer.addEventListener('click', e => {
-      if (e.target === viewer) dismiss();
-    });
-    viewer.addEventListener('close', () => {
-      viewer.querySelector('img')?.remove();
-      opener?.focus({preventScroll:true});
-    });
-    for (const phone of document.querySelectorAll('.scene .phone')) {
-      const img = phone.querySelector('img');
-      const action = document.createElement('button');
-      action.type = 'button';
-      action.className = 'enlarge-still';
-      action.setAttribute('aria-label', (zh ? '放大查看，' : 'Enlarge screenshot, ') + img.alt);
-      action.setAttribute('aria-haspopup', 'dialog');
-      action.addEventListener('click', () => {
-        const still = img.cloneNode();
-        still.loading = 'eager';
-        opener = action;
-        viewer.setAttribute('aria-label', img.alt);
-        viewer.replaceChildren(close, still);
-        viewer.showModal();
-      });
-      phone.append(action);
-    }
-  }
-
-})();
-
 // With no script all three recipes remain readable.
 (() => {
   const options = document.querySelector('.drinks');
@@ -151,126 +46,86 @@
   options.hidden = false;
 })();
 
-// Use the same model list for brand lookup and the complete, script-free index.
-(() => {
-  const finder = document.querySelector('.finder');
-  const index = document.querySelector('.models details');
-  const result = document.getElementById('brand-match');
-  if (!finder || !index || !result) return;
-  const rows = [...index.querySelectorAll('dl > div')];
-  const zh = document.documentElement.lang.startsWith('zh');
-  let active;
-  function clear() {
-    active?.setAttribute('aria-pressed', 'false');
-    active = null;
-    result.replaceChildren();
-  }
-  for (const item of finder.querySelectorAll('li')) {
-    const brand = item.querySelector('span').textContent;
-    const matches = rows.filter(row =>
-      (row.dataset.sharedWith || row.querySelector('dt').textContent) === brand);
-    if (!matches.length) continue;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.setAttribute('aria-controls', result.id);
-    button.setAttribute('aria-pressed', 'false');
-    const label = brand + ' ' + item.querySelector('b').textContent;
-    button.setAttribute('aria-label', label + (zh ? '，查看同品牌练习机型' : ', show practice models from this brand'));
-    button.append(...item.children);
-    item.append(button);
-    button.addEventListener('click', () => {
-      const deselect = button === active;
-      clear();
-      if (deselect) return;
-      index.open = false;
-      active = button;
-      button.setAttribute('aria-pressed', 'true');
-      const list = document.createElement('dl');
-      list.append(...matches.map(row => row.cloneNode(true)));
-      result.append(list);
-      if (list.textContent.includes('*')) result.append(index.querySelector('p').cloneNode(true));
-      result.scrollIntoView({block: 'nearest'});
-    });
-  }
-  index.addEventListener('toggle', () => { if (index.open) clear(); });
-  finder.querySelector('.finder-prompt').hidden = false;
-})();
-
-// On the cover the video itself fills the stage. The second player, for the
-// walkthrough, stays detached from the network until expressly opened.
+// One portrait recording stays aligned to the photographed phone on rotation.
+// Browsers that block playback keep the poster and an explicit play control.
 (() => {
   'use strict';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const portrait = matchMedia('(max-aspect-ratio: 9/10)');
-
-  function player(stage, source, captions) {
+  function player(stage, render, autoplay) {
     const video = stage.querySelector('video');
     const control = stage.querySelector('.motion');
     const playLabel = control.getAttribute('aria-label');
     let visible = !window.IntersectionObserver;
-    let paused = reduced.matches;
-    let timer, retried = false;
-
-    function poster() {
-      stage.classList.remove('running', 'live');
-      captions?.(0);
+    let paused = !autoplay || reduced.matches;
+    let optedOut = false;
+    let pending = null, frame, timer, retried = false;
+    const allowed = () => !document.hidden && visible && !paused && !stage.closest('[hidden]');
+    function update() {
+      cancelAnimationFrame(frame);
+      render(pending ?? video.currentTime);
+      if (!video.paused && !video.seeking) frame = requestAnimationFrame(update);
+    }
+    function stopped() {
+      stage.classList.remove('running');
       control.setAttribute('aria-label', playLabel);
+      cancelAnimationFrame(frame);
+    }
+    function seek() {
+      if (pending === null || !video.readyState) return;
+      video.currentTime = pending;
+      pending = null;
     }
     function sync() {
       clearTimeout(timer);
-      if (document.hidden || !visible || paused || stage.closest('[hidden]')) {
-        video.autoplay = false;
+      if (!allowed()) {
         video.pause();
         return;
       }
-      const src = source(video);
-      if (video.getAttribute('src') !== src || video.error) {
-        poster();
+      if (!video.hasAttribute('src') || video.error) {
         video.muted = true;
-        video.src = src;
+        video.src = video.dataset.src;
       }
+      seek();
       video.play().catch(error => {
-        if (error.name === 'AbortError' || video.error) return;
+        // Media errors go through the retry handler, including a rejected
+        // play promise that settles after the failed source has been reset.
+        if (error.name !== 'NotAllowedError') return;
         paused = true;
-        poster();
+        stopped();
       });
     }
+    video.addEventListener('loadedmetadata', seek);
     video.addEventListener('playing', () => {
-      if (!visible || document.hidden || paused) return video.pause();
+      if (!allowed()) return video.pause();
       retried = false;
-      stage.classList.add('live', 'running');
-      captions?.(video.currentTime);
+      stage.classList.add('running');
       control.setAttribute('aria-label', control.dataset.pause);
+      update();
     });
-    if (captions) {
-      video.addEventListener('timeupdate', () => {
-        if (stage.classList.contains('live')) captions(video.currentTime);
-      });
-    }
-    video.addEventListener('pause', () => {
-      stage.classList.remove('running');
-      control.setAttribute('aria-label', playLabel);
-    });
+    video.addEventListener('pause', stopped);
+    video.addEventListener('seeked', update);
     video.addEventListener('error', () => {
       video.pause();
-      poster();
-      if (!retried && !paused && visible) {
+      stopped();
+      video.removeAttribute('src');
+      video.load();
+      if (!retried && allowed()) {
         retried = true;
         timer = setTimeout(sync, 1600);
       }
     });
     control.hidden = false;
     control.addEventListener('click', () => {
-      paused = !video.error && !video.paused;
+      optedOut = paused = !video.error && !video.paused;
       sync();
     });
     reduced.addEventListener('change', () => {
-      paused = reduced.matches;
-      if (paused) poster();
+      if (reduced.matches) paused = true;
+      else if (autoplay && !optedOut) paused = false;
       sync();
     });
     window.addEventListener('online', () => {
-      if (video.error) sync();
+      if ((!video.hasAttribute('src') || video.error) && allowed()) sync();
     });
     document.addEventListener('visibilitychange', sync);
     if (window.IntersectionObserver) {
@@ -279,28 +134,63 @@
         sync();
       }).observe(stage);
     } else sync();
-    return {sync, setPaused(value) { paused = value; sync(); }};
+    return {
+      setPaused(value) { paused = value; sync(); },
+      jump(time) {
+        pending = time;
+        render(time);
+        if (!video.hasAttribute('src') || video.error) paused = false;
+        seek();
+        sync();
+      }
+    };
   }
 
-  const cover = player(document.getElementById('theater'),
-    video => portrait.matches ? video.dataset.tall : video.dataset.wide);
-  portrait.addEventListener('change', cover.sync);
+  const hero = document.getElementById('theater');
+  const tabs = [...hero.querySelectorAll('.tab')];
+  const copies = [...hero.querySelectorAll('.copy')];
+  let current = 0;
+  const chapter = 7;
+  function show(time) {
+    const index = Math.min(tabs.length - 1, Math.floor(time / chapter));
+    if (current !== index) {
+      tabs[current].setAttribute('aria-pressed', 'false');
+      tabs[current].style.removeProperty('--played');
+      copies[current].hidden = true;
+      current = index;
+      tabs[index].setAttribute('aria-pressed', 'true');
+      copies[index].hidden = false;
+      copies[index].classList.add('fresh');
+    }
+    tabs[index].style.setProperty('--played', time / chapter - index);
+  }
+  const cover = player(hero, show, true);
+  hero.querySelector('.controls').hidden = false;
+  tabs.forEach((tab, n) => tab.addEventListener('click', () => cover.jump(chapter * n + .04)));
+  document.querySelector('[data-preview="daily"]').addEventListener('click', () => cover.jump(chapter + .04));
 
   const toggle = document.querySelector('.lesson-toggle');
   const panel = document.getElementById('walkthrough');
   const lesson = document.getElementById('lesson');
   const cues = [...lesson.querySelectorAll('.cue')];
+  const slider = lesson.querySelector('input');
+  const clock = lesson.querySelector('.elapsed');
   const openLabel = toggle.textContent;
-  let current = 0;
-  const guide = player(lesson, video => video.dataset.src, time => {
-    let index = time >= 49 ? 0 : cues.length - 1;
+  let active = 0, lastTick = -1;
+  const guide = player(lesson, time => {
+    const tick = Math.floor(time * 10);
+    if (lastTick === tick) return;
+    lastTick = tick;
+    slider.value = time;
+    clock.textContent = '0:' + String(Math.floor(time)).padStart(2, '0');
+    let index = cues.length - 1;
     while (index && time < Number(cues[index].dataset.at)) index--;
-    if (index === current) return;
-    cues[current].classList.remove('current');
-    current = index;
-    lesson.dataset.shot = cues[index].dataset.scene;
-    cues[index].classList.add('current');
-  });
+    if (index === active) return;
+    cues[active].hidden = true;
+    active = index;
+    cues[active].hidden = false;
+  }, false);
+  slider.addEventListener('input', () => guide.jump(Math.min(43.95, Number(slider.value))));
   toggle.setAttribute('aria-expanded', 'false');
   toggle.setAttribute('aria-controls', panel.id);
   toggle.addEventListener('click', event => {
@@ -310,8 +200,6 @@
     toggle.setAttribute('aria-expanded', String(!panel.hidden));
     toggle.textContent = panel.hidden ? openLabel : toggle.dataset.close;
     guide.setPaused(panel.hidden);
-    if (!panel.hidden) {
-      panel.scrollIntoView({block:'center', behavior: reduced.matches ? 'instant' : 'smooth'});
-    }
+    if (!panel.hidden) panel.scrollIntoView({block:'center', behavior: reduced.matches ? 'instant' : 'smooth'});
   });
 })();

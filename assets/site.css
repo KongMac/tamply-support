@@ -1,152 +1,142 @@
-/* Tamply — navigation and reading pages. */
+/* Shared typography and editorial layouts */
 :root {
   color-scheme: light;
-  --ink: #292521;
-  --soft: #514b45;
-  --quiet: #69625b;
-  --accent: #87502d;
-  --amber: #77401f;
-  --line: #67422736;
-  --ground: #f8f4ee;
-  --sans: -apple-system, BlinkMacSystemFont, system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-  background: var(--ground);
+  --paper: #fdfcf9;
+  --ground: #f4efe7;
+  --ink: #201e19;
+  --soft: #443e37;
+  --quiet: #675f56;
+  --accent: #824421;
+  --rule: #34200d2e;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, "Microsoft YaHei", sans-serif;
+  --margin: clamp(24px,7vw,160px);
+  background: var(--paper);
   color: var(--ink);
-  font: 100%/1.62 var(--sans);
-  scroll-padding-top: 15px;
+  font: 100%/1.6 var(--sans);
+  scroll-padding-top: 1rem;
   -webkit-text-size-adjust: 100%;
 }
 * { box-sizing: border-box }
-body, p, h1, h2, h3, ol, ul, dl, dd, figure { margin: 0 }
-body {
-  min-height: 100vh;
-  background: var(--ground);
+body, h1, h2, h3, p, figure, dl, dd, ol, ul { margin: 0 }
+a, button { color: inherit; font: inherit; -webkit-tap-highlight-color: transparent }
+a { text-decoration-thickness: 1px; text-underline-offset: .26em }
+a:hover, button:hover { color: var(--accent) }
+button { cursor: pointer; border: 0; background: none; padding: 0 }
+button:disabled { cursor: default; opacity: .42 }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
+::selection { color: #221811; background: #efcfb2 }
+img, video { display: block; max-width: 100% }
+.skip { position: fixed; top: 1rem; left: 1rem; z-index: 10; background: var(--paper); padding: .7rem 1rem }
+.skip:not(:focus), .sr-only { position: absolute; clip-path: inset(50%); pointer-events: none; overflow: hidden }
+.sr-only { height: 1px; width: 1px }
+.wrap { width: min(calc(100% - 2 * var(--margin)), 1180px); margin-inline: auto }
+header, .nav, header a, .publisher, footer nav, footer a { display: flex; align-items: center }
+header { justify-content: space-between; gap: 1rem; min-height: 82px }
+header a, footer a { text-decoration: none; min-height: 44px }
+.brand { gap: .25em; font-size: clamp(23px,2vw,31px); font-weight: 680; letter-spacing: -.043em; line-height: 1 }
+.brand span { margin-left: .6em; font-size: .6em; letter-spacing: .08em; font-weight: 500 }
+.brand:hover, .publisher a:hover { color: var(--ink) }
+.mark { width: 1.06em; height: 1.08em }
+.nav { gap: clamp(1.15rem,2vw,2.2rem); font-size: .925rem }
+.nav a { position: relative }
+.nav [aria-current] { color: var(--accent); font-weight: 520 }
+.nav [aria-current]::after { content: ""; position: absolute; inset: auto 0 2px; height: 2px; background: currentColor }
+.nav a:not([aria-current]):hover, footer a:hover { text-decoration: underline }
+h1, h2, h3 { font-weight: 500; line-height: 1.33; text-wrap: balance; letter-spacing: -.012em }
+:lang(en) :is(h1,h2,h3) { letter-spacing: -.025em; line-height: 1.21 }
+p, li, dd { text-wrap: pretty }
+footer { background: var(--ground); color: var(--soft); font-size: .88rem }
+footer .wrap { display: flex; align-items: center; gap: .5rem clamp(18px,2.1vw,38px); padding-block: 2.1rem; flex-wrap: wrap }
+.publisher { gap: .85em; margin-right: auto }
+.publisher a { font-size: 1.35rem; font-weight: 660; letter-spacing: -.035em; color: var(--ink) }
+.publisher span { color: var(--quiet); font-size: .87em }
+footer nav { flex-wrap: wrap; column-gap: clamp(16px,1.6vw,26px) }
+footer .email { overflow-wrap: anywhere }
+
+/* A continuous photograph at the top, plain paper behind every passage. */
+.document .mast {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding-block: clamp(58px,6vw,104px); background: #efe3d4;
 }
-a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px }
-a:hover, summary:hover { color: var(--amber) }
-:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; border-radius: 3px }
-::selection { color: #15110e; background: #e7c7a8 }
-.skip { position: fixed; top: 1rem; left: 1rem; z-index: 5; color: #16100b; background: white; padding: .5rem 1rem }
-.skip:not(:focus) { clip-path: inset(50%); pointer-events: none }
-.wrap { width: min(1120px, 88%); margin: 0 auto }
-header, footer, .brand, .nav, .lang, .mast, .status { display: flex; align-items: center }
-header { min-height: 92px; justify-content: space-between; border-bottom: 1px solid var(--line) }
-header a, footer a, aside a { text-decoration: none }
-.brand { font-size: 1.42rem; font-weight: 600; letter-spacing: -.025em; gap: .34em; min-height: 46px }
-.brand:hover { color: var(--ink) }
-/* A tamp handle with a flat base and two impressions in the puck. */
-.mark { width: 1.12em; height: 1.04em; position: relative; color: var(--accent); border-bottom: .13em solid; transform: skewX(-9deg) }
-.mark::before, .mark::after { position: absolute; content: ""; background: currentColor }
-.mark::before { width: .52em; height: .7em; left: .3em; top: .01em; border-radius: .25em .25em .07em .07em }
-.mark::after { width: 100%; height: .24em; bottom: .09em; border-radius: .11em .11em .02em .02em }
-.nav { gap: clamp(22px, 3.4vw, 50px); color: var(--soft); font-size: .95rem }
-.nav a { min-height: 44px; display: inline-flex; align-items: center; position: relative }
-.nav a[aria-current] { color: var(--amber) }
-.nav a[aria-current]::after { content: ""; position: absolute; height: 1px; bottom: 1px; width: 100%; background: currentColor }
-.lang { font-size: .94em; margin-left: .25em; text-decoration: underline; text-underline-offset: .26em }
-.status { color: var(--quiet); font-weight: 500; font-size: .92rem }
-h1, h2 { font-family: var(--sans); font-weight: 500; line-height: 1.19; text-wrap: balance }
-h1 { font-size: clamp(1.6rem, 3.4vw, 2.25rem); letter-spacing: -.035em; margin: .33em 0 }
-:lang(zh-Hans) h1 { font-weight: 500; line-height: 1.26; letter-spacing: 0 }
-h1 em { color: var(--amber); font-weight: inherit }
-:lang(zh-Hans) h1 em { font-style: normal }
-.lead { color: var(--soft); font-size: clamp(1rem, 1.24vw, 1.1rem); line-height: 1.72; text-wrap: pretty }
-.kicker, .num, aside h2 {
-  color: var(--amber); letter-spacing: 0; font: 500 .82rem/1.4 var(--sans);
-}
-.mast { display: block; padding: clamp(36px, 4vw, 64px) 0 clamp(32px, 3.5vw, 52px) }
-@media (min-width: 970px) {
-  .mast { display: grid; grid-template-columns: 45% 49%; column-gap: 6%; align-items: center }
-  .mast .status { grid-area: 1 / 1 }
-  .mast h1 { grid-area: 2 / 1; font-size: clamp(1.75rem, 2.35vw, 2rem); margin: .25em 0 0 }
-  .mast .lead { grid-area: 1 / 2 / 3 / 3; align-self: end }
-  .mast .meta { grid-area: 3 / 2 }
-}
-@media (prefers-reduced-motion: no-preference) {
-  a, summary, label, button { transition: color .2s, background-color .2s, border-color .2s }
-}
-.mast .lead { max-width: 38em }
-.mast .meta { font-size: .88rem; color: var(--quiet); margin-top: 1rem }
-.reading { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2.72fr); gap: clamp(24px, 6vw, 95px); position: relative; align-items: start; padding-bottom: 3rem }
-aside { position: sticky; top: 28px; padding-top: 1.55rem; border-top: 1px solid var(--line) }
-aside h2 { margin-bottom: .9rem; text-transform: uppercase }
-aside a { display: flex; align-items: center; gap: .75rem; color: var(--soft); min-height: 44px; font-size: .95rem }
-aside .num { font-size: .8rem; font-variant-numeric: tabular-nums; color: var(--quiet) }
-aside a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .3em }
-article { min-width: 0; max-width: 765px }
-article section { padding: clamp(1.65rem, 3vw, 2.6rem) 0; border-top: 1px solid var(--line); overflow-wrap: anywhere }
-article section:target { border-top-color: var(--amber) }
-article section:target h2, article section:target .num { color: var(--amber) }
-article h2 { display: flex; align-items: baseline; gap: .8em; font-size: clamp(1.32rem, 2vw, 1.6rem); letter-spacing: -.02em; margin-bottom: .75em }
-:lang(zh-Hans) article h2 { font-weight: 500; line-height: 1.35 }
-article h3 { font-weight: 600; font-size: 1.07rem; margin: 1.35em 0 .4em }
-article p, article li, article dd { color: var(--soft); font-size: 1rem; line-height: 1.78; text-wrap: pretty }
-article :is(ol, ul, details, p) + p { margin-top: .9em }
-article strong, article dt { color: var(--ink); font-weight: 500 }
-article a, .email { color: var(--amber) }
-article a:hover, .email:hover { color: var(--ink) }
-article .email { display: inline-block; margin: .65em 0 .8em; font-size: clamp(1rem, 2.6vw, 1.4rem) }
+.mast img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: 78% 52%; z-index: -1 }
+.mast h1 { font-size: clamp(1.75rem,2.65vw,2.45rem); font-weight: 480 }
+.mast .lead { font-size: 1.02rem; color: #302a25; line-height: 1.85; margin-top: 1.12rem }
+.mast p { max-width: min(58%,33em) }
+.mast .meta { color: #504336; font-size: .86rem; margin-top: 1.35rem; line-height: 1.65 }
+.reading { display: grid; grid-template-columns: minmax(180px,.95fr) minmax(0,2.8fr); gap: 7vw; align-items: start; padding-block: clamp(42px,5vw,82px) 5rem }
+aside { position: sticky; top: 2rem }
+aside h2 { font-size: .97rem; font-weight: 580; margin-bottom: .85rem }
+aside a { display: flex; align-items: center; min-height: 47px; padding-block: .5rem; border-top: 1px solid var(--rule); font-size: .925rem; color: var(--soft); text-decoration: none; line-height: 1.5; gap: .9rem }
+aside a:last-child { border-bottom: 1px solid var(--rule) }
+aside a:is(:hover,:focus-visible) { text-decoration: underline }
+.num { color: var(--quiet); font-weight: 460; font-size: .8rem; font-variant-numeric: tabular-nums; letter-spacing: .03em }
+article { width: min(100%, 46rem); min-width: 0; color: var(--soft); line-height: 1.88; overflow-wrap: anywhere }
+html:lang(en) article { max-width: 38rem; line-height: 1.76 }
+article section { padding-block: clamp(2rem,3.2vw,3.25rem); border-top: 1px solid var(--rule) }
+article section:first-child { border: 0; padding-top: 0 }
+article section:last-child { padding-bottom: 0 }
+article h2 { display: flex; align-items: baseline; gap: .85rem; color: var(--ink); font-size: clamp(1.25rem,1.8vw,1.5rem); margin-bottom: 1rem }
+article h2 .num { color: var(--accent) }
+article section:target h2 { color: var(--accent) }
+article section:target { border-color: var(--accent) }
+article h3 { font-size: 1.04rem; margin-block: 1.5rem .65rem; color: var(--ink) }
+article :is(p,ul,ol) + :is(p,ul,ol) { margin-top: .94rem }
+article a { color: var(--accent) }
+article a:hover { color: var(--ink) }
+article strong { color: var(--ink); font-weight: 560 }
+article .email { display: inline-block; margin-block: 1.25rem; font-size: clamp(1.05rem,1.8vw,1.33rem) }
 article ol, article ul { padding-inline-start: 1.3em }
-article li { padding-inline-start: .25em }
-article li + li { margin-top: .65em }
-article li::marker { color: var(--amber) }
-details { margin: 1.25rem 0; border: 1px solid var(--line); border-radius: .2rem; background: transparent; padding: 0 1.2rem }
-summary { color: var(--ink); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.6rem; padding: .65rem 0 }
-summary::-webkit-details-marker { display: none }
-summary::after { content: "+"; color: var(--amber); font-size: 1.25rem }
-details[open] summary::after { content: "−" }
-details[open] { padding-bottom: 1.15rem }
-details p { font-size: .95rem; color: var(--soft) }
-details dl { margin-bottom: .9rem }
-:is(details, .match) dl div { padding: .8rem 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(96px, 1fr) 4fr; gap: .75rem }
-:is(details, .match) dd { font-size: .97rem; line-height: 1.7; text-wrap: pretty; overflow-wrap: anywhere }
-footer { border-top: 1px solid var(--line); padding: 1.7rem 0 2rem; gap: .8rem 1.75rem; flex-wrap: wrap; font-size: .87rem; color: var(--quiet) }
-footer p { margin-right: auto }
-footer a { display:inline-flex; align-items:center; min-height:44px; padding: .35rem 0; color: var(--soft); overflow-wrap: anywhere }
-@media (max-width: 880px) {
-  .wrap { width: 90% }
-  header { min-height: 78px }
-  .reading { display: block }
-  aside { position: static; padding: 1.1rem 0 1.3rem }
-  aside h2 { margin-bottom: .45rem }
-  aside nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .75rem }
-  article { max-width: none }
+article li { padding-inline-start: .28em }
+article li + li { margin-top: .57rem }
+article li::marker { color: var(--accent) }
+#independence { font-size: .89rem; line-height: 1.72; color: var(--quiet) }
+@media (max-height: 570px) { aside { position: static } }
+@media (max-width: 1050px) {
+  .publisher { width: 100% }
+  footer nav { margin-right: auto }
+}
+@media (max-width: 850px) {
+  .document .mast { padding-block: 2.6rem }
+  .mast img { object-position: 65% 50% }
+  .mast p { max-width: 59% }
+  .reading { display: block; padding-block: 2.25rem 3.75rem }
+  aside { position: static; margin-bottom: 2.8rem }
+  aside nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 1.4rem; border-bottom: 1px solid var(--rule) }
+  aside a:last-child { border-bottom: 0 }
+  aside a { gap: .5rem; font-size: .9rem }
 }
 @media (max-width: 680px) {
-  .wrap { width: calc(100% - 42px) }
-  header { min-height: 70px }
-  .brand { font-size: 1.32rem; gap: .45rem }
-  .mark { flex: none }
-  .nav { gap: 1.05rem; font-size: .89rem }
-  .mast { padding: 2.4rem 0 1.75rem }
-  .mast h1 { margin: .3em 0 }
-  aside nav { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  aside a { font-size: .9rem; gap: .45rem; line-height: 1.38 }
-  article h2 { gap: .6em }
-  article p, article li { font-size: 1rem; line-height: 1.78 }
-  details { padding: 0 .85rem }
-  :is(details, .match) dl div { display: block }
-  :is(details, .match) dt { font-weight: 500; margin-bottom: .25rem }
-  :is(details, .match) dd { color: var(--soft) }
-  footer { gap: .18rem 1.05rem; padding: 1.2rem 0 }
-  footer p { width: 100% }
+  :root { --margin: clamp(20px,6.65vw,38px) }
+  header { min-height: 68px; gap: .6rem }
+  .brand { font-size: 22px }
+  .nav { font-size: .85rem; gap: clamp(.72rem,3vw,1.2rem) }
+  .document .brand span { display: none }
+  .document .mast { padding: 2.3rem 0 0; background: var(--paper) }
+  .mast img { position: static; height: clamp(116px,35vw,195px); object-position: 78% 50%; margin-bottom: 2rem }
+  .document .mast { padding-top: 0 }
+  .mast p { max-width: 35em }
+  .mast .lead { margin-top: .86rem; font-size: 1rem; color: var(--soft); line-height: 1.78 }
+  .mast .meta { margin-top: 1rem; color: var(--quiet) }
+  article h2 { gap: .65rem }
+  article { line-height: 1.82 }
+  footer .wrap { padding-block: 1.5rem; gap: .2rem 1.15rem; justify-content: space-between }
+  footer nav { width: 100%; column-gap: .95rem }
+  footer { font-size: .85rem }
 }
-@media (max-width: 400px) {
-  .wrap { width: calc(100% - 30px) }
-  header { flex-wrap: wrap; column-gap: .3rem }
-  .nav { gap: clamp(.55rem, 3vw, .85rem); font-size: .82rem }
-  .brand { font-size: 1.13rem }
-  .lang { font-size: 1em }
+@media (max-width: 374px) {
+  :root { --margin: 17px }
+  .document .brand { font-size: 19px }
+  .nav { gap: .57rem; font-size: .8rem }
+  aside nav { column-gap: .8rem }
+  aside a { font-size: .85rem }
 }
-@media (max-height: 590px) { aside { position: static } }
 @media print {
-  :root { color-scheme: light; --ink: #000; --amber: #5a3612; --line: #ccc; --quiet: #444; --soft: #222; background: white }
-  header, .skip, aside, footer a:last-child { display: none }
-  body, body.home { background: white }
-  .wrap { width: 100% }
-  .mast { padding: 1rem 0 }
+  :root { --ink: #111; --quiet: #333; --soft: #222; --paper: white; --margin: 0px }
+  aside, header, footer, .mast img, .skip { display: none }
   .reading { display: block }
-  article { max-width: none }
-  article section { padding: 1rem 0 }
-  h1, h2, h3 { break-after: avoid }
-  p { orphans: 3; widows: 3 }
+  .mast p, article { max-width: none }
+  .document .mast { padding-block: 1rem; background: none }
+  article section { padding-block: 1rem }
+  h1,h2,h3 { break-after: avoid }
+  p, li { orphans: 3; widows: 3 }
 }

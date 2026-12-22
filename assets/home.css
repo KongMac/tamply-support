@@ -1,499 +1,165 @@
-/* Full-size app stills */
-body:has(dialog[open]) { overflow: hidden }
-dialog::backdrop { background: #111111f2 }
-.still-viewer {
-  background: transparent;
-  color: white;
-  padding: 0;
-  border: 0;
-  overflow: visible;
-  max-width: 96vw;
-  max-height: 98vh;
-  max-height: 98dvh;
-  margin: auto;
-}
-.still-viewer[open] { display: flex; align-items: center; flex-direction: column; gap: 6px }
-.still-viewer button {
-  font: inherit;
-  color: white;
-  min-height: 44px;
-  min-width: 88px;
-  cursor: pointer;
-  border: 1px solid #ffffff75;
-  border-radius: 4px;
-  background: #222;
-}
-.still-viewer img { width: auto; max-width: 96vw; height: auto; max-height: calc(98dvh - 56px); border-radius: 0; object-fit: contain }
+/* Anchor the live screen to the same coordinate space as each photograph. */
+:root { --s: clamp(40px,7vw,164px) }
+#theater { background: var(--ground) }
+[hidden] { display:none !important }
+#theater{position:relative;isolation:isolate;overflow:hidden;height:clamp(50vw,100vh,69vw);height:clamp(50vw,100svh,69vw);min-height:360px;container-type:size}
+.scene{position:absolute;left:50%;top:50%;width:max(100cqw,177.69cqh);aspect-ratio:1672/941;transform:translate(-50%,-50%);z-index:-1}
+.scene img,.scene picture{width:100%;height:100%;display:block}
+.screen{position:absolute;left:63.271%;top:48.79%;width:19.57%;height:80.2%;transform:translate(-50%,-50%) rotate(3.33deg);border-radius:12.6%/5.6%;background:#151312;overflow:hidden;isolation:isolate}
+.screen video{width:100%;height:100%;display:block;object-fit:cover}
+.screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.08),rgba(255,255,255,.012) 26%,transparent 43%);border-radius:inherit}
+.controls,.motion {display:flex;align-items:center}
+header{min-height:44px;position:absolute;left:var(--s);right:4.5vw;top:4cqh;justify-content:space-between}
+.content{position:absolute;left:var(--s);top:49%;transform:translateY(-50%);width:41%}
+.copy h2{font-size:clamp(28px,2.85vw,48px);font-weight:450;letter-spacing:-.014em;line-height:1.33;text-wrap:balance}
+.copy p{font-size:clamp(16px,1.18vw,20px);line-height:1.88;margin-top:1.45em;max-width:min(100%,25em);color:#403830;text-wrap:pretty}
+.copy p span{display:block}
+.controls{position:absolute;bottom:8cqh;left:var(--s);width:min(39vw,550px);gap:clamp(8px,1.2vw,20px)}
+.tab{display:block;flex:1;min-height:48px;position:relative;text-align:left;white-space:nowrap;color:#5b5147;font-size:clamp(14px,1.05vw,17px);padding-bottom:9px}
+.tab::after,.tab::before{position:absolute;bottom:.4em;left:0;width:100%;height:2px;content:"";background:#41302236}
+.tab::after{background:currentColor;transform:scaleX(var(--played,0));transform-origin:left}
+.tab[aria-pressed=true]{color:#211e19;font-weight:600}
+.tab:hover{color:var(--accent)}
+.motion {width:44px;height:44px;justify-content:center}
+.motion svg {display:block;width:18px;height:18px}
+.motion .bars,.running .motion .triangle {display:none}
+.running .motion .bars {display:block}
+@media (prefers-reduced-motion:no-preference){.copy.fresh{animation:enter .55s cubic-bezier(.2,.68,.32,1) both}@keyframes enter{from{opacity:0;transform:translateY(7px)}}}
 
-/* A little milk coffee against warm paper. */
-.home { --pad: clamp(2.75rem, 5vw, 5.25rem); --paper: #fdfbf7; --screen: min(100%, 266px) }
-.home main { background: var(--paper) }
-.home .wrap { width: min(1120px,88%) }
-.home header { min-height: 64px; border: 0 }
-.home .product { font-size: .88rem; margin-left: 1.35rem; margin-right: auto; color: var(--quiet) }
-@media (max-width: 1000px) { .home .product { display: none } }
-.home .nav { color: var(--ink); font-weight: 400; font-size: .9rem }
-.home h1, .home h2, .home h3 { color: inherit; font-weight: 500; letter-spacing: -.012em; text-wrap: balance }
-.home h2 { font-size: clamp(1.32rem,2.25vw,1.72rem); line-height: 1.34 }
-.home h3 { font-size: clamp(1.04rem,1.36vw,1.16rem); line-height: 1.35; letter-spacing: -.02em }
-html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
-.home p { text-wrap: pretty }
-/* Place text on solid paper and let only the photograph fade at the edge. */
-.ritual {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: center;
-  background: var(--paper);
+@media (max-aspect-ratio:7/5) and (min-width:660px){
+ #theater{height:70vw}
+ .scene{left:48%}
+ .nav{gap:1rem;font-size:.86rem}
+ .content{width:39%}
+ .controls{width:40%}
 }
-.ritual > img {
-  position: absolute;
-  right: max(0px, calc(50% - 790px));
-  z-index: -1;
-  width: min(52%, 760px);
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  pointer-events: none;
-  mask-image: linear-gradient(90deg, transparent, black 22%);
+@media (max-width:970px) and (orientation:landscape){
+ :root{--s:5vw}
+ .tab,.nav{font-size:13px}
+ header{top:2cqh;right:3vw}
+ .nav{gap:.9rem}
+ .content{width:41%}
+ .controls{width:43%}
+ .copy p {font-size:14px}
 }
-.log-copy p, .ritual p, .access p, .section-heading p, .scene p {
-  font-size: 1rem; line-height: 1.68; color: var(--soft);
-}
-.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.65rem }
-.line-link { display: inline-flex; align-items: center; min-height: 46px; font-size: 1rem; font-weight: 500; text-decoration-thickness: 1px; text-underline-offset: .34em }
-.catalog { display: grid; grid-template-columns: 46% 50%; justify-content: space-between; align-items: center }
-.machine { width: 100%; justify-self: center }
-.drawing { position: relative; width: 100%; aspect-ratio: 10 / 9; isolation: isolate }
-.drawing img, .drawing svg { position: absolute; inset: 0; width: 100%; height: 100% }
-.drawing img {
-  mask-image: radial-gradient(ellipse 45% 33% at 50% 67%,black 76%,transparent 100%),linear-gradient(to bottom,black 48%,transparent 60%);
+@media (orientation:portrait), (max-width:659px) and (max-aspect-ratio:6/5){
+ :root{--s:7vw}
+ #theater{height:clamp(165vw,100svh,218vw);min-height:630px}
+ .scene{width:max(100cqw,50cqh);aspect-ratio:1/2;top:auto;bottom:0;left:50%;transform:translateX(-50%)}
+ .screen{width:38.6%;height:45.05%;left:33.61%;top:64.75%;transform:translate(-50%,-50%) rotate(3.9deg)}
+ header{top:max(12px,env(safe-area-inset-top));left:var(--s);right:var(--s)}
 
+ .brand span{font-size:15px}
+ .brand{font-size:22px;gap:5px}
+ .nav{gap:1.12rem;font-size:13px}
+ .content{left:var(--s);width:calc(100% - 2 * var(--s));top:19%}
+ .copy h2{font-size:clamp(23px,6.16vw,36px);letter-spacing:-.01em}
+ .copy p{font-size:clamp(14px,3.85vw,18px);margin-top:.9em;line-height:1.75}
+ .controls{left:var(--s);width:calc(100% - 2 * var(--s) + 9px);gap:10px;bottom:62.8%;top:auto}
+ .tab{font-size:clamp(13px,3.55vw,16px)}
+ #play{width:35px}
 }
-.drawing path { vector-effect: non-scaling-stroke; stroke: #262521; stroke-width: 1px }
-.drawing circle { fill: var(--ink); stroke: white; stroke-width: 2.6px }
-.drawing span { position: absolute; font-size: clamp(.8rem,1.08vw,1rem); font-weight: 500; line-height: 1.1; transform: translateY(-100%); padding-bottom: .55em }
-.brew { left: 9.1%; top: 15.33% }
-.steam { right: 6%; top: 19.22% }
-.handle { left: 7.9%; top: 47.78% }
-.machine figcaption { text-align: center; font-weight: 500; font-size: .89rem; margin-top: -.28rem }
-.machine figcaption span { font-size: .9em; margin-left: .6em; color: var(--quiet) }
-
-/* Native screen details. Keep the uncut image in the full-size viewer. */
-.tour, .models { padding-block: var(--pad); position: relative }
-.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1.1rem 2rem; margin-bottom: clamp(1.8rem,3.5vw,3.35rem) }
-.section-heading p { width: 50%; max-width: 36em; color: var(--soft); font-size: 1rem }
-.scene-anchor { position: absolute; top: 0; left: 0 }
-.options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: clamp(1.5rem,3.6vw,3.5rem); position: relative }
-.choice, .switches { display: none }
-.scene { min-width: 0; position: relative }
-.phone { width: var(--screen); margin-inline: auto; aspect-ratio: 1170 / 2532; overflow: hidden; border-radius: 11.5% / 5.3%; background: #2b2520 }
-.phone img { width: 100%; display: block; height: auto }
-.scene figcaption { width: var(--screen); margin-inline: auto }
-.caption { color: var(--quiet); margin-top: 2rem; font-size: .84rem; line-height: 1.65; text-align: center }
-.enlarge-still { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; background: none; border: 0; cursor: zoom-in; color: white }
-.enlarge-still:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px }
-.scene:has(.enlarge-still) h3::after {
-  content: ""; float: right; margin: .32em .1em 0 .35em; color: #686865; width: 1rem; height: 1rem;
-  background: linear-gradient(currentColor,currentColor) 0 0/7px 2px,
-    linear-gradient(currentColor,currentColor) 0 0/2px 7px,
-    linear-gradient(currentColor,currentColor) 100% 0/7px 2px,
-    linear-gradient(currentColor,currentColor) 100% 0/2px 7px,
-    linear-gradient(currentColor,currentColor) 0 100%/7px 2px,
-    linear-gradient(currentColor,currentColor) 0 100%/2px 7px,
-    linear-gradient(currentColor,currentColor) 100% 100%/7px 2px,
-    linear-gradient(currentColor,currentColor) 100% 100%/2px 7px;
-  background-repeat: no-repeat;
+@media (orientation:portrait) and (min-aspect-ratio:1/2), (max-width:659px) and (min-aspect-ratio:1/2) and (max-aspect-ratio:6/5){
+ .scene{width:max(100cqw,50cqh);left:50%;bottom:0}
+ #theater{height:clamp(193vw,100svh,200vw)}
 }
-.scene h3 { margin: 1.4rem 0 .5rem }
-.scene p { color: var(--quiet); font-size: 1rem; max-width: 24em }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .scene h3 { transition: color .2s }
-  .scene:has(.enlarge-still:hover) h3, .scene:has(.enlarge-still:hover) h3::after { color: var(--amber) }
+@media (max-width:370px){.nav{gap:10px;font-size:12px}.brand span{font-size:13px}.brand{font-size:20px}.controls{gap:6px}}
+@media (max-width:370px) {.copy p{font-size:13px}.content{top:19.7%} .tab{font-size:12px}}
+@media (min-width:660px) and (max-width:880px) and (orientation:landscape){.content{width:42%}.copy p{font-size:13px}.copy h2{font-size:25px}.nav{gap:.7rem}header{right:2.5vw}.controls{gap:6px}.tab{font-size:12px}}
+@media (orientation:portrait) and (min-width:660px){.content{top:20%}.copy p{font-size:20px}.tab{font-size:18px}header{top:3cqh}.brand{font-size:30px}.nav{font-size:17px}.controls{bottom:64%}}
+@media (max-height:390px) and (orientation:landscape){.controls{bottom:5%}}
+@media (max-width:540px) and (orientation:landscape) and (min-aspect-ratio:6/5){.content{width:41%}.copy h2{font-size:19px}.copy p{font-size:11px}.tab{font-size:10px}#play{width:25px}.controls{gap:4px}.brand span{display:none}.nav{font-size:11px;gap:8px}.brand{font-size:18px}header{right:1vw}}
+/* The walkthrough, shot log and recipe bench use the same reading column. */
+:root { --space:clamp(64px,7.4vw,120px); --column: minmax(0,1fr) minmax(0,.89fr); --gutter: clamp(42px,7.6vw,128px) }
+.home :is(.opening,.log,.ritual,.access) h2 { font-size:clamp(1.55rem,2.23vw,2rem); font-weight:490 }
+.home :is(.opening,.log,.ritual,.access,.lesson-copy) p { line-height:1.92; color:var(--soft); text-wrap:pretty }
+.opening,.access .wrap,.ritual,.log,#lesson { display:grid;grid-template-columns:var(--column);column-gap:var(--gutter) }
+.opening,.ritual,.log,.access .wrap { padding-block:var(--space) }
+.opening h2,.access h2 { align-self:start }
+.opening a,.line-link { display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem;font-weight:510;text-underline-offset:.35rem;text-decoration-color:var(--accent) }
+.opening a,.paper a,.actions,.recipe-copy a { margin-top:1.25rem }
+.duration { margin-left:.7rem;font-size:.88rem;color:var(--quiet);font-variant-numeric:tabular-nums }
+.lesson-toggle::before { content:"";border:6px solid transparent;border-left:9px solid var(--ink);margin-right:3px }
+.lesson-toggle[aria-expanded=true]::before { width:10px;background:var(--ink);height:2px;border:0;margin-right:8px }
+#walkthrough { background:#ede7dd }
+#lesson { align-items:center;padding-block:clamp(30px,5vw,68px) }
+#lesson video { width:auto;height:clamp(340px,73svh,740px);aspect-ratio:1170/2532;object-fit:cover;border-radius:11.5% / 5.4%;justify-self:center;box-shadow:0 15px 30px -19px #412f1ee0 }
+.lesson-copy { width:min(100%,390px) }
+.cue { min-height:12em }
+.cue h3 { font-size:clamp(1.3rem,2vw,1.8rem);margin-bottom:1rem }
+.transport { display:flex;align-items:center;gap:.75rem;font-variant-numeric:tabular-nums;font-size:.875rem;margin-inline-start:-.78rem }
+.transport input { width:100%;flex:1;min-width:44px;height:44px;accent-color:var(--accent);cursor:pointer }
+.logbook { background:var(--ground) }
+.log { grid-template-rows:auto auto;align-items:center }
+.exhibit { grid-column:1;grid-row:1 / 3;align-self:stretch }
+.exhibit img,.ritual img { width:100%;height:100%;object-fit:cover }
+.log-copy { align-self:end }
+.log-copy p { margin-top:1em }
+.paper { margin-top:1.65rem; align-self:start }
+table { border-collapse:collapse;width:100%;font-size:.94rem;line-height:1.5;font-variant-numeric:tabular-nums }
+td,th { padding:.62em 0;text-align:right;border-bottom:1px solid var(--rule);font-weight:420 }
+th:first-child { text-align:left;color:var(--quiet) }
+thead th { color:var(--quiet);font-size:.92em }
+td strong { font-weight:580;color:var(--accent) }
+.ritual { align-items:center;grid-template-columns:minmax(0,.89fr) minmax(0,1fr) }
+.ritual img { grid-column:2;grid-row:1;aspect-ratio:1;min-height:0 }
+.drinks { display:flex;gap:clamp(1.25rem,2.75vw,2.6rem);border-bottom:1px solid var(--rule);margin:1.5rem 0 1.35rem }
+.drinks button { position:relative;min-height:48px;font-size:.94rem;color:var(--quiet) }
+.drinks [aria-pressed=true] { font-weight:560;color:var(--ink) }
+.drinks [aria-pressed=true]::after { position:absolute;content:"";inset:auto 0 -1px;height:2px;background:currentColor }
+.drinks:not([hidden]) + .recipes { display:grid }
+.drinks:not([hidden]) + .recipes .method { grid-area:1 / 1;display:flex;flex-direction:column;justify-content:space-between }
+.drinks:not([hidden]) + .recipes h3 { display:none }
+.method[inert] { visibility:hidden }
+.method h3 { margin:1.5rem 0 .65rem }
+.ratio,.amounts { display:grid; grid-template-columns:1fr .86fr; margin-top:1.65rem;gap:1.6rem }
+.ratio>div>span,.amounts dt { color:var(--quiet);font-size:.9rem }
+.measure,.amounts dd { display:flex;align-items:center;gap:.4rem;min-height:48px;margin-top:.42rem }
+.measure b,.amounts dd { font-size:1.55rem;font-weight:460;line-height:1.2; font-variant-numeric:tabular-nums }
+.measure small,.amounts small { font-size:1rem }
+.measure button { width:44px;height:44px;font-size:1.3rem;display:grid;place-items:center }
+.measure button:not([hidden]) { border:1px solid var(--rule);border-radius:50% }
+.measure button:hover:not(:disabled) { background:var(--ground);border-color:var(--accent) }
+.dose>.measure { gap:.75rem }
+.actions { display:flex;column-gap:1.65rem;flex-wrap:wrap }
+.access .wrap,.notice { border-top:1px solid var(--rule) }
+.access .wrap { padding-block:clamp(45px,5vw,78px) }
+.notice { padding-block:2.25rem }
+@media (prefers-reduced-motion:no-preference) {
+  .cue:not([hidden]),.method:not([inert]) { animation:enter .35s ease-out both }
 }
-
-/* Comparing two extractions. */
-.logbook { position: relative; background: var(--ground); color: var(--ink) }
-.log { padding-block: var(--pad); display: grid; grid-template-columns: 40% 50%; column-gap: 10%; row-gap: 2rem }
-.log-copy { grid-area: 1 / 2; align-self: end }
-.log-copy p { max-width: 32em; margin-top: 1.15rem }
-.log-copy p + p { margin-top: .65rem }
-.exhibit { position: absolute; left: max(0px,50% - 790px); top: 0; height: 100%; width: min(50%,780px) }
-.exhibit img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%; mask-image: linear-gradient(90deg,black 78%,transparent) }
-@media (min-width: 1580px) {
-  .exhibit img { mask-image: linear-gradient(90deg,transparent,black 13% 78%,transparent) }
+@media (max-width:950px) {
+  :root { --column:minmax(0,1fr) minmax(0,1fr);--gutter:4.4vw }
+  .ritual { grid-template-columns:var(--column) }
+  .measure button { width:40px;height:40px }
+  .dose>.measure { gap:.38rem }
+  .ratio,.amounts { grid-template-columns:1.3fr 1fr;gap:.8rem }
+  .measure b,.amounts dd { font-size:1.3rem }
 }
-.paper { grid-area: 2 / 2; align-self: start }
-.paper table { width: 100%; text-align: right; border-collapse: collapse; font-variant-numeric: tabular-nums }
-.paper th, .paper td { width: 30% }
-.paper th:first-child { width: 40% }
-.paper thead th { color: var(--quiet) }
-.paper strong { font-weight: 600; color: var(--amber) }
-.paper tbody tr:last-child { border-bottom: 1px solid var(--line) }
-.paper :is(th,td) { padding: .46rem 0; border-top: 1px solid var(--line); font-weight: 400 }
-.paper :is(th,td):first-child { text-align: left; color: var(--soft) }
-.paper th { font-size: .93rem }
-.paper td { font-size: 1.02rem }
-.paper .line-link { margin-top: .9rem }
-.paper .line-link:hover { color: var(--accent) }
-.access .wrap { display: grid; grid-template-columns: 40% 50%; column-gap: 10%; row-gap: 2rem; align-items: center }
-.ritual { min-height: min(49vw,710px); padding-block: var(--pad) }
-.models { background: var(--paper) }
-.model-notice { color: var(--quiet); font-size: .9rem; line-height: 1.65; max-width: 78ch; margin: 1.45rem 0 .65rem }
-html:lang(en) .model-notice { max-width: 34em }
-.ritual p { margin: 1.2rem 0 0 }
-.ritual .line-link { margin-top: .9rem }
-.recipes { width: min(46%, 420px) }
-.drinks:not([hidden]) ~ .recipes { display: grid }
-.drinks:not([hidden]) ~ .recipes .method { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between }
-.method[inert] { visibility: hidden }
-.ritual .ratio, .amounts { display: flex; align-items: center; margin-top: 1.5rem; justify-content: space-between; padding-block: 1.35rem; border-block: 1px solid var(--line) }
-.amounts > div { width: 45%; text-align: center }
-.amounts dd { display: flex; justify-content: center; align-items: baseline; gap: .12em; margin-top: .32em; line-height: 44px; font-weight: 500; font-size: 2rem; font-variant-numeric: tabular-nums }
-.amounts small { font-size: .5em; line-height: 1 }
-.amounts > div + div dd { color: var(--accent) }
-.ratio > .yield { min-width: 30% }
-.ratio { text-align: center; gap: 1rem }
-.measure { min-height: 44px; margin-top: .65rem; display: flex; gap: clamp(.3rem,1vw,1.2rem); align-items: center; justify-content: center }
-.measure b { white-space: nowrap; min-width: 1.45em; font-size: clamp(1.8rem,2.55vw,2.1rem); line-height: 1.2; letter-spacing: -.02em; font-weight: 500; font-variant-numeric: tabular-nums }
-.measure small { font-size: .5em; vertical-align: .12em; margin-left: -.15em }
-.measure button { color: var(--ink); font: 400 1.45rem/1 var(--sans); width: 44px; height: 44px; background: transparent; border: 1px solid #977357; border-radius: 50%; cursor: pointer }
-.measure button:hover { background: #f1e7d9; border-color: currentColor }
-.measure button:disabled { opacity: .35; cursor: default }
-@media (min-width: 741px) and (max-width: 900px) { .ratio { font-size: .88rem } }
-.yield { white-space: nowrap }
-.yield b { color: var(--accent) }
-.sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap }
-.finder { min-width: 0 }
-.finder-prompt { font-size: .94rem; color: var(--soft); text-align: center; margin-bottom: 1.25rem }
-.lineup { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem }
-.lineup li, .lineup button { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0 }
-.lineup li { font-size: .91rem }
-.lineup button { -webkit-tap-highlight-color: transparent; font: inherit; color: inherit; cursor: pointer; padding: .35rem 0 .7rem; width: 100%; background: transparent; border: 0; border-bottom: 2px solid transparent }
-.lineup img { width: 100%; height: auto; max-width: 132px; margin-bottom: .6rem }
-.lineup span { color: var(--quiet) }
-.lineup b { font-size: 1rem; font-weight: 500 }
-.lineup button:active { background-color: var(--ground) }
-.lineup button[aria-pressed=true] { color: var(--amber); border-color: currentColor }
-.lineup button[aria-pressed=true] span { color: inherit }
-@media (hover: hover) {
-  .lineup button:hover { color: var(--amber); background-color: var(--ground) }
-  .drinks button:hover { color: var(--amber); border-color: var(--line) }
+@media (max-width:760px) {
+  :root { --space:3.4rem }
+  .opening,.log,.ritual,.access .wrap { display:flex;flex-direction:column;align-items:stretch }
+  .opening,.access .wrap { gap:1.1rem }
+  .log-copy { align-self:stretch }
+  .log .exhibit { order:-1 }
+  .exhibit img,.ritual img { height:clamp(210px,72vw,395px);margin-bottom:2.1rem }
+  .paper { align-self:stretch;margin-top:1.25rem }
+  .paper a,.opening a,.actions { margin-top:.95rem }
+  .drinks { margin-block:1rem }
+  .drinks button { font-size:.9rem }
+  .ratio,.amounts { gap:1.8rem }
+  .dose>.measure { gap:.55rem }
+  .notice { padding-block:1.65rem }
 }
-.models details, .match { grid-column: 1 / -1 }
-.match:not(:empty) { margin-top: 1.75rem; scroll-margin-bottom: 1rem }
-.match dt { color: var(--amber); font-weight: 500 }
-.match p { color: var(--soft); font-size: .9rem; margin-block: .45rem }
-.models details { margin: 2rem 0 0; border-width: 1px 0; border-radius: 0; padding-inline: 0 }
-.match:not(:empty) + details { margin-top: .5rem }
-.models summary { min-height: 72px; font-weight: 500; font-size: 1.15rem }
-.models summary::after { font-size: 1.55rem }
-.models details[open] { padding-bottom: 1.5rem }
-.access { padding-block: 4rem; background: var(--ground) }
-.access .wrap { align-items: start }
-.actions { margin-top: 1rem }
-.home footer { border-color: var(--line) }
-@media (max-width: 1030px) {
-  .home .wrap { width: 90% }
-  .recipes { width: 48% }
-  .home .nav { gap: 1.3rem; font-size: .9rem }
-  .log, .access .wrap { grid-template-columns: 41% 53%; column-gap: 6% }
-  .lineup { column-gap: .6rem }
-  .lineup b { font-size: .94rem }
+@media (max-width:590px) {
+  #lesson { display:flex;flex-direction:column;gap:1.6rem;padding-block:2rem 1rem }
+  #lesson video { height:clamp(290px,50svh,460px) }
+  .cue { min-height:8.5rem }
+  .cue h3 { margin-bottom:.5rem }
+  .home .lesson-copy p { line-height:1.68;font-size:.94rem }
 }
-@media (max-width: 880px) {
-  .home header { min-height: 74px }
-  .home .nav { gap: .98rem }
-  .home .nav [href="#ritual"] { display: none }
-  .ritual > img { object-position: 51% 50% }
-  .recipes { width: 50% }
-  .lineup li { font-size: .8rem }
-  .steam { right: 1% }
-  .brew { left: 4% }
-  .drawing span { font-size: .75rem }
-  .measure b { font-size: 1.8rem }
-  .ratio { gap: .5rem; justify-content: space-between }
-}
-@media (max-width: 740px) {
-  .home .wrap { width: calc(100% - clamp(36px,10vw,68px)) }
-  .home .brand { font-size: 1.42rem }
-  .home header { min-height: 67px }
-  .home .nav a[href="#tour"], .home .nav a[href="#records"] { display: none }
-  .home .nav { font-size: .85rem; gap: .85rem }
-  .home .lang { margin: 0 }
-  .ritual { display: block; min-height: 0; padding: 0 }
-  .ritual > img { position: relative; display: block; width: 100%; height: min(76vw,430px); mask-image: linear-gradient(black 86%,transparent) }
-  .recipes { width: 100%; max-width: 460px }
-  .catalog { grid-template-columns: 100% }
-  .machine { order: 1; margin: 1.65rem auto .75rem; width: min(90%,360px) }
-  .finder-prompt { text-align: left; margin-bottom: .75rem }
-  .models details { margin-top: 1.25rem }
-  .drawing span { font-size: clamp(.68rem,3.1vw,.85rem) }
-  .steam { right: 0 }
-  .drawing svg { overflow: visible }
-  html:lang(en) .steam { font-size: clamp(.64rem, 2.92vw, .81rem) }
-  .handle { left: 2% }
-  .brew { left: 2% }
-  .machine figcaption { font-size: .77rem; margin: .25rem 0 0 }
-  .section-heading { display: block; margin-bottom: 1.4rem }
-  .section-heading p { width: auto; margin-top: .7rem; font-size: .96rem; max-width: 36em }
-  .options { display: block; max-width: 460px; margin-inline: auto }
-  .choice { display: block; position: absolute; opacity: 0; left: 0; top: 1rem; width: 1px; height: 1px }
-  .switches { display: flex; justify-content: space-between; margin-bottom: 1.25rem; border-bottom: 1px solid var(--line) }
-  .switches label { min-height: 46px; padding: .55rem .15rem; margin-bottom: -1px; cursor: pointer; color: var(--quiet); border-bottom: 2px solid transparent }
-  #studio:checked~.switches [for=studio], #guide:checked~.switches [for=guide], #daily:checked~.switches [for=daily] {
-    color: var(--ink); font-weight: 600; border-color: var(--accent);
-  }
-  #studio:focus-visible~.switches [for=studio], #guide:focus-visible~.switches [for=guide], #daily:focus-visible~.switches [for=daily] {
-    outline: 2px solid var(--accent); outline-offset: 1px;
-  }
-  #studio:not(:checked)~#pane-studio, #guide:not(:checked)~#pane-guide, #daily:not(:checked)~#pane-daily { display: none }
-
-  .phone { width: min(78%, 30svh, 286px); min-width: 200px }
-  .scene figcaption { width: min(100%, 350px) }
-  .scene h3 { margin-top: 1.25rem }
-  .caption { margin-top: 1rem; text-align: left; max-width: 350px; margin-inline: auto }
-  .scene p { max-width: none }
-  .log, .access .wrap { grid-template-columns: 100%; gap: 1.5rem }
-  .log .log-copy, .log .exhibit, .log .paper { grid-area: auto }
-  .log { padding-top: 0; row-gap: 1rem }
-  .log .exhibit { grid-row: 1; position: relative; width: 100vw; margin-left: calc(50% - 50vw); height: min(77vw,430px) }
-  .exhibit img { mask-image: linear-gradient(black 88%,transparent) }
-  .ritual .ratio, .amounts { margin-top: 1.25rem; padding-block: 1rem }
-  .measure { gap: .65rem }
-  .measure b { font-size: 1.95rem }
-  .lineup { gap: .75rem .6rem }
-  .lineup li { font-size: .85rem }
-  .lineup img { max-width: 120px; margin-bottom: .4rem }
-  .models summary { min-height: 62px; font-size: 1rem }
-  .access { padding-block: 3rem }
-}
-@media (max-width: 400px) {
-  .home .nav { gap: .7rem; font-size: .81rem }
-  .home .brand { font-size: 1.2rem }
-  .measure { gap: .3rem }
-  .measure b, .amounts dd { font-size: 1.8rem }
-  .ratio { font-size: .88rem; gap: 4px }
-  .lineup b { font-size: .87rem }
-}
-@media (max-width: 360px) {
-  .home .nav { gap: .52rem }
-  .home .brand { font-size: 1.08rem }
-  .switches { font-size: .9rem }
-  .lineup li { font-size: .8rem }
-  .lineup b { font-size: .82rem }
-  .ratio { font-size: .83rem }
-}
-
-/* The full frame is visible on first paint. Nothing sits over the film
-   except the transparent pause target. Both aspect ratios have a matching still. */
-#theater {
-  position: relative;
-  width: 100%;
-  height: clamp(47.5vw, 100svh - 200px, 55vw);
-  overflow: hidden;
-  background: #ebe3d9;
-}
-#theater picture, #theater img, #theater video {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-}
-#theater video { opacity: 0 }
-#theater.live video { opacity: 1 }
-#theater video::-webkit-media-controls { display: none !important }
-@media (max-aspect-ratio: 9/10) {
-  #theater { height: clamp(113vw, 72svh, 133vw) }
-}
-.intro {
-  padding-block: clamp(1.75rem, 2.6vw, 2.1rem);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  border-bottom: 1px solid var(--line);
-}
-.home .intro h1 { font: 500 clamp(1.55rem, 2.3vw, 1.875rem)/1.25 var(--sans); margin: 0 }
-.intro p { max-width: 36em; line-height: 1.65; margin-top: .55rem; color: var(--soft); font-size: 1rem }
-.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem clamp(1rem,1.7vw,1.6rem); flex-shrink: 0 }
-.hero-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .94rem; text-decoration: none }
-.hero-links .lesson-toggle { background: var(--amber); color: var(--paper); padding: .55rem 1.12rem; border-radius: .5rem; font-weight: 500; gap: .6em }
-.lesson-toggle::before { content: ""; width: .72em; height: .82em; background: currentColor; clip-path: polygon(0 0,100% 50%,0 100%) }
-.lesson-toggle[aria-expanded=true]::before { clip-path: inset(42% 0) }
-.hero-links .lesson-toggle:hover { background: #58301c }
-.hero-links a:not(.lesson-toggle):hover { text-decoration: underline; text-underline-offset: .35em }
-@media (max-width: 980px) {
-  .intro { display: block; padding-block: 1.55rem 1.35rem }
-  .hero-links { margin-top: 1rem; gap: .25rem 1.2rem }
-  .hero-links a { font-size: .9rem }
-}
-@media (max-width: 460px) {
-  .hero-links { gap: .25rem .45rem; justify-content: space-between }
-  .hero-links a { font-size: .875rem }
-  .hero-links .lesson-toggle { padding-inline: .75rem; gap: .4em }
-}
-@media (max-width: 370px) {
-  .hero-links .lesson-toggle { flex-basis: 100%; justify-content: center }
-  .intro { padding-bottom: .8rem }
-}
-
-/* Optional, separately loaded app walkthrough. */
-.opening { background: var(--ground) }
-#lesson {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  min-height: clamp(548px, min(50vw, 80svh), 760px);
-  display: grid;
-}
-.capture {
-  position: absolute;
-  inset: 0 0 0 45%;
-  display: grid;
-  place-items: center;
-}
-.pour {
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 51%;
-  mask-image: linear-gradient(90deg, transparent, black 24%), linear-gradient(transparent,black 10% 86%,transparent);
-  mask-composite: intersect;
-}
-.handset {
-  position: absolute;
-  height: 93%;
-  max-width: 98%;
-  aspect-ratio: 900 / 1948;
-  overflow: hidden;
-  opacity: 0;
-  border-radius: 11.4% / 5.27%;
-  box-shadow: 0 12px 30px -14px #55341652;
-}
-#lesson:not([data-shot=open]) .pour { opacity: 0 }
-#lesson:not([data-shot=open]) .handset { opacity: 1 }
-.capture video { width: 100%; height: 100%; display: block; pointer-events: none }
-.capture video::-webkit-media-controls { display: none !important }
-.titles { position: relative; align-self: center; pointer-events: none; padding-block: 3rem }
-.lesson-label {
-  margin: 0 0 1.3rem;
-  font: 500 .94rem/1.5 var(--sans);
-  color: var(--accent);
-  letter-spacing: 0;
-}
-.lines { display: grid; width: 47%; max-width: 450px }
-.cue { grid-area: 1/1; visibility: hidden; opacity: 0 }
-.cue.current { visibility: visible; opacity: 1 }
-.cue strong {
-  display: block;
-  font: 500 clamp(1.56rem, 2.7vw, 2rem)/1.3 var(--sans);
-  letter-spacing: 0;
-  text-wrap: balance;
-}
-html:lang(en) .cue strong { line-height: 1.12; letter-spacing: -.015em }
-html:lang(zh) .cue strong { font-weight: 500 }
-.cue p { max-width: 23em; font-size: clamp(1rem, 1.23vw, 1.1rem); margin-top: 1.1em; line-height: 1.72; color: var(--soft) }
-.motion {
-  position: absolute;
-  inset: 0;
-  width: 100%; height: 100%;
-  padding: 0; border: none;
-  background: transparent;
-  outline: none;
-  -webkit-tap-highlight-color: transparent;
-}
-.motion:focus-visible::after {
-  content: attr(aria-label);
-  position: absolute;
-  left: 6%; bottom: 3%;
-  padding: .55rem .9rem;
-  color: var(--ink); background: var(--ground);
-  font: 500 .9rem/1.3 var(--sans);
-  outline: 2px solid var(--accent);
-}
-.drinks:not([hidden]) { display: flex; margin-top: 1.25rem; gap: clamp(1rem,2vw,2rem) }
-.drinks button {
-  color: var(--soft); border: none; border-bottom: 2px solid transparent;
-  font: 500 1rem/1.5 var(--sans); cursor: pointer; background: none;
-  min-height: 44px; padding: 0;
-}
-.drinks button[aria-pressed=true] { color: var(--accent); border-color: currentColor }
-.method h3 { margin-top: 1.8rem }
-.drinks:not([hidden]) ~ .recipes h3 { display: none }
-.ritual h2 { max-width: 48% }
-@media (prefers-reduced-motion: no-preference) {
-  .pour, .handset { transition: opacity .52s ease-in-out }
-  .cue { transition: opacity .14s ease-out, visibility 0s linear .14s }
-  .cue.current { transition-delay: .14s; transition-duration: .3s, 0s }
-  .live[data-shot=open] .pour { animation: morning 6s ease-out both paused }
-  .running[data-shot=open] .pour { animation-play-state: running }
-  @keyframes morning { from { transform: scale(1.045) } }
-}
-@media (min-width: 1580px) {
-  .capture { right: calc(50% - 790px) }
-  .pour { mask-image: linear-gradient(90deg, transparent, black 22% 84%,transparent),linear-gradient(transparent,black 10% 86%,transparent) }
-  .ritual > img { mask-image: linear-gradient(90deg, transparent, black 20% 90%, transparent) }
-}
-@media (max-width: 980px) {
-  .cue strong { font-size: clamp(1.65rem,3.55vw,2rem) }
-  .capture { left: 49% }
-  .pour { height: auto; top: auto; align-self: center }
-  .lines { width: 48% }
-}
-@media (max-width: 740px) {
-  #lesson { display: flex; flex-direction: column-reverse; min-height: 0 }
-  .titles { padding: 1.65rem 0 .95rem }
-  .lesson-label { font-size: .86rem; margin-bottom: .75rem }
-  .lines { width: 100%; max-width: 33rem }
-  .cue strong { font-size: clamp(1.4rem,6.5vw,1.7rem); line-height: 1.26 }
-  .cue p { font-size: 1rem; line-height: 1.57; margin-top: .72em; max-width: 27em }
-  .capture { position: relative; inset: auto; height: clamp(365px, min(123vw, 58svh), 590px) }
-  .pour { height: 100%; top: 0; object-fit: cover; mask-image: linear-gradient(transparent, black 12% 84%, transparent) }
-  .handset { height: 94% }
-  .ritual h2 { max-width: none; margin-top: 1rem }
-  .drinks button { font-size: .95rem }
-}
-@media (max-width: 380px) {
-  .drinks button { font-size: .87rem }
-  .drinks:not([hidden]) { gap: .87rem }
-}
-@media (max-width: 740px) and (max-height: 760px) and (orientation: portrait) {
-  .home header { min-height: 54px }
-  .titles { padding: .55rem 0 .25rem }
-  .lesson-label { margin-bottom: .45rem }
-  .cue p { font-size: .95rem; margin-top: .55rem; line-height: 1.46 }
-  .capture { height: clamp(315px, 100svh - 312px, 445px) }
-}
-@media (max-width: 935px) and (orientation: landscape) and (max-height: 500px) {
-  .home header { min-height: 54px }
-  #lesson { display: grid; min-height: max(300px, 100svh - 54px) }
-  .lesson-label { margin-bottom: .55rem }
-  .capture { position: absolute; inset: 0 0 0 53%; height: auto }
-  .pour { width: auto; height: 100%; max-width: 100%; top: auto; aspect-ratio: 1 }
-  .titles { padding: 1rem 0 }
-  .lines { width: 53% }
-  .cue p { font-size: .92rem; line-height: 1.5 }
-  .cue strong { font-size: 1.52rem }
-}
-
-@media print {
-  #lesson, #theater { display: none }
-  .drawing img { mask: none }
-  .ritual > img, .exhibit { display: none }
-  .home .opening, .home .ritual, .home .access { min-height: 0; background: white; color: black }
-  .home .ritual p, .home .yield b, .home .access p { color: black }
-  .home .hero-links { display: none }
-  .home section { break-inside: avoid; padding-block: 1.25rem }
-  .logbook { background: white; color: black }
-  .log-copy p, .paper :is(th,td):first-child, .paper caption { color: #222 }
-  .logbook .log .paper { grid-area: 1 / 2 }
-  .options { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem }
-  .options .scene { display: block !important }
+@media (max-width:370px) {
+  .drinks { gap:1rem }
+  .drinks button { font-size:.83rem }
+  .ratio,.amounts { gap:1rem }
 }
