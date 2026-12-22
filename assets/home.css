@@ -26,7 +26,7 @@ dialog::backdrop { background: #111111f2 }
 .still-viewer img { width: auto; max-width: 96vw; height: auto; max-height: calc(98dvh - 56px); border-radius: 0; object-fit: contain }
 
 /* A little milk coffee against warm paper. */
-.home { --pad: clamp(3.5rem, 6.25vw, 6.6rem); --paper: #fdfbf7 }
+.home { --pad: clamp(2.75rem, 5vw, 5.25rem); --paper: #fdfbf7; --screen: min(100%, 266px) }
 .home main { background: var(--paper) }
 .home .wrap { width: min(1120px,88%) }
 .home header { min-height: 64px; border: 0 }
@@ -82,14 +82,14 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
 /* Native screen details. Keep the uncut image in the full-size viewer. */
 .tour, .models { padding-block: var(--pad); position: relative }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1.1rem 2rem; margin-bottom: clamp(1.8rem,3.5vw,3.35rem) }
-.section-heading p { max-width: min(55%, 34em); color: var(--soft); font-size: 1rem }
+.section-heading p { width: 50%; max-width: 36em; color: var(--soft); font-size: 1rem }
 .scene-anchor { position: absolute; top: 0; left: 0 }
 .options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: clamp(1.5rem,3.6vw,3.5rem); position: relative }
 .choice, .switches { display: none }
 .scene { min-width: 0; position: relative }
-.phone { width: min(100%, 266px); margin-inline: auto; aspect-ratio: 1170 / 2532; overflow: hidden; border-radius: 11.5% / 5.3%; background: #2b2520 }
+.phone { width: var(--screen); margin-inline: auto; aspect-ratio: 1170 / 2532; overflow: hidden; border-radius: 11.5% / 5.3%; background: #2b2520 }
 .phone img { width: 100%; display: block; height: auto }
-.scene figcaption { max-width: 295px; margin-inline: auto }
+.scene figcaption { width: var(--screen); margin-inline: auto }
 .caption { color: var(--quiet); margin-top: 2rem; font-size: .84rem; line-height: 1.65; text-align: center }
 .enlarge-still { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; background: none; border: 0; cursor: zoom-in; color: white }
 .enlarge-still:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px }
@@ -113,10 +113,11 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
 }
 
 /* Comparing two extractions. */
-.logbook { position: relative; background: #f8f4ee; color: var(--ink) }
+.logbook { position: relative; background: var(--ground); color: var(--ink) }
 .log { padding-block: var(--pad); display: grid; grid-template-columns: 40% 50%; column-gap: 10%; row-gap: 2rem }
 .log-copy { grid-area: 1 / 2; align-self: end }
-.log-copy p { max-width: 30em; margin-top: 1.35rem; color: var(--soft) }
+.log-copy p { max-width: 32em; margin-top: 1.15rem }
+.log-copy p + p { margin-top: .65rem }
 .exhibit { position: absolute; left: max(0px,50% - 790px); top: 0; height: 100%; width: min(50%,780px) }
 .exhibit img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%; mask-image: linear-gradient(90deg,black 78%,transparent) }
 @media (min-width: 1580px) {
@@ -124,7 +125,11 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
 }
 .paper { grid-area: 2 / 2; align-self: start }
 .paper table { width: 100%; text-align: right; border-collapse: collapse; font-variant-numeric: tabular-nums }
-.paper caption { color: var(--quiet); text-align: left; font-size: .9rem; margin-bottom: .7rem }
+.paper th, .paper td { width: 30% }
+.paper th:first-child { width: 40% }
+.paper thead th { color: var(--quiet) }
+.paper strong { font-weight: 600; color: var(--amber) }
+.paper tbody tr:last-child { border-bottom: 1px solid var(--line) }
 .paper :is(th,td) { padding: .46rem 0; border-top: 1px solid var(--line); font-weight: 400 }
 .paper :is(th,td):first-child { text-align: left; color: var(--soft) }
 .paper th { font-size: .93rem }
@@ -135,11 +140,21 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
 .ritual { min-height: min(49vw,710px); padding-block: var(--pad) }
 .models { background: var(--paper) }
 .model-notice { color: var(--quiet); font-size: .9rem; line-height: 1.65; max-width: 78ch; margin: 1.45rem 0 .65rem }
-.ritual p { max-width: min(26em,44%); margin: 1.35rem 0 0 }
-.ritual .line-link { margin-top: 1.65rem }
-.ritual .ratio { width: min(46%,404px); margin-top: 2rem; justify-content: space-between }
-.ratio { display: flex; justify-content: space-evenly; align-items: center; text-align: center; gap: 1rem }
-.measure { margin-top: .65rem; display: flex; gap: clamp(.3rem,1vw,1.2rem); align-items: center; justify-content: center }
+html:lang(en) .model-notice { max-width: 34em }
+.ritual p { margin: 1.2rem 0 0 }
+.ritual .line-link { margin-top: .9rem }
+.recipes { width: min(46%, 420px) }
+.drinks:not([hidden]) ~ .recipes { display: grid }
+.drinks:not([hidden]) ~ .recipes .method { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between }
+.method[inert] { visibility: hidden }
+.ritual .ratio, .amounts { display: flex; align-items: center; margin-top: 1.5rem; justify-content: space-between; padding-block: 1.35rem; border-block: 1px solid var(--line) }
+.amounts > div { width: 45%; text-align: center }
+.amounts dd { display: flex; justify-content: center; align-items: baseline; gap: .12em; margin-top: .32em; line-height: 44px; font-weight: 500; font-size: 2rem; font-variant-numeric: tabular-nums }
+.amounts small { font-size: .5em; line-height: 1 }
+.amounts > div + div dd { color: var(--accent) }
+.ratio > .yield { min-width: 30% }
+.ratio { text-align: center; gap: 1rem }
+.measure { min-height: 44px; margin-top: .65rem; display: flex; gap: clamp(.3rem,1vw,1.2rem); align-items: center; justify-content: center }
 .measure b { white-space: nowrap; min-width: 1.45em; font-size: clamp(1.8rem,2.55vw,2.1rem); line-height: 1.2; letter-spacing: -.02em; font-weight: 500; font-variant-numeric: tabular-nums }
 .measure small { font-size: .5em; vertical-align: .12em; margin-left: -.15em }
 .measure button { color: var(--ink); font: 400 1.45rem/1 var(--sans); width: 44px; height: 44px; background: transparent; border: 1px solid #977357; border-radius: 50%; cursor: pointer }
@@ -149,12 +164,28 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
 .yield { white-space: nowrap }
 .yield b { color: var(--accent) }
 .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap }
-.lineup { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.8rem 1.4rem }
-.lineup li { display: flex; flex-direction: column; align-items: center; font-size: .94rem; text-align: center }
-.lineup img { width: 100%; height: auto; max-width: 152px; margin-bottom: .9rem }
+.finder { min-width: 0 }
+.finder-prompt { font-size: .94rem; color: var(--soft); text-align: center; margin-bottom: 1.25rem }
+.lineup { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem }
+.lineup li, .lineup button { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0 }
+.lineup li { font-size: .91rem }
+.lineup button { -webkit-tap-highlight-color: transparent; font: inherit; color: inherit; cursor: pointer; padding: .35rem 0 .7rem; width: 100%; background: transparent; border: 0; border-bottom: 2px solid transparent }
+.lineup img { width: 100%; height: auto; max-width: 132px; margin-bottom: .6rem }
 .lineup span { color: var(--quiet) }
-.lineup b { font-size: 1.06rem; font-weight: 500 }
-.models details { margin: 2.8rem 0 .7rem; border-width: 1px 0; padding-inline: 0 }
+.lineup b { font-size: 1rem; font-weight: 500 }
+.lineup button:active { background-color: var(--ground) }
+.lineup button[aria-pressed=true] { color: var(--amber); border-color: currentColor }
+.lineup button[aria-pressed=true] span { color: inherit }
+@media (hover: hover) {
+  .lineup button:hover { color: var(--amber); background-color: var(--ground) }
+  .drinks button:hover { color: var(--amber); border-color: var(--line) }
+}
+.models details, .match { grid-column: 1 / -1 }
+.match:not(:empty) { margin-top: 1.75rem; scroll-margin-bottom: 1rem }
+.match dt { color: var(--amber); font-weight: 500 }
+.match p { color: var(--soft); font-size: .9rem; margin-block: .45rem }
+.models details { margin: 2rem 0 0; border-width: 1px 0; border-radius: 0; padding-inline: 0 }
+.match:not(:empty) + details { margin-top: .5rem }
 .models summary { min-height: 72px; font-weight: 500; font-size: 1.15rem }
 .models summary::after { font-size: 1.55rem }
 .models details[open] { padding-bottom: 1.5rem }
@@ -164,25 +195,23 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
 .home footer { border-color: var(--line) }
 @media (max-width: 1030px) {
   .home .wrap { width: 90% }
-  .ritual .ratio { width: 49% }
+  .recipes { width: 48% }
   .home .nav { gap: 1.3rem; font-size: .9rem }
   .log, .access .wrap { grid-template-columns: 41% 53%; column-gap: 6% }
   .lineup { column-gap: .6rem }
-  .lineup img { max-width: 154px }
+  .lineup b { font-size: .94rem }
 }
 @media (max-width: 880px) {
   .home header { min-height: 74px }
   .home .nav { gap: .98rem }
   .home .nav [href="#ritual"] { display: none }
   .ritual > img { object-position: 51% 50% }
-  .ritual .ratio { width: 51% }
-  .ritual p { max-width: 48% }
-  .lineup b { font-size: 1rem }
+  .recipes { width: 50% }
   .lineup li { font-size: .8rem }
   .steam { right: 1% }
   .brew { left: 4% }
   .drawing span { font-size: .75rem }
-  .measure b { font-size: 2.8rem }
+  .measure b { font-size: 1.8rem }
   .ratio { gap: .5rem; justify-content: space-between }
 }
 @media (max-width: 740px) {
@@ -193,10 +222,12 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
   .home .nav { font-size: .85rem; gap: .85rem }
   .home .lang { margin: 0 }
   .ritual { display: block; min-height: 0; padding: 0 }
-  .ritual > img { position: relative; display: block; width: 100%; height: 96vw; mask-image: linear-gradient(black 86%,transparent) }
-  .ritual .ratio, .ritual p { width: 100%; max-width: 420px }
-  .catalog { display: block }
-  .machine { margin: 2rem auto 2.5rem; width: min(100%,450px) }
+  .ritual > img { position: relative; display: block; width: 100%; height: min(76vw,430px); mask-image: linear-gradient(black 86%,transparent) }
+  .recipes { width: 100%; max-width: 460px }
+  .catalog { grid-template-columns: 100% }
+  .machine { order: 1; margin: 1.65rem auto .75rem; width: min(90%,360px) }
+  .finder-prompt { text-align: left; margin-bottom: .75rem }
+  .models details { margin-top: 1.25rem }
   .drawing span { font-size: clamp(.68rem,3.1vw,.85rem) }
   .steam { right: 0 }
   .drawing svg { overflow: visible }
@@ -205,7 +236,7 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
   .brew { left: 2% }
   .machine figcaption { font-size: .77rem; margin: .25rem 0 0 }
   .section-heading { display: block; margin-bottom: 1.4rem }
-  .section-heading p { margin-top: .7rem; font-size: .96rem; max-width: 36em }
+  .section-heading p { width: auto; margin-top: .7rem; font-size: .96rem; max-width: 36em }
   .options { display: block; max-width: 460px; margin-inline: auto }
   .choice { display: block; position: absolute; opacity: 0; left: 0; top: 1rem; width: 1px; height: 1px }
   .switches { display: flex; justify-content: space-between; margin-bottom: 1.25rem; border-bottom: 1px solid var(--line) }
@@ -219,22 +250,21 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
   #studio:not(:checked)~#pane-studio, #guide:not(:checked)~#pane-guide, #daily:not(:checked)~#pane-daily { display: none }
 
   .phone { width: min(78%, 30svh, 286px); min-width: 200px }
+  .scene figcaption { width: min(100%, 350px) }
   .scene h3 { margin-top: 1.25rem }
-  .caption { margin-top: 1rem; text-align: left; max-width: 295px; margin-inline: auto }
+  .caption { margin-top: 1rem; text-align: left; max-width: 350px; margin-inline: auto }
   .scene p { max-width: none }
   .log, .access .wrap { grid-template-columns: 100%; gap: 1.5rem }
   .log .log-copy, .log .exhibit, .log .paper { grid-area: auto }
   .log { padding-top: 0; row-gap: 1rem }
-  .log .exhibit { grid-row: 1; position: relative; width: 100vw; margin-left: calc(50% - 50vw); height: min(100vw,520px) }
+  .log .exhibit { grid-row: 1; position: relative; width: 100vw; margin-left: calc(50% - 50vw); height: min(77vw,430px) }
   .exhibit img { mask-image: linear-gradient(black 88%,transparent) }
-  .ritual .ratio { margin-top: 1.4rem }
-  .ritual .measure b { font-size: 2rem }
-  .measure b { font-size: clamp(2.5rem,10vw,3.5rem) }
+  .ritual .ratio, .amounts { margin-top: 1.25rem; padding-block: 1rem }
   .measure { gap: .65rem }
-  .lineup { gap: 1.6rem .65rem }
-  .lineup li { font-size: .84rem }
-  .lineup b { font-size: 1rem }
-  .lineup img { margin-bottom: .45rem }
+  .measure b { font-size: 1.95rem }
+  .lineup { gap: .75rem .6rem }
+  .lineup li { font-size: .85rem }
+  .lineup img { max-width: 120px; margin-bottom: .4rem }
   .models summary { min-height: 62px; font-size: 1rem }
   .access { padding-block: 3rem }
 }
@@ -242,14 +272,16 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
   .home .nav { gap: .7rem; font-size: .81rem }
   .home .brand { font-size: 1.2rem }
   .measure { gap: .3rem }
-  .measure b { font-size: 2.45rem }
+  .measure b, .amounts dd { font-size: 1.8rem }
   .ratio { font-size: .88rem; gap: 4px }
-  .lineup { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .lineup b { font-size: .87rem }
 }
 @media (max-width: 360px) {
-  .home .nav [href="#models"] { display: none }
+  .home .nav { gap: .52rem }
+  .home .brand { font-size: 1.08rem }
   .switches { font-size: .9rem }
-  .measure b { font-size: 2.15rem }
+  .lineup li { font-size: .8rem }
+  .lineup b { font-size: .82rem }
   .ratio { font-size: .83rem }
 }
 
@@ -287,22 +319,26 @@ html:lang(zh) .home h2, html:lang(zh) .home h3 { letter-spacing: 0 }
 }
 .home .intro h1 { font: 500 clamp(1.55rem, 2.3vw, 1.875rem)/1.25 var(--sans); margin: 0 }
 .intro p { max-width: 36em; line-height: 1.65; margin-top: .55rem; color: var(--soft); font-size: 1rem }
-.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.55rem; flex-shrink: 0 }
+.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem clamp(1rem,1.7vw,1.6rem); flex-shrink: 0 }
 .hero-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .94rem; text-decoration: none }
-.hero-links .lesson-toggle { color: var(--amber); font-weight: 500 }
-.hero-links a:hover { text-decoration: underline; text-underline-offset: .35em }
-@media (max-width: 900px) {
-  .intro { display: block }
-  .hero-links { margin-top: .75rem; gap: .25rem 1.2rem }
+.hero-links .lesson-toggle { background: var(--amber); color: var(--paper); padding: .55rem 1.12rem; border-radius: .5rem; font-weight: 500; gap: .6em }
+.lesson-toggle::before { content: ""; width: .72em; height: .82em; background: currentColor; clip-path: polygon(0 0,100% 50%,0 100%) }
+.lesson-toggle[aria-expanded=true]::before { clip-path: inset(42% 0) }
+.hero-links .lesson-toggle:hover { background: #58301c }
+.hero-links a:not(.lesson-toggle):hover { text-decoration: underline; text-underline-offset: .35em }
+@media (max-width: 980px) {
+  .intro { display: block; padding-block: 1.55rem 1.35rem }
+  .hero-links { margin-top: 1rem; gap: .25rem 1.2rem }
   .hero-links a { font-size: .9rem }
 }
-@media (max-width: 440px) {
-  .intro { padding-block: 1.75rem 1rem }
-  .intro p { font-size: 1rem }
-  .hero-links { gap: .25rem 1rem; margin-top: .45rem }
+@media (max-width: 460px) {
+  .hero-links { gap: .25rem .45rem; justify-content: space-between }
   .hero-links a { font-size: .875rem }
-  html:lang(en) .hero-links { gap: .25rem .85rem }
-  html:lang(en) .hero-links a { font-size: .83rem }
+  .hero-links .lesson-toggle { padding-inline: .75rem; gap: .4em }
+}
+@media (max-width: 370px) {
+  .hero-links .lesson-toggle { flex-basis: 100%; justify-content: center }
+  .intro { padding-bottom: .8rem }
 }
 
 /* Optional, separately loaded app walkthrough. */
@@ -390,8 +426,7 @@ html:lang(zh) .cue strong { font-weight: 500 }
 }
 .drinks button[aria-pressed=true] { color: var(--accent); border-color: currentColor }
 .method h3 { margin-top: 1.8rem }
-.drinks:not([hidden]) ~ .method h3 { display: none }
-.drinks:not([hidden]) ~ .method { min-height: 224px }
+.drinks:not([hidden]) ~ .recipes h3 { display: none }
 .ritual h2 { max-width: 48% }
 @media (prefers-reduced-motion: no-preference) {
   .pour, .handset { transition: opacity .52s ease-in-out }
@@ -423,7 +458,6 @@ html:lang(zh) .cue strong { font-weight: 500 }
   .pour { height: 100%; top: 0; object-fit: cover; mask-image: linear-gradient(transparent, black 12% 84%, transparent) }
   .handset { height: 94% }
   .ritual h2 { max-width: none; margin-top: 1rem }
-  .drinks:not([hidden]) ~ .method { min-height: 207px }
   .drinks button { font-size: .95rem }
 }
 @media (max-width: 380px) {

@@ -26,7 +26,7 @@ a:hover, summary:hover { color: var(--amber) }
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; border-radius: 3px }
 ::selection { color: #15110e; background: #e7c7a8 }
 .skip { position: fixed; top: 1rem; left: 1rem; z-index: 5; color: #16100b; background: white; padding: .5rem 1rem }
-.skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+.skip:not(:focus) { clip-path: inset(50%); pointer-events: none }
 .wrap { width: min(1120px, 88%); margin: 0 auto }
 header, footer, .brand, .nav, .lang, .mast, .status { display: flex; align-items: center }
 header { min-height: 92px; justify-content: space-between; border-bottom: 1px solid var(--line) }
@@ -49,15 +49,15 @@ h1 { font-size: clamp(1.6rem, 3.4vw, 2.25rem); letter-spacing: -.035em; margin: 
 :lang(zh-Hans) h1 { font-weight: 500; line-height: 1.26; letter-spacing: 0 }
 h1 em { color: var(--amber); font-weight: inherit }
 :lang(zh-Hans) h1 em { font-style: normal }
-.lead { color: var(--soft); font-size: clamp(1rem, 1.36vw, 1.18rem); line-height: 1.85; text-wrap: pretty }
+.lead { color: var(--soft); font-size: clamp(1rem, 1.24vw, 1.1rem); line-height: 1.72; text-wrap: pretty }
 .kicker, .num, aside h2 {
   color: var(--amber); letter-spacing: 0; font: 500 .82rem/1.4 var(--sans);
 }
-.mast { display: block; padding: clamp(46px, 6vw, 88px) 0 clamp(38px, 5vw, 66px) }
+.mast { display: block; padding: clamp(36px, 4vw, 64px) 0 clamp(32px, 3.5vw, 52px) }
 @media (min-width: 970px) {
   .mast { display: grid; grid-template-columns: 45% 49%; column-gap: 6%; align-items: center }
   .mast .status { grid-area: 1 / 1 }
-  .mast h1 { grid-area: 2 / 1; font-size: clamp(1.75rem, 3vw, 2.25rem); margin: .25em 0 0 }
+  .mast h1 { grid-area: 2 / 1; font-size: clamp(1.75rem, 2.35vw, 2rem); margin: .25em 0 0 }
   .mast .lead { grid-area: 1 / 2 / 3 / 3; align-self: end }
   .mast .meta { grid-area: 3 / 2 }
 }
@@ -70,11 +70,12 @@ h1 em { color: var(--amber); font-weight: inherit }
 aside { position: sticky; top: 28px; padding-top: 1.55rem; border-top: 1px solid var(--line) }
 aside h2 { margin-bottom: .9rem; text-transform: uppercase }
 aside a { display: flex; align-items: center; gap: .75rem; color: var(--soft); min-height: 44px; font-size: .95rem }
-aside .num { font-size: .73rem; color: var(--quiet) }
+aside .num { font-size: .8rem; font-variant-numeric: tabular-nums; color: var(--quiet) }
+aside a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .3em }
 article { min-width: 0; max-width: 765px }
 article section { padding: clamp(1.65rem, 3vw, 2.6rem) 0; border-top: 1px solid var(--line); overflow-wrap: anywhere }
 article section:target { border-top-color: var(--amber) }
-article section:target .num { color: var(--ink) }
+article section:target h2, article section:target .num { color: var(--amber) }
 article h2 { display: flex; align-items: baseline; gap: .8em; font-size: clamp(1.32rem, 2vw, 1.6rem); letter-spacing: -.02em; margin-bottom: .75em }
 :lang(zh-Hans) article h2 { font-weight: 500; line-height: 1.35 }
 article h3 { font-weight: 600; font-size: 1.07rem; margin: 1.35em 0 .4em }
@@ -96,8 +97,8 @@ details[open] summary::after { content: "−" }
 details[open] { padding-bottom: 1.15rem }
 details p { font-size: .95rem; color: var(--soft) }
 details dl { margin-bottom: .9rem }
-details dl div { padding: .65rem 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(96px, 1fr) 4fr; gap: .75rem }
-details dd { font-size: .97rem; line-height: 1.67 }
+:is(details, .match) dl div { padding: .8rem 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(96px, 1fr) 4fr; gap: .75rem }
+:is(details, .match) dd { font-size: .97rem; line-height: 1.7; text-wrap: pretty; overflow-wrap: anywhere }
 footer { border-top: 1px solid var(--line); padding: 1.7rem 0 2rem; gap: .8rem 1.75rem; flex-wrap: wrap; font-size: .87rem; color: var(--quiet) }
 footer p { margin-right: auto }
 footer a { display:inline-flex; align-items:center; min-height:44px; padding: .35rem 0; color: var(--soft); overflow-wrap: anywhere }
@@ -123,7 +124,9 @@ footer a { display:inline-flex; align-items:center; min-height:44px; padding: .3
   article h2 { gap: .6em }
   article p, article li { font-size: 1rem; line-height: 1.78 }
   details { padding: 0 .85rem }
-  details dl div { display: block }
+  :is(details, .match) dl div { display: block }
+  :is(details, .match) dt { font-weight: 500; margin-bottom: .25rem }
+  :is(details, .match) dd { color: var(--soft) }
   footer { gap: .18rem 1.05rem; padding: 1.2rem 0 }
   footer p { width: 100% }
 }

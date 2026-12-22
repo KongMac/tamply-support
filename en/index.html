@@ -48,12 +48,13 @@
     <div class="intro wrap">
       <div>
         <h1>Tamply</h1>
-        <p>Try machines before you buy. Once yours arrives, practise a shot and fine-tune it by taste.</p>
+        <p>Try machines before you buy. Practise recipes and compare shots by taste.</p>
       </div>
       <div class="hero-links">
-        <a class="lesson-toggle" href="../assets/Tamply-en.mp4" data-close="Hide walkthrough">App walkthrough</a>
+        <a class="lesson-toggle" href="../assets/Tamply-en.mp4" data-close="Close demo">Watch demo</a>
         <a href="#records">Shot log</a>
-        <a href="#tour" data-preview="studio">Compare machines</a>
+        <a href="#ritual">Recipes</a>
+        <a href="#tour" data-preview="studio">Compare</a>
       </div>
     </div>
     <div id="walkthrough" hidden>
@@ -120,8 +121,8 @@
       <span id="extraction" class="scene-anchor" aria-hidden="true"></span>
       <span id="daily-pick" class="scene-anchor" aria-hidden="true"></span>
       <div class="section-heading">
-        <h2>Built-in or separate grinder</h2>
-        <p>Before buying a machine, try making an espresso on both. If you already have a favourite recipe, see how the steps change on another setup.</p>
+        <h2>One recipe, two machines</h2>
+        <p>Pick a recipe in Daily. Try it on the EC9555 with its built-in grinder, then switch to the Classic E24 and a separate grinder. Which routine feels more natural?</p>
       </div>
       <div class="preview">
         <div class="options" role="group" aria-label="Choose a screen">
@@ -161,23 +162,24 @@
     <section id="records" class="logbook">
       <div class="wrap log">
         <div class="log-copy">
-          <h2>Two shots from the same bag</h2>
-          <p>Yesterday’s shot tasted balanced. Today’s tasted sour. The log shows the same dose and yield, but a four-second difference. Open the Taste guide in Beans and choose “Too sour” to see what to try next.</p>
+          <h2>Same beans, a sour shot</h2>
+          <p>Opening a new bag? Pick a starting point in Beans under Presets. Log the taste alongside your settings so you can compare the next shot.</p>
+          <p>Both shots used 18 g of coffee for 36 g of espresso. Today’s ran four seconds faster. Choose “Too sour” in the Taste guide to see what to adjust next.</p>
         </div>
         <div class="exhibit">
           <img src="../assets/morning-espresso.webp" alt="" width="1254" height="1254" loading="lazy">
         </div>
         <div class="paper">
             <table>
-              <caption>Shot log</caption>
+              <caption class="sr-only">Shot log comparison</caption>
               <thead>
                 <tr><th scope="col">Classic E24</th><th scope="col">Yesterday</th><th scope="col">Today</th></tr>
               </thead>
               <tbody>
                 <tr><th scope="row">Dose</th><td>18 g</td><td>18 g</td></tr>
                 <tr><th scope="row">Yield</th><td>36 g</td><td>36 g</td></tr>
-                <tr><th scope="row">Time</th><td>26 s</td><td>22 s</td></tr>
-                <tr><th scope="row">Taste</th><td>Balanced</td><td>Tart</td></tr>
+                <tr><th scope="row">Time</th><td>26 s</td><td><strong>22 s</strong></td></tr>
+                <tr><th scope="row">Taste</th><td>Balanced</td><td><strong>Tart</strong></td></tr>
               </tbody>
             </table>
           <a class="line-link" href="support.html#manual">How to log a shot</a>
@@ -193,35 +195,45 @@
           <button type="button" aria-controls="brew-americano" aria-pressed="false">Long black</button>
           <button type="button" aria-controls="brew-cold" aria-pressed="false">Cold brew</button>
         </div>
-        <div class="method" id="brew-espresso">
-          <h3>Espresso</h3>
-          <p>Choose a dose that fits your basket. At a 1:2 ratio, 18 g of coffee yields 36 g of espresso. Adjust the dose below to recalculate.</p>
-          <div class="ratio" role="group" aria-label="Example at a one to two ratio">
-            <div class="dose">
-              <span>Coffee in</span>
-              <div class="measure">
-                <button hidden type="button" data-step="-1" aria-label="Decrease dose by one gram">−</button>
-                <b><span id="grams">18</span> <small>g</small></b>
-                <button hidden type="button" data-step="1" aria-label="Increase dose by one gram">+</button>
+        <div class="recipes">
+          <div class="method" id="brew-espresso">
+            <h3>Espresso</h3>
+            <p>Set the dose to fit your basket. For a 1:2 ratio, stop the shot when the espresso weighs twice as much as the grounds.</p>
+            <div class="ratio" role="group" aria-label="Example at a one to two ratio">
+              <div class="dose">
+                <span>Coffee in</span>
+                <div class="measure">
+                  <button hidden type="button" data-step="-1" aria-label="Decrease dose by one gram">−</button>
+                  <b><span id="grams">18</span> <small>g</small></b>
+                  <button hidden type="button" data-step="1" aria-label="Increase dose by one gram">+</button>
+                </div>
               </div>
-            </div>
 
-            <div class="yield">
-              <span>Espresso out</span>
-              <div class="measure"><b><span id="yield">36</span> <small>g</small></b></div>
+              <div class="yield">
+                <span>Espresso out</span>
+                <div class="measure"><b><span id="yield">36</span> <small>g</small></b></div>
+              </div>
+              <div class="sr-only" role="status"></div>
             </div>
-            <div class="sr-only" role="status"></div>
+          </div>
+          <div class="method" id="brew-americano">
+            <h3>Long black</h3>
+            <p>Start with hot water, then pull a shot using 18 g of coffee. Add more water to taste.</p>
+            <dl class="amounts">
+              <div><dt>Hot water</dt><dd>120 <small>ml</small></dd></div>
+              <div><dt>Espresso</dt><dd>36 <small>g</small></dd></div>
+            </dl>
+          </div>
+          <div class="method" id="brew-cold">
+            <h3>Cold brew</h3>
+            <p>Cold Brew on the EC9555 takes under five minutes. Factory volumes exclude ice. This mode is unavailable on the Classic E24.</p>
+            <dl class="amounts">
+              <div><dt>Single, approx.</dt><dd>110 <small>ml</small></dd></div>
+              <div><dt>Double, approx.</dt><dd>180 <small>ml</small></dd></div>
+            </dl>
           </div>
         </div>
-        <div class="method" id="brew-americano">
-          <h3>Long black</h3>
-          <p>For this exercise, pour 120 ml of hot water first, then pull 36 g of espresso from 18 g of coffee. For a milder drink, add a little more water next time.</p>
-        </div>
-        <div class="method" id="brew-cold">
-          <h3>Cold brew</h3>
-          <p>Choose Cold Brew on the EC9555. Factory volumes are about 110 ml for a single or 180 ml for a double, before ice. The cycle takes under 5 minutes. The Classic E24 lacks this program.</p>
-        </div>
-        <a class="line-link" href="#daily-pick" data-preview="daily">View the recipe screen</a>
+        <a class="line-link" href="#daily-pick" data-preview="daily">See a recipe in Daily</a>
       </div>
     </section>
     <section id="models" class="models wrap">
@@ -243,15 +255,18 @@
           </div>
           <figcaption>Gaggia Classic E24 <span>Model study</span></figcaption>
         </figure>
-        <ul class="lineup">
+        <div class="finder">
+          <p class="finder-prompt" hidden>Choose a brand to see its practice models</p>
+          <ul class="lineup">
             <li><img width="256" height="256" fetchpriority="low" src="../assets/ec9555.webp" alt=""><span>De’Longhi</span><b>EC9555</b></li>
             <li><img width="256" height="256" fetchpriority="low" src="../assets/bes870.webp" alt=""><span>Breville</span><b>BES870</b></li>
             <li><img width="256" height="256" fetchpriority="low" src="../assets/gaggiae24.webp" alt=""><span>Gaggia</span><b>Classic E24</b></li>
             <li><img width="256" height="256" fetchpriority="low" src="../assets/crm3149.webp" alt=""><span>Gemilai</span><b>CRM3149</b></li>
             <li><img width="256" height="256" fetchpriority="low" src="../assets/silvia.webp" alt=""><span>Rancilio</span><b>Silvia</b></li>
             <li><img width="256" height="256" fetchpriority="low" src="../assets/pe3366.webp" alt=""><span>Petrus</span><b>PE3366</b></li>
-        </ul>
-      </div>
+          </ul>
+        </div>
+        <div class="match" id="brand-match" role="status" aria-atomic="true"></div>
         <details>
           <summary>Browse all 28 practice models</summary>
           <dl>
@@ -261,10 +276,11 @@
             <div><dt>Rancilio</dt><dd>Silvia</dd></div>
             <div><dt>Gaggia</dt><dd>Classic E24</dd></div>
             <div><dt>Petrus</dt><dd>PE3366 · PE3899* · PE3922*</dd></div>
-            <div><dt>Shared with EC685</dt><dd>EC785.BG · EC685.BK EX:4 · EC685.M EX:4 · EC685.R EX:4 · EC685.W EX:4</dd></div>
-            </dl>
-          <p>An asterisk marks an approximate model. The final five variants share the EC685 practice steps. Check the full suffix and use the manual for your machine.</p>
+            <div data-shared-with="De’Longhi"><dt>Uses EC685 steps</dt><dd>EC785.BG · EC685.BK EX:4 · EC685.M EX:4 · EC685.R EX:4 · EC685.W EX:4</dd></div>
+          </dl>
+          <p>An asterisk marks an approximate model. Check the full suffix and use the manual for your machine.</p>
         </details>
+      </div>
       <p class="model-notice" id="independence">Tamply is an independent training app. It is not affiliated with, sponsored by, or endorsed by the manufacturers shown. Brand names, trademarks and logos belong to their respective owners and are used only to identify machines and explain their operation. Tamply independently creates its 3D models for practice only. Follow the manual for your actual machine.</p>
       <a class="line-link" href="support.html#machines">About model support</a>
     </section>

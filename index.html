@@ -48,11 +48,12 @@
     <div class="intro wrap">
       <div>
         <h1>萃炼</h1>
-        <p>买咖啡机前，先在手机上试几款。机器到家后，跟着练习，再按口味调参数。</p>
+        <p>买咖啡机前，先在手机上试几款。机器到家后，跟着配方练，按口味调。</p>
       </div>
       <div class="hero-links">
-        <a class="lesson-toggle" href="assets/Tamply-zh.mp4" data-close="收起演示">观看操作演示</a>
+        <a class="lesson-toggle" href="assets/Tamply-zh.mp4" data-close="收起演示">操作演示</a>
         <a href="#records">调参记录</a>
+        <a href="#ritual">饮品配方</a>
         <a href="#tour" data-preview="studio">机型对比</a>
       </div>
     </div>
@@ -120,8 +121,8 @@
       <span id="extraction" class="scene-anchor" aria-hidden="true"></span>
       <span id="daily-pick" class="scene-anchor" aria-hidden="true"></span>
       <div class="section-heading">
-        <h2>一体机与分体机</h2>
-        <p>挑第一台咖啡机时，先比较两种磨豆、压粉的方式。平时用惯了一台机器，也可以拿自己的配方换台机器练习。</p>
+        <h2>用两台机器，做同一杯咖啡</h2>
+        <p>在「每日一杯」挑一份配方。先试试德龙的内置磨豆机，再换成独立磨豆机搭配 Classic E24，看看哪种更顺手。</p>
       </div>
       <div class="preview">
         <div class="options" role="group" aria-label="选择画面">
@@ -161,23 +162,24 @@
     <section id="records" class="logbook">
       <div class="wrap log">
         <div class="log-copy">
-          <h2>同一包豆的两次萃取</h2>
-          <p>昨天的浓缩喝着刚好，今天却有点酸。翻开记录，粉量和液重都一样，今天快了 4 秒。在豆库的「风味排障」里选「太酸」，看看下一杯可以先调哪一项。</p>
+          <h2>同一包豆，今天偏酸</h2>
+          <p>换新豆时，可以从豆库的「最佳实践」选一组参数。做完记下口感，下次就有了参照。</p>
+          <p>粉量和液重都没变，今天却快了 4 秒。打开「风味排障」，选「太酸」，看看下一杯先调哪一项。</p>
         </div>
         <div class="exhibit">
           <img src="assets/morning-espresso.webp" alt="" width="1254" height="1254" loading="lazy">
         </div>
         <div class="paper">
             <table>
-              <caption>萃取记录</caption>
+              <caption class="sr-only">两次萃取记录对比</caption>
               <thead>
                 <tr><th scope="col">Classic E24</th><th scope="col">昨天</th><th scope="col">今天</th></tr>
               </thead>
               <tbody>
                 <tr><th scope="row">粉量</th><td>18 g</td><td>18 g</td></tr>
                 <tr><th scope="row">液重</th><td>36 g</td><td>36 g</td></tr>
-                <tr><th scope="row">时间</th><td>26 s</td><td>22 s</td></tr>
-                <tr><th scope="row">口感</th><td>均衡</td><td>偏酸</td></tr>
+                <tr><th scope="row">时间</th><td>26 s</td><td><strong>22 s</strong></td></tr>
+                <tr><th scope="row">口感</th><td>均衡</td><td><strong>偏酸</strong></td></tr>
               </tbody>
             </table>
           <a class="line-link" href="support.html#manual">如何记录一次萃取</a>
@@ -193,35 +195,45 @@
           <button type="button" aria-controls="brew-americano" aria-pressed="false">美式</button>
           <button type="button" aria-controls="brew-cold" aria-pressed="false">冷萃</button>
         </div>
-        <div class="method" id="brew-espresso">
-          <h3>意式浓缩</h3>
-          <p>这杯浓缩的粉液比是 1∶2。根据粉碗容量调整粉量，下方会算出相应的液重。</p>
-          <div class="ratio" role="group" aria-label="一比二粉液比示例">
-            <div class="dose">
-              <span>咖啡粉</span>
-              <div class="measure">
-                <button hidden type="button" data-step="-1" aria-label="减少一克咖啡粉">−</button>
-                <b><span id="grams">18</span> <small>g</small></b>
-                <button hidden type="button" data-step="1" aria-label="增加一克咖啡粉">+</button>
+        <div class="recipes">
+          <div class="method" id="brew-espresso">
+            <h3>意式浓缩</h3>
+            <p>按粉碗容量选粉量。用 1∶2 的粉液比，萃到目标液重就停泵。</p>
+            <div class="ratio" role="group" aria-label="一比二粉液比示例">
+              <div class="dose">
+                <span>咖啡粉</span>
+                <div class="measure">
+                  <button hidden type="button" data-step="-1" aria-label="减少一克咖啡粉">−</button>
+                  <b><span id="grams">18</span> <small>g</small></b>
+                  <button hidden type="button" data-step="1" aria-label="增加一克咖啡粉">+</button>
+                </div>
               </div>
-            </div>
 
-            <div class="yield">
-              <span>目标液重</span>
-              <div class="measure"><b><span id="yield">36</span> <small>g</small></b></div>
+              <div class="yield">
+                <span>目标液重</span>
+                <div class="measure"><b><span id="yield">36</span> <small>g</small></b></div>
+              </div>
+              <div class="sr-only" role="status"></div>
             </div>
-            <div class="sr-only" role="status"></div>
+          </div>
+          <div class="method" id="brew-americano">
+            <h3>美式</h3>
+            <p>杯里先加热水，再用 18 克粉萃一份浓缩。想喝得淡一点，可以再添些水。</p>
+            <dl class="amounts">
+              <div><dt>热水</dt><dd>120 <small>ml</small></dd></div>
+              <div><dt>浓缩</dt><dd>36 <small>g</small></dd></div>
+            </dl>
+          </div>
+          <div class="method" id="brew-cold">
+            <h3>冷萃</h3>
+            <p>德龙 EC9555 的冷萃程序用时不到 5 分钟。下方为出厂杯量，不含冰。Classic E24 没有这个程序。</p>
+            <dl class="amounts">
+              <div><dt>单杯约</dt><dd>110 <small>ml</small></dd></div>
+              <div><dt>双杯约</dt><dd>180 <small>ml</small></dd></div>
+            </dl>
           </div>
         </div>
-        <div class="method" id="brew-americano">
-          <h3>美式</h3>
-          <p>先在杯里接 120 毫升热水，再用 18 克粉萃出 36 克浓缩。喜欢淡一点的美式，可以多加些水。</p>
-        </div>
-        <div class="method" id="brew-cold">
-          <h3>冷萃</h3>
-          <p>德龙 EC9555 的 Cold Brew 程序用时不到 5 分钟。按出厂设置，单杯约 110 毫升，双杯约 180 毫升，均不含冰。Classic E24 没有冷萃程序。</p>
-        </div>
-        <a class="line-link" href="#daily-pick" data-preview="daily">每日一杯</a>
+        <a class="line-link" href="#daily-pick" data-preview="daily">查看「每日一杯」里的配方</a>
       </div>
     </section>
     <section id="models" class="models wrap">
@@ -243,15 +255,18 @@
           </div>
           <figcaption>Gaggia Classic E24 <span>模型示意</span></figcaption>
         </figure>
-        <ul class="lineup">
+        <div class="finder">
+          <p class="finder-prompt" hidden>点选品牌，查看可练习的机型</p>
+          <ul class="lineup">
             <li><img width="256" height="256" fetchpriority="low" src="assets/ec9555.webp" alt=""><span>De’Longhi</span><b>EC9555</b></li>
             <li><img width="256" height="256" fetchpriority="low" src="assets/bes870.webp" alt=""><span>Breville</span><b>BES870</b></li>
             <li><img width="256" height="256" fetchpriority="low" src="assets/gaggiae24.webp" alt=""><span>Gaggia</span><b>Classic E24</b></li>
             <li><img width="256" height="256" fetchpriority="low" src="assets/crm3149.webp" alt=""><span>Gemilai</span><b>CRM3149</b></li>
             <li><img width="256" height="256" fetchpriority="low" src="assets/silvia.webp" alt=""><span>Rancilio</span><b>Silvia</b></li>
             <li><img width="256" height="256" fetchpriority="low" src="assets/pe3366.webp" alt=""><span>Petrus</span><b>PE3366</b></li>
-        </ul>
-      </div>
+          </ul>
+        </div>
+        <div class="match" id="brand-match" role="status" aria-atomic="true"></div>
         <details>
           <summary>查看全部 28 款练习机型</summary>
           <dl>
@@ -261,10 +276,11 @@
             <div><dt>Rancilio</dt><dd>Silvia</dd></div>
             <div><dt>Gaggia</dt><dd>Classic E24</dd></div>
             <div><dt>Petrus</dt><dd>PE3366 · PE3899* · PE3922*</dd></div>
-            <div><dt>共用 EC685</dt><dd>EC785.BG · EC685.BK EX:4 · EC685.M EX:4 · EC685.R EX:4 · EC685.W EX:4</dd></div>
-            </dl>
-          <p>星号表示近似模型。最后 5 款共用 EC685 的练习流程。请核对完整型号及后缀，实际操作以对应说明书为准。</p>
+            <div data-shared-with="De’Longhi"><dt>共用 EC685 流程</dt><dd>EC785.BG · EC685.BK EX:4 · EC685.M EX:4 · EC685.R EX:4 · EC685.W EX:4</dd></div>
+          </dl>
+          <p>星号表示近似模型。请核对完整型号及后缀，实际操作以对应说明书为准。</p>
         </details>
+      </div>
       <p class="model-notice" id="independence">萃炼是独立开发的练习应用，与所列厂商无隶属或合作关系，未获其赞助或背书。品牌名称、商标和标识归各自权利人所有，仅用于识别机型和讲解操作。3D 模型由萃炼独立制作，仅供模拟练习。实机操作请以对应机型说明书为准。</p>
       <a class="line-link" href="support.html#machines">机型与模拟范围</a>
     </section>

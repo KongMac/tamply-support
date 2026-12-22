@@ -139,7 +139,8 @@
   function choose(selected) {
     for (const button of options.children) {
       const method = document.getElementById(button.getAttribute('aria-controls'));
-      method.hidden = button !== selected;
+      // Keep the tallest recipe in the layout so the controls stay put.
+      method.toggleAttribute('inert', button !== selected);
       button.setAttribute('aria-pressed', String(button === selected));
     }
   }
@@ -148,6 +149,51 @@
   }
   choose(options.firstElementChild);
   options.hidden = false;
+})();
+
+// Use the same model list for brand lookup and the complete, script-free index.
+(() => {
+  const finder = document.querySelector('.finder');
+  const index = document.querySelector('.models details');
+  const result = document.getElementById('brand-match');
+  if (!finder || !index || !result) return;
+  const rows = [...index.querySelectorAll('dl > div')];
+  const zh = document.documentElement.lang.startsWith('zh');
+  let active;
+  function clear() {
+    active?.setAttribute('aria-pressed', 'false');
+    active = null;
+    result.replaceChildren();
+  }
+  for (const item of finder.querySelectorAll('li')) {
+    const brand = item.querySelector('span').textContent;
+    const matches = rows.filter(row =>
+      (row.dataset.sharedWith || row.querySelector('dt').textContent) === brand);
+    if (!matches.length) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-controls', result.id);
+    button.setAttribute('aria-pressed', 'false');
+    const label = brand + ' ' + item.querySelector('b').textContent;
+    button.setAttribute('aria-label', label + (zh ? '，查看同品牌练习机型' : ', show practice models from this brand'));
+    button.append(...item.children);
+    item.append(button);
+    button.addEventListener('click', () => {
+      const deselect = button === active;
+      clear();
+      if (deselect) return;
+      index.open = false;
+      active = button;
+      button.setAttribute('aria-pressed', 'true');
+      const list = document.createElement('dl');
+      list.append(...matches.map(row => row.cloneNode(true)));
+      result.append(list);
+      if (list.textContent.includes('*')) result.append(index.querySelector('p').cloneNode(true));
+      result.scrollIntoView({block: 'nearest'});
+    });
+  }
+  index.addEventListener('toggle', () => { if (index.open) clear(); });
+  finder.querySelector('.finder-prompt').hidden = false;
 })();
 
 // On the cover the video itself fills the stage. The second player, for the
