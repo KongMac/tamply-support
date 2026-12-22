@@ -1,3 +1,39 @@
+// The screenshots and their captions remain available without scripting.
+(() => {
+  const picker = document.querySelector('.view-picker');
+  const gallery = document.querySelector('.view-plates');
+  if (!picker || !gallery) return;
+  const options = Array.from(picker.querySelectorAll('button[aria-controls]'));
+  const panels = options.map(button => document.getElementById(button.getAttribute('aria-controls')));
+  if (!panels.length || panels.some(panel => !gallery.contains(panel))) return;
+  const show = active => {
+    options.forEach((button, index) => {
+      const current = index === active;
+      button.setAttribute('aria-pressed', String(current));
+      const item = panels[index];
+      item.inert = !current;
+      if (current) item.removeAttribute('aria-hidden');
+      else item.setAttribute('aria-hidden', 'true');
+    });
+  };
+  const fromLink = () => {
+    const i = panels.findIndex(panel => '#' + panel.id === location.hash);
+    if (i < 0) return;
+    show(i);
+    document.getElementById('views').scrollIntoView({block: 'start'});
+  };
+  options.forEach((button, i) => button.addEventListener('click', () => {
+    show(i);
+    if (location.protocol !== 'file:') history.replaceState(null, '', '#' + panels[i].id);
+  }));
+  show(0);
+  gallery.classList.add('enhanced');
+  picker.hidden = false;
+  window.addEventListener('hashchange', fromLink);
+  window.addEventListener('load', fromLink, {once: true});
+  fromLink();
+})();
+
 // The ratio example only changes text on this page.
 (() => {
   'use strict';

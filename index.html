@@ -44,7 +44,7 @@
         <div class="questions">
           <div class="copy" id="scene-0">
             <h2>刚买了咖啡机，第一杯从哪儿开始？</h2>
-            <p><span>在萃炼里点「跟我做一杯」。</span> <span>跟着手机上的提示锁好手柄，萃出 36 克浓缩。</span></p>
+            <p><span>在萃炼里点「跟着做一杯」。</span> <span>跟着手机上的提示锁好手柄，萃出 36 克浓缩。</span></p>
           </div>
           <div class="copy" id="scene-1" hidden>
             <h2>在家做拿铁，要用多少浓缩？</h2>
@@ -86,7 +86,7 @@
         <div id="lesson" class="wrap">
           <video data-src="assets/Tamply-zh.mp4" poster="assets/bar-zh.webp" preload="none" muted playsinline loop disablepictureinpicture disableremoteplayback aria-label="跟做浓缩与切换磨豆方式"></video>
           <div class="lesson-copy">
-            <div class="cue" data-at="0"><h3>先从一份双杯浓缩开始</h3><p>在吧台选「浓缩」，点「跟我做一杯」。</p></div>
+            <div class="cue" data-at="0"><h3>先从一份双杯浓缩开始</h3><p>在吧台选「浓缩」，点「跟着做一杯」。</p></div>
             <div class="cue" data-at="5" hidden><h3>研磨和压粉</h3><p>把手柄放到内置磨豆机下方。磨好粉，压下侧面的压杆。</p></div>
             <div class="cue" data-at="12" hidden><h3>锁好手柄</h3><p>把手柄从磨豆口移到冲煮头下方，转到锁紧的位置。</p></div>
             <div class="cue" data-at="17" hidden><h3>观察出液量</h3><p>这一杯用 18 克粉。开始萃取后，留意屏幕上的模拟液重。</p></div>
@@ -96,6 +96,31 @@
             <div class="transport"><button class="motion" aria-label="播放演示" data-pause="暂停演示" hidden><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="bars" d="M5 3h3v14H5zm7 0h3v14h-3z"/><path class="triangle" d="M5 2l12 8-12 8Z"/></svg></button><span class="elapsed">0:00</span><input type="range" aria-label="演示进度" min="0" max="44" step="0.1" value="0"><span>0:44</span></div>
           </div>
         </div>
+      </div>
+    </section>
+    <section id="views" class="views wrap" aria-labelledby="views-title">
+      <div class="views-intro">
+        <h2 id="views-title">把手机横过来。</h2>
+        <p>一边看机器，一边看下一步。</p>
+        <div class="view-picker" role="group" aria-label="切换画面" hidden>
+          <button aria-controls="view-wide" aria-pressed="true">横屏</button>
+          <button aria-controls="view-twin" aria-pressed="false">双视角</button>
+          <button aria-controls="view-duo" aria-pressed="false">iPhone Duo</button>
+        </div>
+      </div>
+      <div class="view-plates" aria-live="polite" aria-atomic="true">
+        <figure id="view-wide">
+          <a href="assets/view-landscape.webp" aria-label="查看横屏原图"><img loading="lazy" width="1491" height="840" src="assets/view-landscape.webp" alt="左侧是咖啡机，右侧是研磨度、温度和萃取时间"></a>
+          <figcaption><strong>横屏练习</strong>调研磨度、查温度时，机身一直留在视野里。<small>Android 模拟器 · 英文界面</small></figcaption>
+        </figure>
+        <figure id="view-twin">
+          <a href="assets/view-twin.webp" aria-label="查看双视角原图"><img loading="lazy" width="2208" height="1840" src="assets/view-twin.webp" alt="折叠屏展开后，并排显示同一台咖啡机的正面和背面"></a>
+          <figcaption><strong>正面看按键，背面找水箱</strong>可以单独转动一侧，也可以让两个视角一起转。<small>Pixel Fold · Android 模拟器</small></figcaption>
+        </figure>
+        <figure id="view-duo">
+          <a href="assets/view-duo.webp" aria-label="查看 iPhone Duo 早期演示原图"><img loading="lazy" width="2000" height="1374" src="assets/view-duo.webp" alt="iPhone Duo 横屏，左侧放大冲洗按键，右侧显示第 2 步温杯"></a>
+          <figcaption><strong>iPhone Duo · 跟做特写</strong>左边找冲洗键，右边看温杯步骤，不用来回切换。<small>iOS 27.1 模拟器 · 早期版本画面</small></figcaption>
+        </figure>
       </div>
     </section>
     <section id="records" class="logbook">
