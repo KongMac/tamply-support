@@ -54,6 +54,11 @@ footer nav { flex-wrap: wrap; column-gap: clamp(16px,1.6vw,26px) }
 footer .email { overflow-wrap: anywhere }
 
 /* A continuous photograph at the top, plain paper behind every passage. */
+.document header { flex-wrap: wrap; row-gap: 0; container-type: inline-size }
+.document .nav { flex-wrap: wrap; row-gap: 0 }
+.document .nav a { white-space: nowrap }
+.document :is(.mast,aside) { overflow-wrap: anywhere }
+.document .num { flex-shrink: 0 }
 .document .mast {
   position: relative; isolation: isolate; overflow: hidden;
   padding-block: clamp(58px,6vw,104px); background: #efe3d4;
@@ -101,7 +106,7 @@ article li::marker { color: var(--accent) }
   .mast p { max-width: 59% }
   .reading { display: block; padding-block: 2.25rem 3.75rem }
   aside { position: static; margin-bottom: 2.8rem }
-  aside nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 1.4rem; border-bottom: 1px solid var(--rule) }
+  aside nav { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,max(8rem,40%)),1fr)); column-gap: 1.4rem; border-bottom: 1px solid var(--rule) }
   aside a:last-child { border-bottom: 0 }
   aside a { gap: .5rem; font-size: .9rem }
 }
@@ -129,6 +134,19 @@ article li::marker { color: var(--accent) }
   .nav { gap: .57rem; font-size: .8rem }
   aside nav { column-gap: .8rem }
   aside a { font-size: .85rem }
+}
+/* Respond to the reading column in text units, including when the phone's
+   width stays the same and only the user's preferred text size changes. */
+.home :is(.recipe-copy,.paper,.lesson-copy) { container-type: inline-size }
+@container (max-width: 14rem) {
+  .document .nav { display: grid; width: 100%; grid-template-columns: 1fr 1fr }
+  .document .nav a { justify-content: center }
+  .home .transport { margin-inline-start: 0; gap: .4rem }
+  .home .paper table { font-size: .8rem; overflow-wrap: anywhere }
+  .home .drinks { gap: .4rem }
+  .home .drinks button { overflow-wrap: break-word }
+  .home :is(.ratio,.amounts) { grid-template-columns: 1fr; gap: .75rem }
+  .home .measure button { width: 1.55rem; height: 1.55rem; line-height: 1 }
 }
 @media print {
   :root { --ink: #111; --quiet: #333; --soft: #222; --paper: white; --margin: 0px }

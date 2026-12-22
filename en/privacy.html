@@ -30,7 +30,7 @@
       <div class="wrap">
       <h1>Privacy policy</h1>
       <p class="lead">This policy covers the Tamply website and the iOS and Android apps from Tamply’s independent developer. Your bean library and brew logs stay on your device. Read on to see what may leave it and what you can control.</p>
-      <p class="meta">Updated 18 December 2026.</p>
+      <p class="meta">Updated 22 December 2026.</p>
     </div>
       </div>
     <div class="reading wrap">
@@ -73,9 +73,13 @@
         <section id="notifications">
           <h2><span class="num" aria-hidden="true">04</span>What do reminders send?</h2>
           <p><strong>Daily recipes.</strong> Opening the Daily tab can fetch a signed public recipe file. The request does not include an account, a push token, your machine or your brew logs. The host may process your network address, request time and client information. The app keeps the latest verified recipes on your device for offline use.</p>
-          <p><strong>Local reminders.</strong> If you turn on daily reminders and allow notifications, your device schedules them in local time without sending the developer a push token. Notification text may appear on your lock screen. Change previews in system settings. <a href="support.html#reminders">Set or stop reminders</a></p>
-          <p><strong>Remote push is not enabled.</strong> Turning on local reminders does not register you for push. If remote delivery becomes available and you opt in separately, the app would send Tamply a random installation credential, push token, platform, time zone, language, reminder time and any date to skip. Apple APNs or Google FCM would deliver the messages. Registration would exclude your bean library, machine and notes.</p>
-          <p>The planned service would store hashes of the credential and token, an encrypted token, the schedule and retry status. Turning push off would request deletion, which could be delayed offline. Dispatch would clear registrations not refreshed for more than 90 days. That period applies only to the registry, not to provider logs or backups.</p>
+          <h3>Local reminders</h3>
+          <p>If you turn on daily reminders and allow notifications, your device schedules them in local time without sending the developer a push token. <strong>Show recipe in notifications</strong> is off by default.</p>
+          <p>If enabled, your lock screen may show a featured recipe’s name, dose, yield and time, or the day’s practice drink, bean, ratio and target time. Previews use public recipes and exclude your brew logs. Turn this option off separately or hide previews in system settings. <a href="support.html#reminders">Set or stop reminders</a></p>
+          <h3>Remote push is not enabled</h3>
+          <p>Turning on local reminders does not register you for push. If remote delivery becomes available and you opt in, the app would send Tamply a random installation credential, push token, platform, time zone, language, reminder time, remote preview preference and any date to skip. Apple APNs or Google FCM would deliver the messages. Registration would exclude your bean library, machine and notes.</p>
+          <p>Remote alerts would hide recipe details unless you opt in separately. Changes to your preview preference take effect after syncing online. Alerts already sent may still show details.</p>
+          <p>The planned service would store hashes of the credential and token, an encrypted token, the preview preference, schedule and retry status. Turning push off would request deletion, which could be delayed offline. Dispatch would clear registrations not refreshed for more than 90 days. That period applies only to the registry, not to provider logs or backups.</p>
         </section>
         <section id="sharing">
           <h2><span class="num" aria-hidden="true">05</span>What can I choose to share?</h2>
